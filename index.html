@@ -460,7 +460,7 @@ async function firstLink(){if(LS.get('labfiv.linked',false))return;
  if(DB.meta?.exemplo){DB=empty();saveLocal();CL.out={}}
  else{CL.out={};const R=recs();if(R.size>1)R.forEach((v,k)=>{const [c,id]=skey(k);CL.out[k]={c,id,d:JSON.parse(v),u:Date.now()}})}
  LS.set('labfiv.outbox',CL.out);snapNow();CL.cur=0;LS.set('labfiv.cursor',0);LS.set('labfiv.linked',true)}
-const APP_VER='1.3.2 · 05/12/2026';
+const APP_VER='1.3.3 · 05/12/2026';
 const LAB_AWS='{"api":"https://b9oey9ea62.execute-api.sa-east-1.amazonaws.com","region":"sa-east-1","pool":"sa-east-1_SA1hHQtqB","client":"50lnvr8ce87vkeesuc4av6dse9"}'; // código de conexão da AWS do laboratório (pilha labfiv, sa-east-1)
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const HOME='https://singamia.github.io/labfiv/'; // endereço oficial do app (links do técnico, painéis e QR code)
@@ -471,7 +471,7 @@ let HOMEOK=LS.get('labfiv.homeOk',false),MOVING=false;
 // ---------------- consultas ----------------
 const get=(c,id)=>id?DB[c].find(x=>x.id===id):undefined;
 const N={cli:id=>get('clientes',id)?.nome||'—',eq:id=>get('equipe',id)?.nome||'—',loc:id=>get('locais',id)?.nome||'—',
- tou:id=>get('touros',id)?.nome||'—',doa:id=>{const d=get('doadoras',id);return d?d.nome+(d.rgd?' · '+d.rgd:''):'—'},doaN:id=>get('doadoras',id)?.nome||'—',rec:id=>get('receptoras',id)?.brinco||'—'};
+ tou:id=>get('touros',id)?.nome||'—',doa:id=>{const d=get('doadoras',id);return d?d.nome+(d.rgd?' · '+d.rgd:''):'—'},doaN:id=>get('doadoras',id)?.nome||'—',rec:id=>id?(get('receptoras',id)?.brinco||'—'):'s/ nº'};
 const semLbl=l=>l?N.tou(l.touroId)+' · '+l.partida:'—';
 const acasOf=sid=>DB.acas.filter(a=>a.servicoId===sid).sort((a,b)=>(a.ordem||0)-(b.ordem||0));
 const viav=a=>(a.g1||0)+(a.g2||0)+(a.g3||0);
@@ -714,7 +714,7 @@ VIEWS.servico=()=>{
  }else if(tab==='cob'){
   const vv=valor(s);
   b=(vv.it.some(i=>i.q&&!i.u)?`<div class="strip cri"><span>Há itens sem preço. Confira a tabela de preços.</span><span class="sp"></span>${btn('Tabela de preços','precos','','',IC.gear)}</div>`:'')+
-  card('Cobrança detalhada',null,btn('Fatura em PDF','fatPdf',s.id,'em',IC.dl)+btn('Relatório do serviço','printServ',s.id,'',IC.print)+(s.faturado?btn('Estornar faturamento','unfat',s.id,'neg'):btn('Marcar como faturado','fatOne',s.id)),cobTbl(vv)+`<div class="form"><div><span>Modalidade</span><b>${esc(s.modalidade||'Embrião')}</b></div><div><span>KM rodados</span><b>${s.km?nf1(s.km):'—'}</b></div><div><span>Situação</span><b>${s.faturado?'Faturado em '+br(s.faturado):'A faturar'}</b></div></div><div style="padding:0 16px 16px">${painelBox(s)}</div>`);
+  card('Cobrança detalhada',null,btn('Fatura em PDF','fatPdf',s.id,'em',IC.dl)+btn('Relatório do serviço','printServ',s.id,'',IC.print)+(s.faturado?btn('Estornar faturamento','unfat',s.id,'neg'):btn('Marcar como faturado','fatOne',s.id)),cobTbl(vv)+`<div class="form"><div><span>Modalidade</span><b>${esc(s.modalidade||'Embrião')}</b></div><div><span>KM rodados</span><b>${s.km?nf1(s.km):'—'}</b></div><div><span>Situação</span><b>${s.faturado?(s.fatNb?'Faturado na NetBovino':'Faturado em '+br(s.faturado)):'A faturar'}</b></div></div><div style="padding:0 16px 16px">${painelBox(s)}</div>`);
  }
  return h+`<div class="pc">${b}</div>`;
 };
@@ -768,7 +768,7 @@ VIEWS.emb=()=>{
 // ---------------- estoque de sêmen ----------------
 VIEWS.sem=()=>{
  const f=S.f.sem,q=f.q.trim().toLowerCase();
- const R=DB.semen.filter(l=>(!f.cli||l.clienteId===f.cli)&&(!q||[N.tou(l.touroId),l.partida,l.central].join(' ').toLowerCase().includes(q))).sort((a,b)=>N.tou(a.touroId).localeCompare(N.tou(b.touroId)));
+ const R=DB.semen.filter(l=>!(l.hist&&semSaldo(l)<=0)).filter(l=>(!f.cli||l.clienteId===f.cli)&&(!q||[N.tou(l.touroId),l.partida,l.central].join(' ').toLowerCase().includes(q))).sort((a,b)=>N.tou(a.touroId).localeCompare(N.tou(b.touroId)));
  return head({title:'Estoque de sêmen',filters:fq('sem.q','Pesquisar','Touro, partida ou central')+fsel('sem.cli','Proprietário',[['','—'],...cliOpts()].slice(1),'Todos'),facets:[['Partidas',R.length],['Doses em estoque',nf1(sum(R,l=>Math.max(0,semSaldo(l))))]]})+
  `<div class="pc">${card('Partidas',R.length,btn('Importar','importMerge','','',IC.up)+btn('Extrato em PDF','semPdf','','',IC.dl)+btn('Novo sêmen','newSem','','em',IC.plus),tbl({rows:R,key:l=>l.id,act:'extrato',cols:[{h:'Touro',f:l=>`<b>${esc(N.tou(l.touroId))}</b><span class="sm">Partida ${esc(l.partida)}${l.central?' · '+esc(l.central):''}</span>`},{h:'Proprietário',f:l=>esc(l.clienteId?N.cli(l.clienteId):'Laboratório')},
   {h:'Tipo',f:l=>esc((l.tipo?l.tipo+' · ':'')+(l.modalidade||'Convencional')+(l.sexo?' '+l.sexo:''))},{h:'Botijão / caneco',f:l=>esc([l.botijao,l.caneco].filter(Boolean).join(' / ')||'—')},{h:'Entradas',n:1,f:l=>nf1(semE(l.id))},{h:'Uso FIV',n:1,f:l=>nf1(semFIV(l.id))},{h:'Outras saídas',n:1,f:l=>nf1(semS(l.id))},
@@ -939,7 +939,7 @@ function acasForm(sid,a){
  const s=get('servicos',sid);const DS=DB.doadoras.filter(d=>d.situacao!=='Inativo'&&d.clienteId===s.clienteId);
  openForm({title:a?'Editar acasalamento':'Adicionar doadora',cli:s.clienteId,data:a?{...a,doaTxt:lblDoa(get('doadoras',a.doadoraId))}:{doses:1},wide:1,fields:[
   {k:'doaTxt',l:'Doadora',req:1,w:2,list:DS.map(lblDoa).sort((x,y)=>x.localeCompare(y,'pt-BR',{numeric:true})),h:'<span class="dhint" id="doaHint">Digite o nome, o número ou o RGD da doadora.</span>'},
-  {k:'semenId',l:'Touro · partida (saldo)',t:'select',o:DB.semen.map(l=>[l.id,semLbl(l)+' ('+nf1(semSaldo(l))+')']),req:1,w:2},
+  {k:'semenId',l:'Touro · partida (saldo)',t:'select',o:DB.semen.filter(l=>!l.hist||l.id===a?.semenId).map(l=>[l.id,semLbl(l)+' ('+nf1(semSaldo(l))+')']),req:1,w:2},
   {sec:'Classificação dos oócitos'},{k:'g1',l:'G1',t:'number',w:1},{k:'g2',l:'G2',t:'number',w:1},{k:'g3',l:'G3',t:'number',w:1},{k:'sc',l:'Desnudo (S/C)',t:'number',w:1},{k:'deg',l:'Degenerados',t:'number',w:1},
   {k:'doses',l:'Doses de sêmen',t:'number',w:1},{k:'obs',l:'Observação',t:'text',w:2}],
   note:'Viáveis = G1 + G2 + G3. Cultivados = G1 + G2 + G3 + desnudo (calculado sozinho; ajuste na aba Cultivo se precisar). Total = cultivados + degenerados.',
@@ -1059,7 +1059,7 @@ const ACT={
  newSem:()=>{if(!DB.touros.length){toast('Cadastre o touro primeiro');go('touros');return}semForm()},extrato:id=>extrato(id),movE:id=>movForm(id,'E'),movS:id=>movForm(id,'S'),
  delMov:id=>{const m=get('semMov',id);DB.semMov=DB.semMov.filter(x=>x!==m);save();extrato(m.loteId);render()},
  delSem:id=>{if(DB.acas.some(a=>a.semenId===id)){toast('Partida usada em FIV não pode ser excluída');return}confirmDlg('Excluir esta partida e seu extrato?',()=>{DB.semen=DB.semen.filter(l=>l.id!==id);DB.semMov=DB.semMov.filter(m=>m.loteId!==id);save()},'Excluir','neg')},
- fatOne:id=>{get('servicos',id).faturado=today();save();closeDlg();render();toast('Serviço faturado')},unfat:id=>{get('servicos',id).faturado='';save();closeDlg();render();toast('Faturamento estornado')},
+ fatOne:id=>{get('servicos',id).faturado=today();save();closeDlg();render();toast('Serviço faturado')},unfat:id=>{Object.assign(get('servicos',id),{faturado:'',fatNb:false});save();closeDlg();render();toast('Faturamento estornado')},
  fatDet:id=>{const s=get('servicos',id);if(!s)return;const vv=valor(s);FORM=null;openDlg('Serviço '+seq(s)+' · '+N.cli(s.clienteId),`<p class="muted" style="margin-top:0">${br(s.data)} · ${esc(N.loc(s.localId))} · ${esc(s.modalidade||'Embrião')}${s.faturado?' · faturado em '+br(s.faturado):''}</p>`+cobTbl(vv)+painelBox(s),`${btn('Fatura em PDF','fatPdf',id,'em',IC.dl)}${btn('Relatório do serviço','printServ',id,'',IC.print)}${btn('Abrir serviço','goServCob',id)}${s.faturado?btn('Estornar','unfat',id,'neg'):btn('Marcar como faturado','fatOne',id)}<button class="btn tr" data-a="close">Fechar</button>`,1);$('#dbox').dataset.fat=id},
  pubOn:id=>{if(!curBase()&&!DB.config.pubBase){toast('Abra o app pelo endereço publicado para gerar o link');return}pubCreate(id);pubAfter(id);toast('Link do painel criado')},
  pubOff:id=>confirmDlg('Desativar o link do painel? Quem tiver o link ou o QR code deixa de ver os resultados. Dá para reativar depois.',()=>{const p=pubOf(id);if(p){p.ativo=false;p.atualizado=Date.now();save()}render();toast('Link desativado')},'Desativar','neg'),
@@ -1395,7 +1395,7 @@ function printDoc(title,body){if(inFrame){toast('Para imprimir ou salvar em PDF,
 const pgrid=a=>`<div class="pg">${a.map(([l,v])=>`<div><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
 const ptbl=(h,rows,foot)=>`<table class="pt"><thead><tr>${h.map(x=>`<th${x[1]?' class="n"':''}>${x[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td${h[i][1]?' class="n"':''}>${v}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}">Sem registros</td></tr>`}</tbody>${foot?`<tfoot><tr>${foot.map((v,i)=>`<td${h[i][1]?' class="n"':''}>${v}</td>`).join('')}</tr></tfoot>`:''}</table>`;
 function printServ(id){const s=get('servicos',id);if(!s)return;const A=acasOf(id),st=servStats(s),vv=valor(s);
- const info=pgrid([['Cliente',N.cli(s.clienteId)],['Serviço',seq(s)],['Data da OPU',br(s.data)],['Local',N.loc(s.localId)],['Veterinário',N.eq(s.vetId)],['Técnico',N.eq(s.tecId)],...(s.embId?[['Embriologista',N.eq(s.embId)]]:[]),['Modalidade',s.modalidade||'Embrião'],['KM rodados',s.km?nf1(s.km):'—'],['Situação',s.faturado?'Faturado em '+br(s.faturado):'A faturar']]);
+ const info=pgrid([['Cliente',N.cli(s.clienteId)],['Serviço',seq(s)],['Data da OPU',br(s.data)],['Local',N.loc(s.localId)],['Veterinário',N.eq(s.vetId)],['Técnico',N.eq(s.tecId)],...(s.embId?[['Embriologista',N.eq(s.embId)]]:[]),['Modalidade',s.modalidade||'Embrião'],['KM rodados',s.km?nf1(s.km):'—'],['Situação',s.faturado?(s.fatNb?'Faturado na NetBovino':'Faturado em '+br(s.faturado)):'A faturar']]);
  const prod=ptbl([['Doadora'],['Touro'],['Total',1],['Viáveis',1],['Cultiv.',1],['Cliv.',1],['Emb.',1],['Blasto',1],['TE',1],['DT',1],['VT',1],['Desc.',1]],A.map(a=>[esc(N.doa(a.doadoraId)),esc(N.tou(get('semen',a.semenId)?.touroId)),totO(a),viav(a),cultOf(a),a.cliv??'—',a.emb??'—',a.emb!=null?pct(a.emb,cultOf(a)):'—',teFresh(a.id),congQ(a.id,'DT'),congQ(a.id,'VT'),a.desc||0]),['Total','',st.oo,st.vi,st.cult,st.cliv,st.emb,pct(st.emb,st.cult),sum(A,a=>teFresh(a.id)),sum(A,a=>congQ(a.id,'DT')),sum(A,a=>congQ(a.id,'VT')),sum(A,a=>a.desc)]);
  const cob=ptbl([['Item'],['Qtde',1],['Valor unitário',1],['Subtotal',1]],vv.it.map(i=>[esc(i.d),nf1(i.q)+' '+esc(i.un),brl(i.u),brl(i.t)]),['Total','','',brl(vv.v)]);
  printDoc('Relatório do serviço '+seq(s),info+'<h3>Produção de embriões</h3>'+prod+'<h3>Cobrança</h3>'+cob)}
@@ -1422,11 +1422,12 @@ function remapRefs(x,M){if(!x||typeof x!=='object')return x;let y=x;for(const [k
 const CNAME={centrais:['central','centrais'],clientes:['cliente','clientes'],locais:['local','locais'],touros:['touro','touros'],doadoras:['doadora','doadoras'],receptoras:['receptora','receptoras'],equipe:['pessoa da equipe','pessoas da equipe'],semen:['partida de sêmen','partidas de sêmen'],semMov:['movimento de sêmen','movimentos de sêmen'],servicos:['serviço','serviços'],acas:['acasalamento','acasalamentos'],estoque:['lote de embriões','lotes de embriões'],tes:['transferência','transferências'],protocolos:['protocolo','protocolos']};
 function mergeImport(d){const MAP={},res={},order=['clientes','centrais','equipe','locais','touros','doadoras','receptoras','semen','semMov','servicos','acas','estoque','tes','protocolos'];
  order.filter(c=>Array.isArray(d[c])).forEach(c=>{let nw=0,up=0;d[c].forEach(x=>{if(!x||typeof x!=='object')return;
-  x=remapRefs(x,MAP);let cur=x.id&&DB[c].find(y=>y.id===x.id);
+  x=remapRefs(x,MAP);let cur=x.id&&DB[c].find(y=>y.id===x.id);const byId=!!cur;
   if(!cur&&x.cod)cur=DB[c].find(y=>y.cod&&String(y.cod)===String(x.cod));
+  if(!cur&&x.brinco&&c==='receptoras')cur=DB[c].find(y=>normTxt(y.brinco)===normTxt(x.brinco)&&(y.clienteId||'')===(x.clienteId||''));
   if(!cur&&x.nome&&['clientes','centrais','locais','touros','equipe'].includes(c))cur=DB[c].find(y=>normTxt(y.nome)===normTxt(x.nome));
   if(!cur&&x.nome&&c==='doadoras')cur=DB[c].find(y=>normDoa(y.nome)===normDoa(x.nome)&&(y.clienteId||'')===(x.clienteId||''));
-  if(cur){if(x.id&&cur.id!==x.id)(MAP[c]=MAP[c]||{})[x.id]=cur.id;Object.entries(x).forEach(([k,v])=>{if(k!=='id'&&v!==''&&v!=null)cur[k]=v});up++}else{DB[c].push({...x,id:x.id||uid()});nw++}});res[c]={nw,up}});
+  if(cur){if(x.id&&cur.id!==x.id)(MAP[c]=MAP[c]||{})[x.id]=cur.id;Object.entries(x).forEach(([k,v])=>{if(k!=='id'&&v!==''&&v!=null&&(byId||cur[k]===''||cur[k]==null))cur[k]=v});up++}else{DB[c].push({...x,id:x.id||uid()});nw++}});res[c]={nw,up}});
  const nm=CNAME;
  const parts=Object.entries(res).filter(([c])=>c!=='semMov').map(([c,r])=>pl(r.nw+r.up,(nm[c]||[c,c])[0],(nm[c]||[c,c])[1])+(r.up?' ('+r.nw+' novos, '+r.up+' atualizados)':''));
  return {res,txt:parts.length?'Importado: '+parts.join(', '):'Nenhum cadastro encontrado no arquivo'}}
