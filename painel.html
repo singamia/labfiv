@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>Resultados da OPU</title>
+<link rel="icon" href="icon.svg">
+<style>
+/* Lab FIV · painel público de resultados (padrão SAP Fiori Horizon, tema claro) */
+:root{color-scheme:light;--bg:#f5f6f7;--sf:#fff;--ink:#1d2d3e;--ink2:#556b82;--ln:#e5e5e5;--brt:#0064d9;--brand:#0070f2;--pos:#256f3a;--sh:0 0 .125rem rgba(34,53,72,.15),0 .125rem .5rem rgba(34,53,72,.15);
+ --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--bar:#0070f2;--track:#eef1f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "72","72full","Segoe UI",-apple-system,Roboto,Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+.shell{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;height:56px;padding:0 max(16px,env(safe-area-inset-left));background:var(--sf);box-shadow:0 1px 0 var(--ln)}
+.shell img{height:36px;max-width:150px;object-fit:contain;mix-blend-mode:multiply}
+.shell b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shell .sp{flex:1}.shell small{color:var(--ink2);font-size:13px;white-space:nowrap}
+main{max-width:1280px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 40px}
+.hdr{position:relative;overflow:hidden;background:var(--sf);border-radius:16px;box-shadow:var(--sh);padding:22px 24px 20px 30px}
+.hdr::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--brand)}
+.hdr .k{margin:0;color:var(--ink2);font-size:13px}
+.hdr h1{margin:2px 0 0;font-size:26px;line-height:1.2;font-weight:700}
+.hdr .sub{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.attrs{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:16px}
+.attrs div{display:flex;flex-direction:column;min-width:0}.attrs span{font-size:12px;color:var(--ink2)}.attrs b{font-size:14px;font-weight:600}
+.st{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;vertical-align:4px}
+.st.pos{background:#f5fae5;color:var(--pos);box-shadow:inset 0 0 0 1px #bde986}.st.inf{background:#e8f3ff;color:#0057d2;box-shadow:inset 0 0 0 1px #89c2ff}
+.strip{margin-top:16px;padding:12px 16px;border-radius:12px;background:#e8f3ff;box-shadow:inset 0 0 0 1px #89c2ff;color:#00306b}
+h2{margin:28px 0 12px;font-size:18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
+.tile{background:var(--sf);border-radius:16px;box-shadow:var(--sh);padding:14px 16px 12px;display:flex;flex-direction:column;min-height:148px}
+.tile h3{margin:0;font-size:14px;font-weight:600;line-height:1.25}
+.tile .s{color:var(--ink2);font-size:12.5px;margin-top:2px}
+.tile .v{margin-top:auto;font-size:34px;line-height:1.1;font-weight:300;color:var(--ink);white-space:nowrap}
+.tile .v small{font-size:16px;color:var(--ink2);margin-left:3px}
+.tile .f{color:var(--ink2);font-size:12.5px;margin-top:4px}
+.tile .mb{height:6px;border-radius:3px;background:var(--track);margin-top:8px;overflow:hidden}.tile .mb i{display:block;height:100%;border-radius:3px;background:var(--bar)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:12px}
+.card{background:var(--sf);border-radius:16px;box-shadow:var(--sh);padding:16px 18px 18px;min-width:0}
+.card h3{margin:0;font-size:16px}.card .s{margin:2px 0 12px;color:var(--ink2);font-size:13px}
+.hb{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;align-items:center;gap:6px 10px}
+.hb .l{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .t{height:18px;background:var(--track);border-radius:0 4px 4px 0;position:relative}
+.hb .t i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.hb .n{font-size:13px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.hb .n em{font-style:normal;color:var(--ink2);margin-left:6px}
+.hb>[data-tip]{cursor:default}
+.stack{display:flex;height:28px;border-radius:4px;overflow:hidden;gap:2px;background:var(--sf)}
+.stack i{display:block;height:100%;min-width:3px}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 16px;margin-top:14px}
+.lg div{display:flex;align-items:center;gap:8px;font-size:13px}.lg i{width:12px;height:12px;border-radius:3px;flex:none}.lg b{margin-left:auto;font-variant-numeric:tabular-nums}.lg em{font-style:normal;color:var(--ink2);min-width:44px;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-size:12px;font-weight:600;color:var(--ink2);text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--ln);vertical-align:middle}
+th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700;border-bottom:0}
+td .sm{display:block;color:var(--ink2);font-size:12px}
+.dl{display:none}
+.dl .it{padding:12px 0;border-bottom:1px solid var(--ln)}.dl .it:last-child{border-bottom:0}.dl .hd{display:flex;align-items:baseline;gap:8px}.dl .hd b{flex:1;min-width:0}.dl .hd .e{font-size:20px;font-weight:300;white-space:nowrap}.dl .hd .e small{font-size:12px;color:var(--ink2);margin-left:4px}
+.dl .sm{color:var(--ink2);font-size:12px}.dl .ch{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12.5px;color:var(--ink2)}.dl .ch b{color:var(--ink);font-weight:600}
+.foot{margin-top:28px;color:var(--ink2);font-size:12.5px;text-align:center;line-height:1.6}
+.msg{max-width:460px;margin:12vh auto 0;text-align:center;background:var(--sf);border-radius:16px;box-shadow:var(--sh);padding:32px 24px}
+.msg h1{font-size:20px;margin:0 0 8px}.msg p{color:var(--ink2);margin:0}
+.sk{background:linear-gradient(90deg,#eef1f4 25%,#f7f8f9 50%,#eef1f4 75%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:16px}
+@keyframes sk{to{background-position:-200% 0}}
+#tip{position:fixed;z-index:20;pointer-events:none;background:#fff;color:var(--ink);border-radius:8px;box-shadow:0 0 .125rem rgba(34,53,72,.2),0 .5rem 1.5rem rgba(34,53,72,.2);padding:8px 10px;font-size:13px;max-width:260px;display:none}
+#tip b{display:block}
+@media(max-width:640px){
+ .hdr{padding:20px 16px 18px 22px}.hdr h1{font-size:21px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:132px;padding:12px}.tile .v{font-size:28px}
+ .shell small{display:none}
+ .tw{display:none}.dl{display:block}
+}
+@media print{.shell{position:static}body{background:#fff}.tile,.card,.hdr{box-shadow:0 0 0 1px var(--ln)}}
+</style>
+</head>
+<body>
+<header class="shell"><img id="lg" alt="" hidden><b id="emp">Resultados da OPU</b><span class="sp"></span><small id="upd"></small></header>
+<main id="app"><div class="sk" style="height:150px"></div><div class="tiles" style="margin-top:16px"><div class="sk" style="height:140px"></div><div class="sk" style="height:140px"></div><div class="sk" style="height:140px"></div><div class="sk" style="height:140px"></div></div></main>
+<div id="tip" role="tooltip"></div>
+<script>
+(()=>{const H='https://singamia.github.io/labfiv/';if(!/\.github\.io$/.test(location.hostname))return;if(location.origin+location.pathname.replace(/[^/]*$/,'')===H)return;
+ try{const k=new URLSearchParams(location.search).get('k');if(k&&(sessionStorage.getItem('labfiv.campo.'+k)||'[]')!=='[]')return}catch(e){}
+ fetch(H+'manifest.json',{cache:'no-store'}).then(r=>{if(r.ok)location.replace(H+location.pathname.split('/').pop()+location.search+location.hash)}).catch(()=>{})})(); // endereço antigo → novo
+
+(()=>{
+const API='https://b9oey9ea62.execute-api.sa-east-1.amazonaws.com'; // AWS do laboratório (pilha labfiv)
+const qs=new URLSearchParams(location.search);const K=qs.get('k')||'';
+const api=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&qs.get('api')?qs.get('api'):API;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(v,d=0)=>Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=(a,b)=>b?nf(a/b*100,1)+'%':'—';
+const br=d=>d?String(d).slice(0,10).split('-').reverse().join('/'):'—';
+const sum=(a,f)=>a.reduce((s,x)=>s+(Number(f(x))||0),0);
+const fail=(t,m)=>{$('#app').innerHTML=`<div class="msg"><h1>${esc(t)}</h1><p>${esc(m)}</p></div>`};
+if(!/^[A-Za-z0-9_-]{8,64}$/.test(K)){fail('Link incompleto','Confira se o endereço foi copiado inteiro ou leia o QR code de novo.');return}
+const get=id=>fetch(api+'/pub/'+encodeURIComponent(id),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status));
+get(K).then(d=>{draw(d);if(d.emp)get(d.emp).then(brand).catch(()=>{})}).catch(e=>{
+ if(e===404)fail('Painel indisponível','Este link foi desativado pelo laboratório ou não existe mais.');
+ else fail('Não foi possível carregar','Verifique a sua conexão com a internet e tente de novo.')});
+function brand(e){if(!e)return;if(e.razao){$('#emp').textContent=e.razao;document.title='Resultados da OPU · '+e.razao}
+ if(/^data:image\/(png|jpeg|webp);base64,/.test(e.logo||'')){const i=$('#lg');i.src=e.logo;i.hidden=false}
+ if(/^#[0-9a-f]{6}$/i.test(e.cor||''))document.documentElement.style.setProperty('--brand',e.cor);
+ const f=$('#foot');if(f)f.innerHTML=[esc(e.razao),e.mapa?'Registro MAPA '+esc(e.mapa):'',esc(e.cidade),esc(e.telefone)].filter(Boolean).join(' · ')+'<br>'+f.dataset.base}
+function tile(t,s,v,u,f,bar){return `<div class="tile"><h3>${t}</h3>${s?`<div class="s">${s}</div>`:''}<div class="v">${v}${u?`<small>${u}</small>`:''}</div>${bar!=null?`<div class="mb"><i style="width:${Math.max(0,Math.min(100,bar))}%"></i></div>`:''}${f?`<div class="f">${f}</div>`:''}</div>`}
+function hbars(rows,max,total){max=max||Math.max(1,...rows.map(r=>r.v));
+ return `<div class="hb">${rows.map(r=>{const tip=`<b>${esc(r.l)}</b>${nf(r.v)}${total?' · '+pc(r.v,total):''}${r.tip?'<br>'+r.tip:''}`;return `<div class="l" title="${esc(r.l)}">${esc(r.l)}</div><div class="t" data-tip="${esc(tip)}"><i style="width:${r.v/max*100}%"></i></div><div class="n">${nf(r.v)}${total?`<em>${pc(r.v,total)}</em>`:''}</div>`}).join('')}</div>`}
+function draw(d){const S=d.serv||{},D=d.doadoras||[];
+ const n=D.length,oo=sum(D,x=>x.oo),vi=sum(D,x=>x.vi),cu=sum(D,x=>x.cu),clOk=D.some(x=>x.cl!=null),cl=sum(D,x=>x.cl),emOk=D.some(x=>x.em!=null),em=sum(D,x=>x.em);
+ const te=sum(D,x=>x.te),dt=sum(D,x=>x.dt),vt=sum(D,x=>x.vt),de=sum(D,x=>x.de),ne=sum(D,x=>x.ne),disp=Math.max(0,em-te-dt-vt-de-ne);const g=d.diag||{};
+ const md=v=>n?nf(v/n,1):'—';
+ $('#upd').textContent=d.atualizado?'Atualizado em '+new Date(d.atualizado).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'';
+ const fase=emOk?['Embriões lançados','pos']:['Em cultivo','inf'];
+ let h=`<section class="hdr"><p class="k">Resultados da produção in vitro · ${esc(S.num||'')}</p><h1>${esc(S.cliente||'Cliente')}<span class="st ${fase[1]}">${fase[0]}</span></h1><p class="sub">OPU de ${br(S.data)}${S.local?' · '+esc(S.local):''}</p>
+ <div class="attrs">${[['Data da OPU',br(S.data)],['Local',S.local],['Modalidade',S.modalidade],['Veterinário',S.vet],['Embriologista',S.embr],['Avaliação D7',br(S.d7)]].filter(x=>x[1]&&x[1]!=='—').map(([l,v])=>`<div><span>${l}</span><b>${esc(v)}</b></div>`).join('')}</div></section>`;
+ if(!emOk)h+=`<div class="strip">Os embriões ainda estão em cultivo. A avaliação está prevista para ${br(S.d7)}; este painel se atualiza sozinho quando o laboratório lançar os resultados.</div>`;
+ h+=`<h2>Indicadores</h2><div class="tiles">`+
+  tile('Doadoras aspiradas','',nf(n),'','',null)+
+  tile('Oócitos totais','Recuperados na OPU',nf(oo),'',`Média de ${md(oo)} por doadora`,null)+
+  tile('Oócitos viáveis','Graus I a III',nf(vi),'',`${pc(vi,oo)} do total · ${md(vi)} por doadora`,oo?vi/oo*100:0)+
+  tile('Oócitos cultivados','Levados à FIV',nf(cu),'',`Média de ${md(cu)} por doadora`,null)+
+  (clOk?tile('Taxa de clivagem','Clivados ÷ cultivados',cu?nf(cl/cu*100,1):'—',cu?'%':'',`${nf(cl)} clivados`,cu?cl/cu*100:0):'')+
+  (emOk?tile('Embriões','Produzidos no D7',nf(em),'',`Média de ${md(em)} por doadora`,null)+
+   tile('Taxa de blastocisto','Embriões ÷ cultivados',cu?nf(em/cu*100,1):'—',cu?'%':'',`${nf(em)} de ${nf(cu)} cultivados`,cu?em/cu*100:0)+
+   tile('Transferidos','A fresco',nf(te),'',em?pc(te,em)+' dos embriões':'',null)+
+   tile('Congelados','DT e vitrificados',nf(dt+vt),'',`DT ${nf(dt)} · VT ${nf(vt)}`,null)+
+   tile('Descartados','E não envasados',nf(de+ne),'',`Descartados ${nf(de)} · não envasados ${nf(ne)}`,null):'')+
+  (g.d30?tile('Prenhez P30','Sobre receptoras diagnosticadas',nf(g.p30/g.d30*100,1),'%',`${nf(g.p30)} prenhes de ${nf(g.d30)} diagnosticadas`,g.p30/g.d30*100):'')+`</div>`;
+ const fun=[{l:'Oócitos totais',v:oo},{l:'Viáveis',v:vi},{l:'Cultivados',v:cu},...(clOk?[{l:'Clivados',v:cl}]:[]),...(emOk?[{l:'Embriões',v:em}]:[])];
+ h+=`<h2>Produção</h2><div class="grid"><section class="card"><h3>Funil da produção</h3><p class="s">Quantidade em cada etapa e percentual sobre os oócitos totais</p>${hbars(fun,oo,oo)}</section>`;
+ if(emOk&&em){const ds=[['Transferidos a fresco',te,'--s1'],['Congelados DT',dt,'--s2'],['Vitrificados',vt,'--s3'],['Descartados',de,'--s4'],['Não envasados',ne,'--s5'],['Disponíveis',disp,'--s6']].filter(x=>x[1]>0);
+  h+=`<section class="card"><h3>Destino dos embriões</h3><p class="s">${nf(em)} embriões produzidos</p><div class="stack">${ds.map(([l,v,c])=>`<i style="flex:${v};background:var(${c})" data-tip="${esc(`<b>${l}</b>${nf(v)} · ${pc(v,em)}`)}"></i>`).join('')}</div>
+  <div class="lg">${ds.map(([l,v,c])=>`<div><i style="background:var(${c})"></i>${l}<b>${nf(v)}</b><em>${pc(v,em)}</em></div>`).join('')}</div></section>`}
+ h+=`</div>`;
+ if(emOk&&n){const byD=D.map(x=>({l:x.n,v:Number(x.em)||0,tip:`Touro: ${esc(x.t)}<br>Cultivados: ${nf(x.cu)} · Blasto: ${pc(x.em,x.cu)}`})).sort((a,b)=>b.v-a.v);
+  const tm={};D.forEach(x=>{const k=x.t||'—';tm[k]=tm[k]||{v:0,cu:0,n:0};tm[k].v+=Number(x.em)||0;tm[k].cu+=Number(x.cu)||0;tm[k].n++});
+  const byT=Object.entries(tm).map(([l,o])=>({l,v:o.v,tip:`${o.n} doadora(s) · Blasto: ${pc(o.v,o.cu)}`})).sort((a,b)=>b.v-a.v);
+  h+=`<div class="grid" style="margin-top:12px"><section class="card"><h3>Embriões por doadora</h3><p class="s">Ordenado do maior para o menor</p>${hbars(byD,0,em)}</section><section class="card"><h3>Embriões por touro</h3><p class="s">Total de embriões por touro usado</p>${hbars(byT,0,em)}</section></div>`}
+ const R=D.slice().sort((a,b)=>(Number(b.em)||0)-(Number(a.em)||0)||(b.vi-a.vi));
+ h+=`<h2>Resultados por doadora</h2><section class="card"><div class="tw"><table><thead><tr><th>Doadora</th><th class="n">Oócitos</th><th class="n">Viáveis</th><th class="n">Cultivados</th>${clOk?'<th class="n">Clivados</th>':''}${emOk?'<th class="n">Embriões</th><th class="n">Blasto</th><th class="n">TE</th><th class="n">Cong.</th>':''}</tr></thead><tbody>
+ ${R.map(x=>`<tr><td><b>${esc(x.n)}</b><span class="sm">${esc(x.t)}</span></td><td class="n">${nf(x.oo)}</td><td class="n">${nf(x.vi)}</td><td class="n">${nf(x.cu)}</td>${clOk?`<td class="n">${x.cl==null?'—':nf(x.cl)}</td>`:''}${emOk?`<td class="n"><b>${x.em==null?'—':nf(x.em)}</b></td><td class="n">${x.em==null?'—':pc(x.em,x.cu)}</td><td class="n">${nf(x.te)}</td><td class="n">${nf(x.dt+x.vt)}</td>`:''}</tr>`).join('')}</tbody>
+ <tfoot><tr><td>Total · ${nf(n)} doadoras</td><td class="n">${nf(oo)}</td><td class="n">${nf(vi)}</td><td class="n">${nf(cu)}</td>${clOk?`<td class="n">${nf(cl)}</td>`:''}${emOk?`<td class="n">${nf(em)}</td><td class="n">${pc(em,cu)}</td><td class="n">${nf(te)}</td><td class="n">${nf(dt+vt)}</td>`:''}</tr></tfoot></table></div><div class="dl">${R.map(x=>`<div class="it"><div class="hd"><b>${esc(x.n)}</b>${emOk?`<span class="e">${x.em==null?'—':nf(x.em)}<small>embriões</small></span>`:''}</div><div class="sm">${esc(x.t)}</div><div class="ch"><span>Oócitos <b>${nf(x.oo)}</b></span><span>Viáveis <b>${nf(x.vi)}</b></span><span>Cultivados <b>${nf(x.cu)}</b></span>${clOk&&x.cl!=null?`<span>Clivados <b>${nf(x.cl)}</b></span>`:''}${emOk&&x.em!=null?`<span>Blasto <b>${pc(x.em,x.cu)}</b></span>${x.te?`<span>TE <b>${nf(x.te)}</b></span>`:''}${x.dt+x.vt?`<span>Cong. <b>${nf(x.dt+x.vt)}</b></span>`:''}`:''}</div></div>`).join('')}<div class="it"><div class="hd"><b>Total · ${nf(n)} doadoras</b>${emOk?`<span class="e">${nf(em)}<small>embriões</small></span>`:''}</div><div class="ch"><span>Oócitos <b>${nf(oo)}</b></span><span>Viáveis <b>${nf(vi)}</b></span><span>Cultivados <b>${nf(cu)}</b></span>${emOk?`<span>Blasto <b>${pc(em,cu)}</b></span>`:''}</div></div></div></section>`;
+ h+=`<div class="foot" id="foot" data-base="Painel gerado pelo Lab FIV · atualizado em ${d.atualizado?new Date(d.atualizado).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'—'}">Painel gerado pelo Lab FIV</div>`;
+ $('#app').innerHTML=h;document.title='Resultados da OPU · '+(S.cliente||'')}
+// dicas ao passar o mouse ou tocar
+const tip=$('#tip');let on=null;
+const show=(el,x,y)=>{tip.innerHTML=el.dataset.tip;tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(innerWidth-w-8,Math.max(8,x+12))+'px';tip.style.top=Math.max(8,y-h-12)+'px'};
+document.addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el){on=el;show(el,e.clientX,e.clientY)}else if(on){on=null;tip.style.display='none'}});
+document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el)show(el,e.clientX,e.clientY);else tip.style.display='none'});
+})();
+</script>
+</body>
+</html>

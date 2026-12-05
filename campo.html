@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>Ficha de campo</title>
+<link rel="icon" href="icon.svg">
+<style>
+/* Lab FIV · envio da ficha de campo pelo técnico (sem login, só leitura + envio de fotos) */
+:root{color-scheme:light;--bg:#f5f6f7;--sf:#fff;--ink:#1d2d3e;--ink2:#556b82;--ln:#e5e5e5;--brt:#0064d9;--brand:#0070f2;--pos:#256f3a;--neg:#aa0808;--sh:0 0 .125rem rgba(34,53,72,.15),0 .125rem .5rem rgba(34,53,72,.15)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "72","72full","Segoe UI",-apple-system,Roboto,Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+.shell{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;height:54px;padding:0 16px;background:var(--sf);box-shadow:0 1px 0 var(--ln)}
+.shell img{height:32px;max-width:120px;object-fit:contain;mix-blend-mode:multiply}.shell b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:720px;margin:0 auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
+.hdr{position:relative;overflow:hidden;background:var(--sf);border-radius:16px;box-shadow:var(--sh);padding:18px 18px 16px 24px}
+.hdr::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--brand)}
+.hdr .k{margin:0;color:var(--ink2);font-size:13px}.hdr h1{margin:2px 0 0;font-size:22px;line-height:1.25}
+.attrs{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:14px}.attrs div{display:flex;flex-direction:column;min-width:0}.attrs span{font-size:12px;color:var(--ink2)}.attrs b{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.send{margin-top:14px;background:var(--sf);border-radius:16px;box-shadow:var(--sh);padding:18px}
+.send h2{margin:0 0 4px;font-size:17px}.send p{margin:0;color:var(--ink2);font-size:14px}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;padding:16px;border:0;border-radius:12px;background:var(--brt);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer;min-height:56px}
+.big:active{filter:brightness(.92)}.big[disabled]{opacity:.6}
+.big svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prog{margin-top:12px;display:none}.prog .bar{height:8px;border-radius:4px;background:#eef1f4;overflow:hidden}.prog .bar i{display:block;height:100%;width:0;background:var(--brt);transition:width .2s}.prog small{display:block;margin-top:6px;color:var(--ink2);font-size:13px}
+.ok{margin-top:12px;padding:12px 14px;border-radius:12px;background:#f5fae5;box-shadow:inset 0 0 0 1px #bde986;color:var(--pos);font-weight:600;display:none}
+.er{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff4f2;box-shadow:inset 0 0 0 1px #ffbfb0;color:var(--neg);display:none}
+h3{margin:22px 4px 10px;font-size:16px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gal figure{margin:0;position:relative}.gal .del{position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:17px;border:0;background:rgba(255,255,255,.95);box-shadow:0 1px 4px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;cursor:pointer}.gal .del svg{width:18px;height:18px;fill:none;stroke:var(--neg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.retry{margin-top:10px;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--neg);background:#fff;color:var(--neg);font:inherit;font-weight:600;cursor:pointer}.gal img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-shadow:inset 0 0 0 1px var(--ln);background:#eef1f4}.gal figcaption{font-size:11.5px;color:var(--ink2);margin-top:3px}
+.card{background:var(--sf);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--ln);font-size:14px}.row:first-child{border-top:0}.row div{flex:1;min-width:0}.row small{display:block;color:var(--ink2);font-size:12.5px}.row b.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.lock{display:flex;gap:8px;align-items:flex-start;margin:14px 4px 0;color:var(--ink2);font-size:13px}.lock svg{flex:none;width:16px;height:16px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2}
+.msg{max-width:460px;margin:12vh auto 0;text-align:center;background:var(--sf);border-radius:16px;box-shadow:var(--sh);padding:30px 22px}.msg h1{font-size:20px;margin:0 0 8px}.msg p{color:var(--ink2);margin:0}
+.muted{color:var(--ink2)}
+.sk{background:linear-gradient(90deg,#eef1f4 25%,#f7f8f9 50%,#eef1f4 75%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:16px}@keyframes sk{to{background-position:-200% 0}}
+</style>
+</head>
+<body>
+<header class="shell"><img id="lg" alt="" hidden><b id="emp">Ficha de campo</b></header>
+<main id="app"><div class="sk" style="height:160px"></div><div class="sk" style="height:130px;margin-top:14px"></div></main>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<script>
+(()=>{const H='https://singamia.github.io/labfiv/';if(!/\.github\.io$/.test(location.hostname))return;if(location.origin+location.pathname.replace(/[^/]*$/,'')===H)return;
+ try{const k=new URLSearchParams(location.search).get('k');if(k&&(sessionStorage.getItem('labfiv.campo.'+k)||'[]')!=='[]')return}catch(e){}
+ fetch(H+'manifest.json',{cache:'no-store'}).then(r=>{if(r.ok)location.replace(H+location.pathname.split('/').pop()+location.search+location.hash)}).catch(()=>{})})(); // endereço antigo → novo
+
+(()=>{
+const API='https://b9oey9ea62.execute-api.sa-east-1.amazonaws.com'; // AWS do laboratório (pilha labfiv)
+const qs=new URLSearchParams(location.search),K=qs.get('k')||'';
+const api=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&qs.get('api')?qs.get('api'):API;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const br=d=>d?String(d).slice(0,10).split('-').reverse().join('/'):'—';
+const hora=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const thumbOk=t=>typeof t==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(t);
+const fail=(t,m)=>{$('#app').innerHTML=`<div class="msg"><h1>${esc(t)}</h1><p>${esc(m)}</p></div>`};
+if(!/^[A-Za-z0-9_-]{8,64}$/.test(K)){fail('Link incompleto','Confira se o endereço foi copiado inteiro. Peça um novo link ao laboratório se precisar.');return}
+let D=null,sent=[],pend=[];const PK='labfiv.campo.'+K;try{pend=JSON.parse(sessionStorage.getItem(PK)||'[]')}catch(e){pend=[]}
+const savePend=()=>{try{sessionStorage.setItem(PK,JSON.stringify(pend))}catch(e){}};
+const load=()=>fetch(api+'/campo/'+encodeURIComponent(K),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status));
+load().then(d=>{D=d;draw();if(d.emp)fetch(api+'/pub/'+encodeURIComponent(d.emp),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(brand).catch(()=>{})}).catch(e=>{
+ if(e===404)fail('Link indisponível','Este link venceu ou foi desativado pelo laboratório. Peça um novo link.');
+ else fail('Sem conexão','Não foi possível abrir o link. Verifique a internet e tente de novo.')});
+function brand(e){if(!e)return;if(e.razao)$('#emp').textContent=e.razao;if(/^data:image\/(png|jpeg|webp);base64,/.test(e.logo||'')){const i=$('#lg');i.src=e.logo;i.hidden=false}
+ if(/^#[0-9a-f]{6}$/i.test(e.cor||''))document.documentElement.style.setProperty('--brand',e.cor)}
+function draw(){const S=D.serv||{},E=D.embrioes||[],T=D.tes||[],F=(D.fotos||[]);
+ const at=[['Data da OPU',br(S.data)],['Local',S.local],['Veterinário',S.vet],['Responsável TE',S.resp],['Modalidade',S.modalidade],['Avaliação D7',br(S.d7)]].filter(x=>x[1]&&x[1]!=='—');
+ let h=`<section class="hdr"><p class="k">Ficha de campo · ${esc(S.num||'')}</p><h1>${esc(S.cliente||'Cliente')}</h1><div class="attrs">${at.map(([l,v])=>`<div><span>${l}</span><b>${esc(v)}</b></div>`).join('')}</div></section>
+ <section class="send"><h2>Enviar a foto da ficha</h2><p>Tire a foto da ficha preenchida, com boa luz e a folha inteira aparecendo. Depois toque no botão e escolha a foto na galeria.</p>
+ <button class="big" id="pick"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Escolher foto da galeria</button>
+ <div class="prog" id="prog"><div class="bar"><i id="bar"></i></div><small id="pst"></small></div><div class="ok" id="ok"></div><div class="er" id="er"></div></section>`;
+ const all=F.concat(sent.filter(x=>!F.some(f=>f.id===x.id)));
+ h+=`<h3>Fotos já enviadas (${all.length})</h3>`+(all.length?`<div class="gal">${all.map(f=>`<figure>${thumbOk(f.thumb)?`<img src="${f.thumb}" alt="">`:'<img alt="">'}${f.origem==='campo'&&Date.now()-f.em<864e5?`<button class="del" data-del="${esc(f.id)}" aria-label="Excluir foto"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>`:''}<figcaption>${f.origem==='lab'?'Laboratório':'Campo'} · ${hora(f.em)}</figcaption></figure>`).join('')}</div>`:'<p class="muted" style="margin:0 4px">Nenhuma foto enviada ainda.</p>')+(all.some(f=>f.origem==='campo'&&Date.now()-f.em<864e5)?'<p class="muted" style="margin:8px 4px 0;font-size:13px">Enviou a foto errada? Toque na lixeira para excluir. Dá para excluir até 24 horas depois do envio.</p>':'');
+ if(E.length)h+=`<h3>Embriões do serviço</h3><div class="card">${E.map(x=>`<div class="row"><div><b>${esc(x.doa)}</b><small>${esc(x.tou)}</small></div><b class="n">${x.emb==null?'em cultivo':x.disp+' disp. de '+x.emb}</b></div>`).join('')}</div>`;
+ h+=`<h3>Transferências registradas (${T.length})</h3>`+(T.length?`<div class="card">${T.map(t=>`<div class="row"><div><b>Receptora ${esc(t.rec)}</b><small>${esc(t.emb)}</small></div><span class="muted">${br(t.data)}</span></div>`).join('')}</div>`:'<p class="muted" style="margin:0 4px">Nenhuma transferência registrada no sistema ainda.</p>');
+ h+=`<p class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Por este link você só envia fotos. Os dados do serviço são lançados e alterados pelo laboratório.</p>`;
+ $('#app').innerHTML=h;document.title='Ficha de campo · '+(S.cliente||'');$('#pick').onclick=()=>$('#file').click();
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>excluir(b.dataset.del));
+ if(pend.length){const r=$('#er');r.innerHTML=`${pend.length===1?'1 foto não foi enviada':pend.length+' fotos não foram enviadas'}. Verifique a internet e tente de novo.<br><button class="retry" id="retry">Tentar enviar de novo</button>`;r.style.display='block';$('#retry').onclick=()=>enviar([])}}
+async function excluir(fid){if(!confirm('Excluir esta foto? O laboratório deixa de vê-la.'))return;
+ try{const x=await fetch(api+'/campo/'+encodeURIComponent(K),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({excluir:fid})});const j=await x.json().catch(()=>({}));if(!x.ok)throw new Error(j.erro||'erro '+x.status);
+  sent=sent.filter(f=>f.id!==fid);if(D)D.fotos=(D.fotos||[]).filter(f=>f.id!==fid);try{D=await load()}catch(e){}draw();const o=$('#ok');o.textContent='Foto excluída.';o.style.display='block'}
+ catch(e){alert('Não foi possível excluir: '+e.message)}}
+function prep(f){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=()=>rej(new Error('não consegui ler o arquivo'));fr.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('formato de imagem não suportado'));
+ im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight;const k=Math.min(1,2200/Math.max(w,h));w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+  let q=.82,u=c.toDataURL('image/jpeg',q);while(u.length>1.8e6*1.37&&q>.45){q-=.08;u=c.toDataURL('image/jpeg',q)}const tk=Math.min(1,220/Math.max(w,h)),t=document.createElement('canvas');t.width=Math.max(1,Math.round(w*tk));t.height=Math.max(1,Math.round(h*tk));t.getContext('2d').drawImage(c,0,0,t.width,t.height);
+  res({img:u.split(',')[1],thumb:t.toDataURL('image/jpeg',.6),w,h,nome:f.name||'foto.jpg'})};im.src=fr.result};fr.readAsDataURL(f)})}
+function post(body,onp){return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('POST',api+'/campo/'+encodeURIComponent(K));x.setRequestHeader('Content-Type','application/json');
+ x.upload.onprogress=e=>{if(e.lengthComputable)onp(e.loaded/e.total)};x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}x.status===200?res(j):rej(new Error(j.erro||('erro '+x.status)))};x.onerror=()=>rej(new Error('sem conexão com a internet'));x.send(JSON.stringify(body))})}
+async function postRetry(p,onp){let last;for(let t=0;t<3;t++){try{return await post(p,onp)}catch(e){last=e;if(/inválida|JPEG|Limite/.test(e.message))break;await new Promise(r=>setTimeout(r,1500*(t+1)))}}throw last}
+async function enviar(files){const pick=$('#pick'),pr=$('#prog'),bar=$('#bar'),pst=$('#pst');pick.disabled=true;pr.style.display='block';$('#ok').style.display='none';$('#er').style.display='none';let n=0;const erros=[];
+ for(let i=0;i<files.length;i++){pst.textContent='Preparando a foto'+(files.length>1?` ${i+1} de ${files.length}`:'')+'…';try{const p=await prep(files[i]);pend.push(p);savePend()}catch(x){erros.push((files[i].name||'foto')+': '+x.message)}}
+ const fila=pend.slice();for(let i=0;i<fila.length;i++){const lb=fila.length>1?` ${i+1} de ${fila.length}`:'';pst.textContent='Enviando a foto'+lb+'…';bar.style.width='0';
+  try{const d=await postRetry(fila[i],f=>{bar.style.width=Math.round(f*100)+'%'});sent.push(d);n++;pend=pend.filter(x=>x!==fila[i]);savePend()}catch(x){erros.push((fila[i].nome||'foto')+': '+x.message)}}
+ pick.disabled=false;pr.style.display='none';try{D=await load()}catch(x){}draw();
+ if(n){const o=$('#ok');o.textContent=n===1?'✓ Foto enviada para o laboratório. Obrigado!':'✓ '+n+' fotos enviadas para o laboratório. Obrigado!';o.style.display='block';o.scrollIntoView({behavior:'smooth',block:'center'})}
+ if(erros.length){const r=$('#er');r.innerHTML='Não foi possível enviar:<br>'+erros.map(esc).join('<br>')+(pend.length?'<br><button class="retry" id="retry2">Tentar enviar de novo</button>':'');r.style.display='block';const b=$('#retry2');if(b)b.onclick=()=>enviar([]);r.scrollIntoView({behavior:'smooth',block:'center'})}}
+$('#file').addEventListener('change',e=>{const files=[...e.target.files];e.target.value='';if(files.length)enviar(files)});
+})();
+</script>
+</body>
+</html>
