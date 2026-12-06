@@ -389,18 +389,37 @@ function cfg0(){return {lab:'Lab FIV',d30:23,d60:53,precos:{opu:0,km:0,embriao:0
 function empty(){return {clientes:[],centrais:[],equipe:[],locais:[],touros:[],doadoras:[],receptoras:[],semen:[],semMov:[],servicos:[],acas:[],estoque:[],tes:[],protocolos:[],pub:[],fotos:[],campo:[],config:cfg0(),meta:{}}}
 let DB=empty();
 function load(){try{const r=localStorage.getItem(KEY);if(r){DB=Object.assign(empty(),JSON.parse(r));DB.config=Object.assign(cfg0(),DB.config);return true}}catch(e){}return false}
-function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('Não foi possível salvar neste navegador')}}
+function saveLocal(){const s=JSON.stringify(DB);if(USE_IDB){IDB.set('db',s).catch(e=>{console.error(e);toast('Não foi possível salvar neste aparelho')});return}try{localStorage.setItem(KEY,s)}catch(e){toast('Não foi possível salvar neste navegador')}}
 function save(){pubRefresh();saveLocal();if(CL.cfg){track();if(pend()&&['ok','err',''].includes(CL.st))CL.st='pend';cloudUI();schedSync()}}
 // ---------------- nuvem (AWS) ----------------
 const COLS=['clientes','centrais','equipe','locais','touros','doadoras','receptoras','semen','semMov','servicos','acas','estoque','tes','protocolos','pub','fotos','campo'];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// Banco do aparelho: IndexedDB (centenas de MB). O localStorage fica só para ajustes pequenos; sem IndexedDB, volta a usá-lo como antes.
+const IDB={db:null,open(){return new Promise((ok,no)=>{try{const q=indexedDB.open('labfiv',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error);q.onblocked=()=>no(new Error('IndexedDB bloqueado'))}catch(e){no(e)}})},
+ get(k){return new Promise((ok,no)=>{try{const q=this.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}})},
+ set(k,v){return new Promise((ok,no)=>{try{const t=this.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error||new Error('falha ao gravar'))}catch(e){no(e)}})}};
+let USE_IDB=false;
+async function storeInit(){let ok=false;
+ try{if(window.indexedDB){IDB.db=await IDB.open();USE_IDB=true}}catch(e){USE_IDB=false}
+ if(USE_IDB){try{
+   // dados gravados por versão anterior (no localStorage) passam para o IndexedDB e saem do localStorage
+   const ls=localStorage.getItem(KEY),lo=localStorage.getItem('labfiv.outbox');
+   if(ls){await IDB.set('db',ls);localStorage.removeItem(KEY)}
+   if(lo){await IDB.set('outbox',lo);localStorage.removeItem('labfiv.outbox')}
+   const d=await IDB.get('db');if(d){DB=Object.assign(empty(),JSON.parse(d));DB.config=Object.assign(cfg0(),DB.config);ok=true}
+   const o=await IDB.get('outbox');CL.out=o?JSON.parse(o):{};
+  }catch(e){console.error(e);USE_IDB=false}}
+ if(!USE_IDB){ok=load();CL.out=LS.get('labfiv.outbox',{})}
+ try{if(USE_IDB&&navigator.storage?.persist&&!/Firefox/.test(navigator.userAgent))navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{})}catch(e){}
+ return ok}
+function saveOut(o){if(o)CL.out=o;if(USE_IDB){IDB.set('outbox',JSON.stringify(CL.out)).catch(e=>console.error(e));return}LS.set('labfiv.outbox',CL.out)}
 const OLDC=new Set(['config','clientes','equipe','locais','touros','doadoras','receptoras','semen','semMov','servicos','acas','estoque','tes','protocolos']);
 const CL={srv:LS.get('labfiv.srv',1),cfg:LS.get('labfiv.cloud',null),auth:LS.get('labfiv.auth',null),out:LS.get('labfiv.outbox',{}),cur:LS.get('labfiv.cursor',0),last:LS.get('labfiv.last',0),st:'',err:'',busy:false,timer:0,ui:{mode:'login',email:'',session:'',msg:''}};
 let SNAP=new Map();
 const skey=k=>{const i=k.indexOf('#');return [k.slice(0,i),k.slice(i+1)]};
 function recs(){const m=new Map();COLS.forEach(c=>(DB[c]||[]).forEach(x=>{if(x&&x.id)m.set(c+'#'+x.id,JSON.stringify(x))}));m.set('config#main',JSON.stringify(DB.config));return m}
 function snapNow(){SNAP=recs()}
-function track(){if(!CL.cfg)return;const now=recs(),u=Date.now();now.forEach((v,k)=>{if(SNAP.get(k)!==v){const [c,id]=skey(k);CL.out[k]={c,id,d:JSON.parse(v),u}}});SNAP.forEach((v,k)=>{if(!now.has(k)){const [c,id]=skey(k);CL.out[k]={c,id,del:true,u}}});SNAP=now;LS.set('labfiv.outbox',CL.out)}
+function track(){if(!CL.cfg)return;const now=recs(),u=Date.now();now.forEach((v,k)=>{if(SNAP.get(k)!==v){const [c,id]=skey(k);CL.out[k]={c,id,d:JSON.parse(v),u}}});SNAP.forEach((v,k)=>{if(!now.has(k)){const [c,id]=skey(k);CL.out[k]={c,id,del:true,u}}});SNAP=now;saveOut()}
 const pend=()=>Object.keys(CL.out).length;
 const linked=()=>!!(CL.cfg&&LS.get('labfiv.linked',false));
 let UNLOCKED=false,LOCKNEXT='',OFFFAIL=0,OFFWAIT=0;
@@ -442,7 +461,7 @@ function applyRemote(items){let n=0;
 async function sync(){if(!CL.cfg||!CL.auth||CL.busy||gated())return;if(!navigator.onLine){CL.st='off';cloudUI();return}
  CL.busy=true;CL.st='sync';cloudUI();let changed=0;
  try{let keys=Object.keys(CL.out).filter(k=>CL.srv>=2||OLDC.has(k.split('#')[0]));
-  while(keys.length){const b=keys.splice(0,50),snap=b.map(k=>CL.out[k]);await api('POST','/sync',{changes:snap});b.forEach((k,i)=>{if(CL.out[k]===snap[i])delete CL.out[k]});LS.set('labfiv.outbox',CL.out)}
+  while(keys.length){const b=keys.splice(0,50),snap=b.map(k=>CL.out[k]);await api('POST','/sync',{changes:snap});b.forEach((k,i)=>{if(CL.out[k]===snap[i])delete CL.out[k]});saveOut()}
   if($('#dlg').hidden&&!S.dirty&&!document.activeElement?.dataset?.edit){let since=Math.max(0,CL.cur-120e6),mx=CL.cur,next=null;const all=[];
    do{const j=await api('GET','/sync?since='+since+(next?'&next='+encodeURIComponent(next):''));if((j.v||1)!==CL.srv){CL.srv=j.v||1;LS.set('labfiv.srv',CL.srv)}all.push(...j.items);j.items.forEach(i=>{if(i.ts>mx)mx=i.ts});next=j.next}while(next);
    changed=applyRemote(all);CL.cur=mx;LS.set('labfiv.cursor',mx)}
@@ -459,8 +478,8 @@ function connect(code){let c;try{c=JSON.parse(String(code).trim())}catch(e){retu
 async function firstLink(){if(LS.get('labfiv.linked',false))return;
  if(DB.meta?.exemplo){DB=empty();saveLocal();CL.out={}}
  else{CL.out={};const R=recs();if(R.size>1)R.forEach((v,k)=>{const [c,id]=skey(k);CL.out[k]={c,id,d:JSON.parse(v),u:Date.now()}})}
- LS.set('labfiv.outbox',CL.out);snapNow();CL.cur=0;LS.set('labfiv.cursor',0);LS.set('labfiv.linked',true)}
-const APP_VER='1.3.4 · 05/12/2026';
+ saveOut();snapNow();CL.cur=0;LS.set('labfiv.cursor',0);LS.set('labfiv.linked',true)}
+const APP_VER='1.4 · 05/12/2026';
 const LAB_AWS='{"api":"https://b9oey9ea62.execute-api.sa-east-1.amazonaws.com","region":"sa-east-1","pool":"sa-east-1_SA1hHQtqB","client":"50lnvr8ce87vkeesuc4av6dse9"}'; // código de conexão da AWS do laboratório (pilha labfiv, sa-east-1)
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const HOME='https://singamia.github.io/labfiv/'; // endereço oficial do app (links do técnico, painéis e QR code)
@@ -870,7 +889,7 @@ VIEWS.nuvem=()=>{
  return head({title:'Sincronização',sub:'Tudo o que você lança fica salvo no aparelho e vai sozinho para a nuvem do laboratório (AWS).',status:[t,c],acts:btn('Sincronizar agora','cSync','','em'),facets:[['Usuário',esc(CL.auth.email||'—')],['A enviar',pend()],['Última sincronização',CL.last?new Date(CL.last).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'—']]})+
  `<div class="pc">${frame}${CL.err&&CL.st!=='ok'?`<div class="strip cri"><span>${esc(CL.err)}</span></div>`:''}${CL.srv<2&&Object.keys(CL.out).some(k=>!OLDC.has(k.split('#')[0]))?`<div class="strip cri"><span>Há dados novos (centrais e painéis públicos) aguardando a atualização da AWS. Eles continuam salvos neste aparelho e sobem sozinhos depois da atualização.</span></div>`:''}
  ${card('Como funciona',null,'',`<ol class="steps"><li>Cada lançamento fica salvo neste aparelho na hora, com ou sem internet.</li><li>Com internet, o app envia as alterações para a AWS em segundos e baixa o que os outros usuários lançaram.</li><li>Sem sinal (na fazenda), as alterações ficam na fila e são enviadas sozinhas quando a conexão volta.</li><li>Se duas pessoas alterarem o mesmo registro, vale a última alteração enviada.</li></ol>`)}
- ${card('Este aparelho',null,'',`<div class="tbar" style="padding-top:0">${btn('Sair','cLogout')}${btn('Sair e apagar dados do aparelho','cLogoutWipe','','neg')}</div>`)}
+ ${card('Este aparelho',null,'',`<p class="muted" style="margin:0 16px 10px">Dados guardados neste aparelho: ${nf1(JSON.stringify(DB).length/1048576)} MB ${USE_IDB?'no banco do navegador (IndexedDB)':'no armazenamento simples do navegador'}.</p><div class="tbar" style="padding-top:0">${btn('Sair','cLogout')}${btn('Sair e apagar dados do aparelho','cLogoutWipe','','neg')}</div>`)}
  ${adminAws(false)}</div>`;
 };
 
@@ -1088,7 +1107,7 @@ const ACT={
  pasteMerge:()=>{const v=$('#pasteJson').value;const d=parseJsonText(v,'',v.length);if(d)askMerge(d)},
  doMerge:mode=>{const d=PEND_IMPORT;PEND_IMPORT=null;closeDlg();if(!d)return;if(mode==='wipe'){DB=empty();snapNow()}const r=mergeImport(d);if(DB.meta)DB.meta.exemplo=false;save();render();toast(r.txt)},
  import:()=>{if(CL.cfg&&linked()){confirmDlg('Importar um backup substitui os dados na AWS para todos os usuários do laboratório. Continuar?',()=>$('#fileIn').click(),'Escolher arquivo','neg');return}$('#fileIn').click()},
- wipe:()=>{if(CL.cfg&&linked()){if(pend()){toast('Ainda há '+pend()+' alterações a enviar. Sincronize antes.');return}confirmDlg('Apagar os dados deste aparelho e baixar tudo de novo da AWS? Nada é apagado na AWS.',()=>{DB=empty();saveLocal();CL.out={};LS.set('labfiv.outbox',{});CL.cur=0;LS.set('labfiv.cursor',0);snapNow();sync();go('home')},'Apagar e baixar de novo','neg');return}
+ wipe:()=>{if(CL.cfg&&linked()){if(pend()){toast('Ainda há '+pend()+' alterações a enviar. Sincronize antes.');return}confirmDlg('Apagar os dados deste aparelho e baixar tudo de novo da AWS? Nada é apagado na AWS.',()=>{DB=empty();saveLocal();saveOut({});CL.cur=0;LS.set('labfiv.cursor',0);snapNow();sync();go('home')},'Apagar e baixar de novo','neg');return}
   confirmDlg('Apagar todos os dados deste aparelho? Exporte um backup antes, se precisar.',()=>{DB=empty();save();go('home');toast('Dados apagados')},'Apagar tudo','neg')},
  cConnect:()=>{const e=connect($('#cCode').value);if(e){$('#cErr').textContent=e;return}render();toast('Código aceito. Agora entre com seu usuário.')},
  cLogin:async()=>{const em=$('#cEmail').value.trim(),pw=$('#cPw').value;if(!em||!pw){$('#cErr').textContent='Informe e-mail e senha.';return}$('#cErr').textContent='Entrando…';
@@ -1103,8 +1122,8 @@ const ACT={
  cBackLogin:()=>{CL.ui={mode:'login',email:CL.ui.email,session:'',msg:''};render()},
  cSync:async()=>{await sync();toast(CL.st==='ok'?'Tudo sincronizado':CST[CL.st]?.[0]||'')},
  cLogout:()=>confirmDlg('Sair do Lab FIV neste aparelho? Os dados continuam salvos aqui'+(pend()?' e as '+pend()+' alterações pendentes serão enviadas quando você entrar de novo':'')+'.',()=>{CL.auth=null;LS.set('labfiv.auth',null);UNLOCKED=false;LOCKNEXT='';CL.ui={mode:'login',email:'',session:'',msg:''};go('home')},'Sair'),
- cLogoutWipe:()=>{if(pend()){toast('Há '+pend()+' alterações não enviadas. Sincronize antes de apagar.');return}confirmDlg('Sair e apagar todos os dados deste aparelho? Os dados continuam na AWS.',()=>{CL.auth=null;LS.set('labfiv.auth',null);UNLOCKED=false;LOCKNEXT='';LS.set('labfiv.offauth',[]);DB=empty();saveLocal();CL.out={};LS.set('labfiv.outbox',{});CL.cur=0;LS.set('labfiv.cursor',0);snapNow();go('nuvem')},'Sair e apagar','neg')},
- cDisconnect:()=>confirmDlg('Desconectar este aparelho da AWS?'+(pend()?' <b>Atenção: '+pend()+' alterações ainda não foram enviadas e ficarão só neste aparelho.</b>':'')+' Os dados locais são mantidos.',()=>{['labfiv.cloud','labfiv.auth','labfiv.outbox','labfiv.cursor','labfiv.linked','labfiv.last'].forEach(k=>LS.set(k,null));CL.cfg=null;CL.auth=null;CL.out={};CL.cur=0;CL.st='';go('nuvem')},'Desconectar','neg'),
+ cLogoutWipe:()=>{if(pend()){toast('Há '+pend()+' alterações não enviadas. Sincronize antes de apagar.');return}confirmDlg('Sair e apagar todos os dados deste aparelho? Os dados continuam na AWS.',()=>{CL.auth=null;LS.set('labfiv.auth',null);UNLOCKED=false;LOCKNEXT='';LS.set('labfiv.offauth',[]);DB=empty();saveLocal();saveOut({});CL.cur=0;LS.set('labfiv.cursor',0);snapNow();go('nuvem')},'Sair e apagar','neg')},
+ cDisconnect:()=>confirmDlg('Desconectar este aparelho da AWS?'+(pend()?' <b>Atenção: '+pend()+' alterações ainda não foram enviadas e ficarão só neste aparelho.</b>':'')+' Os dados locais são mantidos.',()=>{['labfiv.cloud','labfiv.auth','labfiv.outbox','labfiv.cursor','labfiv.linked','labfiv.last'].forEach(k=>LS.set(k,null));CL.cfg=null;CL.auth=null;saveOut({});CL.cur=0;CL.st='';go('nuvem')},'Desconectar','neg'),
  saveEdits:()=>{if(saveEdits())render()},discard:()=>{S.dirty=false;$('#foot').hidden=true;render()}
 };
 function entForm(k,x){const E=ENT[k];
@@ -1478,7 +1497,9 @@ $('#fileMerge').addEventListener('change',e=>readJson(e,askMerge));
 $('#fileIn').addEventListener('change',e=>readJson(e,d=>{if(d.tipo==='labfiv-cadastros'||!Array.isArray(d.servicos)||!Array.isArray(d.tes)){askMerge(d);return}DB=Object.assign(empty(),d);DB.config=Object.assign(cfg0(),d.config);save();go('home');toast('Backup importado')}));
 window.addEventListener('hashchange',route);
 
-load();
+(async()=>{
+await storeInit();
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__lab={DB:()=>DB,out:()=>CL.out,idb:()=>USE_IDB};
 if(LS.get('labfiv.verSync','')!==APP_VER){CL.cur=0;LS.set('labfiv.cursor',0);LS.set('labfiv.verSync',APP_VER)}
 if(DB.meta?.exemplo&&!linked()){DB=empty();saveLocal()}
 if(/Demonstra/.test(DB.config.lab||''))DB.config.lab='Lab FIV';
@@ -1490,6 +1511,7 @@ setTimeout(()=>sync(),300);
 route();
 homeCheck();window.addEventListener('online',homeCheck);
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+})();
 }
 </script>
 </body>
