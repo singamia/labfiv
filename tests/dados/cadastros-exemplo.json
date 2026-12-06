@@ -1,0 +1,927 @@
+{
+ "tipo": "labfiv-cadastros",
+ "origem": "Dados fictícios para testes",
+ "clientes": [
+  {
+   "id": "ex-cli-1",
+   "cod": "1",
+   "nome": "Cliente Exemplo 01",
+   "fazenda": "Fazenda 01",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-2",
+   "cod": "2",
+   "nome": "Cliente Exemplo 02",
+   "fazenda": "Fazenda 02",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-3",
+   "cod": "3",
+   "nome": "Cliente Exemplo 03",
+   "fazenda": "Fazenda 03",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-4",
+   "cod": "4",
+   "nome": "Cliente Exemplo 04",
+   "fazenda": "Fazenda 04",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-5",
+   "cod": "5",
+   "nome": "Cliente Exemplo 05",
+   "fazenda": "Fazenda 05",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-6",
+   "cod": "6",
+   "nome": "Cliente Exemplo 06",
+   "fazenda": "Fazenda 06",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-7",
+   "cod": "7",
+   "nome": "Cliente Exemplo 07",
+   "fazenda": "Fazenda 07",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-8",
+   "cod": "8",
+   "nome": "Cliente Exemplo 08",
+   "fazenda": "Fazenda 08",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-9",
+   "cod": "9",
+   "nome": "Cliente Exemplo 09",
+   "fazenda": "Fazenda 09",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-10",
+   "cod": "10",
+   "nome": "Cliente Exemplo 10",
+   "fazenda": "Fazenda 10",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-11",
+   "cod": "11",
+   "nome": "Cliente Exemplo 11",
+   "fazenda": "Fazenda 11",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-12",
+   "cod": "12",
+   "nome": "Cliente Exemplo 12",
+   "fazenda": "Fazenda 12",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-13",
+   "cod": "13",
+   "nome": "Cliente Exemplo 13",
+   "fazenda": "Fazenda 13",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-14",
+   "cod": "14",
+   "nome": "Cliente Exemplo 14",
+   "fazenda": "Fazenda 14",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-15",
+   "cod": "15",
+   "nome": "Cliente Exemplo 15",
+   "fazenda": "Fazenda 15",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-16",
+   "cod": "16",
+   "nome": "Cliente Exemplo 16",
+   "fazenda": "Fazenda 16",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-17",
+   "cod": "17",
+   "nome": "Cliente Exemplo 17",
+   "fazenda": "Fazenda 17",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-18",
+   "cod": "18",
+   "nome": "Cliente Exemplo 18",
+   "fazenda": "Fazenda 18",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-19",
+   "cod": "19",
+   "nome": "Cliente Exemplo 19",
+   "fazenda": "Fazenda 19",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-20",
+   "cod": "20",
+   "nome": "Cliente Exemplo 20",
+   "fazenda": "Fazenda 20",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-21",
+   "cod": "21",
+   "nome": "Cliente Exemplo 21",
+   "fazenda": "Fazenda 21",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-22",
+   "cod": "22",
+   "nome": "Cliente Exemplo 22",
+   "fazenda": "Fazenda 22",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-23",
+   "cod": "23",
+   "nome": "Cliente Exemplo 23",
+   "fazenda": "Fazenda 23",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-24",
+   "cod": "24",
+   "nome": "Cliente Exemplo 24",
+   "fazenda": "Fazenda 24",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-25",
+   "cod": "25",
+   "nome": "Cliente Exemplo 25",
+   "fazenda": "Fazenda 25",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-26",
+   "cod": "26",
+   "nome": "Cliente Exemplo 26",
+   "fazenda": "Fazenda 26",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-27",
+   "cod": "27",
+   "nome": "Cliente Exemplo 27",
+   "fazenda": "Fazenda 27",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-28",
+   "cod": "28",
+   "nome": "Cliente Exemplo 28",
+   "fazenda": "Fazenda 28",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-29",
+   "cod": "29",
+   "nome": "Cliente Exemplo 29",
+   "fazenda": "Fazenda 29",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cli-30",
+   "cod": "30",
+   "nome": "Cliente Exemplo 30",
+   "fazenda": "Fazenda 30",
+   "cidade": "Cidade/RS",
+   "doc": "",
+   "email": "",
+   "telefone": ""
+  }
+ ],
+ "touros": [
+  {
+   "id": "ex-tou-1",
+   "cod": "1",
+   "nome": "TOURO EXEMPLO 01",
+   "abrev": "TEX01",
+   "rgd": "EX0001",
+   "raca": "Jersey",
+   "beta": "",
+   "central": "Central Beta Sêmen"
+  },
+  {
+   "id": "ex-tou-2",
+   "cod": "2",
+   "nome": "TOURO EXEMPLO 02",
+   "abrev": "TEX02",
+   "rgd": "EX0002",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Gama Bovinos"
+  },
+  {
+   "id": "ex-tou-3",
+   "cod": "3",
+   "nome": "TOURO EXEMPLO 03",
+   "abrev": "TEX03",
+   "rgd": "EX0003",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Delta"
+  },
+  {
+   "id": "ex-tou-4",
+   "cod": "4",
+   "nome": "TOURO EXEMPLO 04",
+   "abrev": "TEX04",
+   "rgd": "EX0004",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Épsilon"
+  },
+  {
+   "id": "ex-tou-5",
+   "cod": "5",
+   "nome": "TOURO EXEMPLO 05",
+   "abrev": "TEX05",
+   "rgd": "EX0005",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Alfa Genética"
+  },
+  {
+   "id": "ex-tou-6",
+   "cod": "6",
+   "nome": "TOURO EXEMPLO 06",
+   "abrev": "TEX06",
+   "rgd": "EX0006",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Beta Sêmen"
+  },
+  {
+   "id": "ex-tou-7",
+   "cod": "7",
+   "nome": "TOURO EXEMPLO 07",
+   "abrev": "TEX07",
+   "rgd": "EX0007",
+   "raca": "Gir",
+   "beta": "",
+   "central": "Central Gama Bovinos"
+  },
+  {
+   "id": "ex-tou-8",
+   "cod": "8",
+   "nome": "TOURO EXEMPLO 08",
+   "abrev": "TEX08",
+   "rgd": "EX0008",
+   "raca": "Gir",
+   "beta": "",
+   "central": "Central Delta"
+  },
+  {
+   "id": "ex-tou-9",
+   "cod": "9",
+   "nome": "TOURO EXEMPLO 09",
+   "abrev": "TEX09",
+   "rgd": "EX0009",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Épsilon"
+  },
+  {
+   "id": "ex-tou-10",
+   "cod": "10",
+   "nome": "TOURO EXEMPLO 10",
+   "abrev": "TEX10",
+   "rgd": "EX0010",
+   "raca": "Gir",
+   "beta": "",
+   "central": "Central Alfa Genética"
+  },
+  {
+   "id": "ex-tou-11",
+   "cod": "11",
+   "nome": "TOURO EXEMPLO 11",
+   "abrev": "TEX11",
+   "rgd": "EX0011",
+   "raca": "Gir",
+   "beta": "",
+   "central": "Central Beta Sêmen"
+  },
+  {
+   "id": "ex-tou-12",
+   "cod": "12",
+   "nome": "TOURO EXEMPLO 12",
+   "abrev": "TEX12",
+   "rgd": "EX0012",
+   "raca": "Gir",
+   "beta": "",
+   "central": "Central Gama Bovinos"
+  },
+  {
+   "id": "ex-tou-13",
+   "cod": "13",
+   "nome": "TOURO EXEMPLO 13",
+   "abrev": "TEX13",
+   "rgd": "EX0013",
+   "raca": "Jersey",
+   "beta": "",
+   "central": "Central Delta"
+  },
+  {
+   "id": "ex-tou-14",
+   "cod": "14",
+   "nome": "TOURO EXEMPLO 14",
+   "abrev": "TEX14",
+   "rgd": "EX0014",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Épsilon"
+  },
+  {
+   "id": "ex-tou-15",
+   "cod": "15",
+   "nome": "TOURO EXEMPLO 15",
+   "abrev": "TEX15",
+   "rgd": "EX0015",
+   "raca": "Gir",
+   "beta": "",
+   "central": "Central Alfa Genética"
+  },
+  {
+   "id": "ex-tou-16",
+   "cod": "16",
+   "nome": "TOURO EXEMPLO 16",
+   "abrev": "TEX16",
+   "rgd": "EX0016",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Beta Sêmen"
+  },
+  {
+   "id": "ex-tou-17",
+   "cod": "17",
+   "nome": "TOURO EXEMPLO 17",
+   "abrev": "TEX17",
+   "rgd": "EX0017",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Gama Bovinos"
+  },
+  {
+   "id": "ex-tou-18",
+   "cod": "18",
+   "nome": "TOURO EXEMPLO 18",
+   "abrev": "TEX18",
+   "rgd": "EX0018",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Delta"
+  },
+  {
+   "id": "ex-tou-19",
+   "cod": "19",
+   "nome": "TOURO EXEMPLO 19",
+   "abrev": "TEX19",
+   "rgd": "EX0019",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Épsilon"
+  },
+  {
+   "id": "ex-tou-20",
+   "cod": "20",
+   "nome": "TOURO EXEMPLO 20",
+   "abrev": "TEX20",
+   "rgd": "EX0020",
+   "raca": "Gir",
+   "beta": "",
+   "central": "Central Alfa Genética"
+  },
+  {
+   "id": "ex-tou-21",
+   "cod": "21",
+   "nome": "TOURO EXEMPLO 21",
+   "abrev": "TEX21",
+   "rgd": "EX0021",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Beta Sêmen"
+  },
+  {
+   "id": "ex-tou-22",
+   "cod": "22",
+   "nome": "TOURO EXEMPLO 22",
+   "abrev": "TEX22",
+   "rgd": "EX0022",
+   "raca": "Gir",
+   "beta": "",
+   "central": "Central Gama Bovinos"
+  },
+  {
+   "id": "ex-tou-23",
+   "cod": "23",
+   "nome": "TOURO EXEMPLO 23",
+   "abrev": "TEX23",
+   "rgd": "EX0023",
+   "raca": "Gir",
+   "beta": "",
+   "central": "Central Delta"
+  },
+  {
+   "id": "ex-tou-24",
+   "cod": "24",
+   "nome": "TOURO EXEMPLO 24",
+   "abrev": "TEX24",
+   "rgd": "EX0024",
+   "raca": "Jersey",
+   "beta": "",
+   "central": "Central Épsilon"
+  },
+  {
+   "id": "ex-tou-25",
+   "cod": "25",
+   "nome": "TOURO EXEMPLO 25",
+   "abrev": "TEX25",
+   "rgd": "EX0025",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Alfa Genética"
+  },
+  {
+   "id": "ex-tou-26",
+   "cod": "26",
+   "nome": "TOURO EXEMPLO 26",
+   "abrev": "TEX26",
+   "rgd": "EX0026",
+   "raca": "Gir",
+   "beta": "",
+   "central": "Central Beta Sêmen"
+  },
+  {
+   "id": "ex-tou-27",
+   "cod": "27",
+   "nome": "TOURO EXEMPLO 27",
+   "abrev": "TEX27",
+   "rgd": "EX0027",
+   "raca": "Jersey",
+   "beta": "",
+   "central": "Central Gama Bovinos"
+  },
+  {
+   "id": "ex-tou-28",
+   "cod": "28",
+   "nome": "TOURO EXEMPLO 28",
+   "abrev": "TEX28",
+   "rgd": "EX0028",
+   "raca": "Gir",
+   "beta": "",
+   "central": "Central Delta"
+  },
+  {
+   "id": "ex-tou-29",
+   "cod": "29",
+   "nome": "TOURO EXEMPLO 29",
+   "abrev": "TEX29",
+   "rgd": "EX0029",
+   "raca": "Gir",
+   "beta": "",
+   "central": "Central Épsilon"
+  },
+  {
+   "id": "ex-tou-30",
+   "cod": "30",
+   "nome": "TOURO EXEMPLO 30",
+   "abrev": "TEX30",
+   "rgd": "EX0030",
+   "raca": "Jersey",
+   "beta": "",
+   "central": "Central Alfa Genética"
+  },
+  {
+   "id": "ex-tou-31",
+   "cod": "31",
+   "nome": "TOURO EXEMPLO 31",
+   "abrev": "TEX31",
+   "rgd": "EX0031",
+   "raca": "Gir",
+   "beta": "",
+   "central": "Central Beta Sêmen"
+  },
+  {
+   "id": "ex-tou-32",
+   "cod": "32",
+   "nome": "TOURO EXEMPLO 32",
+   "abrev": "TEX32",
+   "rgd": "EX0032",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Gama Bovinos"
+  },
+  {
+   "id": "ex-tou-33",
+   "cod": "33",
+   "nome": "TOURO EXEMPLO 33",
+   "abrev": "TEX33",
+   "rgd": "EX0033",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Delta"
+  },
+  {
+   "id": "ex-tou-34",
+   "cod": "34",
+   "nome": "TOURO EXEMPLO 34",
+   "abrev": "TEX34",
+   "rgd": "EX0034",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Épsilon"
+  },
+  {
+   "id": "ex-tou-35",
+   "cod": "35",
+   "nome": "TOURO EXEMPLO 35",
+   "abrev": "TEX35",
+   "rgd": "EX0035",
+   "raca": "Jersey",
+   "beta": "",
+   "central": "Central Alfa Genética"
+  },
+  {
+   "id": "ex-tou-36",
+   "cod": "36",
+   "nome": "TOURO EXEMPLO 36",
+   "abrev": "TEX36",
+   "rgd": "EX0036",
+   "raca": "Gir",
+   "beta": "",
+   "central": "Central Beta Sêmen"
+  },
+  {
+   "id": "ex-tou-37",
+   "cod": "37",
+   "nome": "TOURO EXEMPLO 37",
+   "abrev": "TEX37",
+   "rgd": "EX0037",
+   "raca": "Gir",
+   "beta": "",
+   "central": "Central Gama Bovinos"
+  },
+  {
+   "id": "ex-tou-38",
+   "cod": "38",
+   "nome": "TOURO EXEMPLO 38",
+   "abrev": "TEX38",
+   "rgd": "EX0038",
+   "raca": "Holandês",
+   "beta": "",
+   "central": "Central Delta"
+  },
+  {
+   "id": "ex-tou-39",
+   "cod": "39",
+   "nome": "TOURO EXEMPLO 39",
+   "abrev": "TEX39",
+   "rgd": "EX0039",
+   "raca": "Jersey",
+   "beta": "",
+   "central": "Central Épsilon"
+  },
+  {
+   "id": "ex-tou-40",
+   "cod": "40",
+   "nome": "TOURO EXEMPLO 40",
+   "abrev": "TEX40",
+   "rgd": "EX0040",
+   "raca": "Jersey",
+   "beta": "",
+   "central": "Central Alfa Genética"
+  }
+ ],
+ "locais": [
+  {
+   "id": "ex-loc-1",
+   "cod": "1",
+   "nome": "Local 01",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-1",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-2",
+   "cod": "2",
+   "nome": "Local 02",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-2",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-3",
+   "cod": "3",
+   "nome": "Local 03",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-3",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-4",
+   "cod": "4",
+   "nome": "Local 04",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-4",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-5",
+   "cod": "5",
+   "nome": "Local 05",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-5",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-6",
+   "cod": "6",
+   "nome": "Local 06",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-6",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-7",
+   "cod": "7",
+   "nome": "Local 07",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-7",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-8",
+   "cod": "8",
+   "nome": "Local 08",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-8",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-9",
+   "cod": "9",
+   "nome": "Local 09",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-9",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-10",
+   "cod": "10",
+   "nome": "Local 10",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-10",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-11",
+   "cod": "11",
+   "nome": "Local 11",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-11",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-12",
+   "cod": "12",
+   "nome": "Local 12",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-12",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-13",
+   "cod": "13",
+   "nome": "Local 13",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-13",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-14",
+   "cod": "14",
+   "nome": "Local 14",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-14",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-15",
+   "cod": "15",
+   "nome": "Local 15",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-15",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-16",
+   "cod": "16",
+   "nome": "Local 16",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-16",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-17",
+   "cod": "17",
+   "nome": "Local 17",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-17",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-18",
+   "cod": "18",
+   "nome": "Local 18",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-18",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-19",
+   "cod": "19",
+   "nome": "Local 19",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-19",
+   "telefone": ""
+  },
+  {
+   "id": "ex-loc-20",
+   "cod": "20",
+   "nome": "Local 20",
+   "abrev": "",
+   "cidade": "Cidade/RS",
+   "clienteId": "ex-cli-20",
+   "telefone": ""
+  }
+ ],
+ "centrais": [
+  {
+   "id": "ex-cen-1",
+   "cod": "1",
+   "nome": "Central Alfa Genética",
+   "abrev": "CENTRA",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cen-2",
+   "cod": "2",
+   "nome": "Central Beta Sêmen",
+   "abrev": "CENTRA",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cen-3",
+   "cod": "3",
+   "nome": "Central Gama Bovinos",
+   "abrev": "CENTRA",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cen-4",
+   "cod": "4",
+   "nome": "Central Delta",
+   "abrev": "CENTRA",
+   "telefone": ""
+  },
+  {
+   "id": "ex-cen-5",
+   "cod": "5",
+   "nome": "Central Épsilon",
+   "abrev": "CENTRA",
+   "telefone": ""
+  }
+ ]
+}

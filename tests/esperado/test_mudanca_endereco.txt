@@ -1,0 +1,10 @@
+1 campo antigo -> https://singamia.github.io/labfiv/campo.html?k=AbC123
+2 painel antigo -> https://singamia.github.io/labfiv/painel.html?k=XyZ
+3 app antigo sem pendências -> https://singamia.github.io/labfiv/
+4 com pendências fica no antigo: True | aviso:   O Lab FIV mudou para singamia.github.io/labfiv. Entre para enviar 2 alterações que ficaram neste aparelho. Depois disso, você vai direto para o novo endereço. Entrar E-mail Senha E
+4b após enviar pendências -> https://singamia.github.io/labfiv/
+6 no novo endereço pubBase: https://singamia.github.io/labfiv/ | homeOk: True
+6b com config antiga, link campo: https://singamia.github.io/labfiv/campo.html?k=K1 | painel: https://singamia.github.io/labfiv/painel.html?k=P1
+5 novo ainda não publicado, campo fica: https://fulano.github.io/LabFIV/campo.html?k=AbC123
+5b app fica: https://fulano.github.io/LabFIV/ | pubBase: https://fulano.github.io/LabFIV/
+ERR []

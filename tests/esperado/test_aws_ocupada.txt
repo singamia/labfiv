@@ -1,0 +1,4 @@
+estado: Enviando aos poucos… (95) | Enviando aos poucos · 95 | fila: 95
+estado: Sincronizado | Sincronizado | fila: 0
+erro na tela: False | Sincronização | Sincronizar agora |  | Tudo o que você lança fica salvo no aparelho e vai sozinho para a nuvem do laboratório (AWS).  Sincronizado |  | Usuário | admin@lab.
+ERR []

@@ -1,0 +1,6 @@
+logo: Logotipo salvo
+cor sugerida: #146e5a
+det: Serviço Nº 0070 · João Exemplo da Silva |  | 16/11/2026 · — · Embrião |  | Item	Qtde	Valor unitário	Subtotal | Taxa de serviço (OPU)	1 serviço	sem preço	R$ 0,00 | Quilometragem	648 km	R$ 1,80	R$ 1.166,40 | Embriões produzidos (exceto descartados)	20 embrião(ões)	R$ 350,00	R$ 7.000,00 | Embriões descartados	11 embrião(ões)	R$ 2,00	R$ 22,00 | Total			R$ 8.188,40 | Painel público do trabalho | Gere u
+pronta: Fatura nº 76 pronta | Cliente | João Exemplo da Silva | Total | R$ 8.188,40 | Arquivo | Fatura_Silva_16-11.pdf | Páginas | 2 | Baixar PDF | Abrir | Fechar
+arquivo: Fatura_Silva_16-11.pdf
+ERR []

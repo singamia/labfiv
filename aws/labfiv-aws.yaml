@@ -1,0 +1,434 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Lab FIV - estrutura na AWS: login (Cognito), API de sincronizacao (API Gateway + Lambda)
+  e banco de dados (DynamoDB). Dimensionado para ficar no nivel gratuito.
+
+Metadata:
+  AWS::CloudFormation::Interface:
+    ParameterGroups:
+      - Label: {default: Administrador}
+        Parameters: [AdminEmail]
+      - Label: {default: Seguranca e custos}
+        Parameters: [AllowedOrigin, BudgetUSD]
+    ParameterLabels:
+      AdminEmail: {default: E-mail do administrador (recebe a senha temporaria e os alertas de custo)}
+      AllowedOrigin: {default: Endereco do app (deixe * para aceitar qualquer endereco)}
+      BudgetUSD: {default: Alerta de custo mensal em dolares}
+
+Parameters:
+  AdminEmail:
+    Type: String
+    AllowedPattern: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+    ConstraintDescription: Informe um e-mail valido.
+  AllowedOrigin:
+    Type: String
+    Default: '*'
+    Description: 'Ex.: https://seuusuario.github.io  (sem barra no final)'
+  BudgetUSD:
+    Type: Number
+    Default: 5
+    MinValue: 1
+
+Resources:
+  # ---------------- Banco de dados ----------------
+  Dados:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PROVISIONED
+      ProvisionedThroughput: {ReadCapacityUnits: 12, WriteCapacityUnits: 12}
+      AttributeDefinitions:
+        - {AttributeName: pk, AttributeType: S}
+        - {AttributeName: sk, AttributeType: S}
+        - {AttributeName: ts, AttributeType: N}
+      KeySchema:
+        - {AttributeName: pk, KeyType: HASH}
+        - {AttributeName: sk, KeyType: RANGE}
+      GlobalSecondaryIndexes:
+        - IndexName: porTs
+          KeySchema:
+            - {AttributeName: pk, KeyType: HASH}
+            - {AttributeName: ts, KeyType: RANGE}
+          Projection: {ProjectionType: ALL}
+          ProvisionedThroughput: {ReadCapacityUnits: 12, WriteCapacityUnits: 12}
+      PointInTimeRecoverySpecification: {PointInTimeRecoveryEnabled: true}
+      DeletionProtectionEnabled: true
+      Tags:
+        - {Key: app, Value: labfiv}
+
+  # ---------------- Login ----------------
+  Usuarios:
+    Type: AWS::Cognito::UserPool
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      UserPoolName: !Sub '${AWS::StackName}-usuarios'
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      DeletionProtection: ACTIVE
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - {Name: verified_email, Priority: 1}
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: true
+        InviteMessageTemplate:
+          EmailSubject: Seu acesso ao Lab FIV
+          EmailMessage: 'Ola! Seu usuario do Lab FIV e {username} e a senha temporaria e {####} . No primeiro acesso o app pede para criar uma senha nova.'
+      VerificationMessageTemplate:
+        DefaultEmailOption: CONFIRM_WITH_CODE
+        EmailSubject: Codigo do Lab FIV
+        EmailMessage: 'Seu codigo de verificacao do Lab FIV e {####}'
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: false
+          RequireUppercase: false
+          RequireNumbers: true
+          RequireSymbols: false
+          TemporaryPasswordValidityDays: 7
+
+  AppCliente:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref Usuarios
+      ClientName: labfiv-app
+      GenerateSecret: false
+      ExplicitAuthFlows: [ALLOW_USER_PASSWORD_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      AccessTokenValidity: 60
+      IdTokenValidity: 60
+      RefreshTokenValidity: 365
+      TokenValidityUnits: {AccessToken: minutes, IdToken: minutes, RefreshToken: days}
+
+  Administrador:
+    Type: AWS::Cognito::UserPoolUser
+    Properties:
+      UserPoolId: !Ref Usuarios
+      Username: !Ref AdminEmail
+      DesiredDeliveryMediums: [EMAIL]
+      UserAttributes:
+        - {Name: email, Value: !Ref AdminEmail}
+        - {Name: email_verified, Value: 'true'}
+
+  # ---------------- API de sincronizacao ----------------
+  FuncaoPapel:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: acesso-dados
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:Query, dynamodb:BatchWriteItem, dynamodb:PutItem, dynamodb:GetItem]
+                Resource:
+                  - !GetAtt Dados.Arn
+                  - !Sub '${Dados.Arn}/index/*'
+
+  FuncaoLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-sync'
+      RetentionInDays: 30
+
+  FuncaoSync:
+    Type: AWS::Lambda::Function
+    DependsOn: FuncaoLogs
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-sync'
+      Runtime: nodejs22.x
+      Handler: index.handler
+      MemorySize: 256
+      Timeout: 20
+      Role: !GetAtt FuncaoPapel.Arn
+      Environment:
+        Variables:
+          TABLE: !Ref Dados
+      Code:
+        ZipFile: |
+          const{DynamoDBClient}=require('@aws-sdk/client-dynamodb');
+          const{DynamoDBDocumentClient,QueryCommand,BatchWriteCommand,GetCommand}=require('@aws-sdk/lib-dynamodb');
+          const db=DynamoDBDocumentClient.from(new DynamoDBClient({}));
+          const T=process.env.TABLE,PK='LAB';
+          const C=/^[a-zA-Z]{2,24}$/;
+          const r=(s,b)=>({statusCode:s,headers:{'content-type':'application/json'},body:JSON.stringify(b)});
+          const P=/^[A-Za-z0-9_-]{8,64}$/;
+          const wait=ms=>new Promise(f=>setTimeout(f,ms));
+          const busy=x=>/Throughput|Throttl|RequestLimit/i.test(String(x&&(x.name+' '+x.message)));
+          const ddb=async(cmd,t0)=>{for(let k=0;;k++){try{return await db.send(cmd)}catch(x){if(!busy(x)||!(Date.now()-t0<12000))throw x;await wait(Math.min(2500,250*2**k))}}};
+          exports.handler=async e=>{
+           const t0=Date.now(),who=e.requestContext?.authorizer?.jwt?.claims?.email||'?';
+           try{
+            const pa=e.rawPath||e.requestContext?.http?.path||'';
+            if(pa.startsWith('/pub/')){const id=decodeURIComponent(pa.slice(5));if(!P.test(id))return r(404,{erro:'Link inexistente'});
+             const o=await db.send(new GetCommand({TableName:T,Key:{pk:PK,sk:'pub#'+id}}));const d=o.Item&&!o.Item.del&&o.Item.d?JSON.parse(o.Item.d):null;
+             if(!d||d.ativo===false)return r(404,{erro:'Link desativado ou inexistente'});
+             return{statusCode:200,headers:{'content-type':'application/json','cache-control':'public, max-age=60'},body:JSON.stringify(d)}}
+            if(e.requestContext.http.method==='POST'){
+             const b=JSON.parse(e.isBase64Encoded?Buffer.from(e.body,'base64').toString():e.body||'{}');
+             const ch=(b.changes||[]).filter(c=>C.test(c.c||'')&&typeof c.id==='string'&&c.id.length<80).slice(0,500);
+             let t=Date.now()*1000;
+             const it=ch.map(c=>({PutRequest:{Item:{pk:PK,sk:c.c+'#'+c.id,ts:t++,c:c.c,id:c.id,d:c.del?null:JSON.stringify(c.d),del:!!c.del,by:who,u:Number(c.u)||0}}}));
+             for(let i=0;i<it.length;i+=25){
+              let q={[T]:it.slice(i,i+25)};
+              for(let k=0;k<8&&q&&q[T]&&q[T].length;k++){const o=await ddb(new BatchWriteCommand({RequestItems:q}),t0);q=o.UnprocessedItems;if(q&&q[T]&&q[T].length)await wait(150*2**k)}
+              if(q&&q[T]&&q[T].length)return r(503,{erro:'Banco ocupado, tente novamente',busy:true})
+             }
+             return r(200,{ok:it.length})
+            }
+            const q=e.queryStringParameters||{},s=Number(q.since)||0,out=[];
+            let K=q.next?JSON.parse(Buffer.from(q.next,'base64').toString()):undefined;
+            do{
+             const o=await ddb(new QueryCommand({TableName:T,IndexName:'porTs',KeyConditionExpression:'pk=:p and ts>:s',ExpressionAttributeValues:{':p':PK,':s':s},ExclusiveStartKey:K}),t0);
+             for(const i of o.Items)out.push({c:i.c,id:i.id,d:i.d?JSON.parse(i.d):null,del:!!i.del,ts:i.ts});
+             K=o.LastEvaluatedKey
+            }while(K&&out.length<3000);
+            return r(200,{v:2,items:out,next:K?Buffer.from(JSON.stringify(K)).toString('base64'):null,now:Date.now()*1000})
+           }catch(x){console.error(x);if(busy(x))return r(503,{erro:'Banco ocupado, tente novamente',busy:true});return r(500,{erro:String(x.message||x)})}
+          };
+
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub '${AWS::StackName}-api'
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins: [!Ref AllowedOrigin]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [authorization, content-type]
+        MaxAge: 3600
+
+  ApiAutorizador:
+    Type: AWS::ApiGatewayV2::Authorizer
+    Properties:
+      ApiId: !Ref Api
+      Name: cognito
+      AuthorizerType: JWT
+      IdentitySource: ['$request.header.Authorization']
+      JwtConfiguration:
+        Audience: [!Ref AppCliente]
+        Issuer: !Sub 'https://cognito-idp.${AWS::Region}.amazonaws.com/${Usuarios}'
+
+  ApiIntegracao:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt FuncaoSync.Arn
+      PayloadFormatVersion: '2.0'
+
+  RotaLer:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: GET /sync
+      AuthorizationType: JWT
+      AuthorizerId: !Ref ApiAutorizador
+      Target: !Sub 'integrations/${ApiIntegracao}'
+
+  RotaGravar:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: POST /sync
+      AuthorizationType: JWT
+      AuthorizerId: !Ref ApiAutorizador
+      Target: !Sub 'integrations/${ApiIntegracao}'
+
+  RotaPublica:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: GET /pub/{id}
+      AuthorizationType: NONE
+      Target: !Sub 'integrations/${ApiIntegracao}'
+
+  ApiEstagio:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref Api
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 40
+        ThrottlingRateLimit: 20
+
+  ApiPermissao:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref FuncaoSync
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*'
+
+  # ---------------- Fichas de campo (fotos) ----------------
+  Fotos:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      PublicAccessBlockConfiguration: {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      Tags:
+        - {Key: app, Value: labfiv}
+
+  FotosPapel:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: fotos-e-dados
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:Query]
+                Resource: !GetAtt Dados.Arn
+              - Effect: Allow
+                Action: [s3:PutObject, s3:GetObject, s3:DeleteObject]
+                Resource: !Sub '${Fotos.Arn}/*'
+
+  FotosLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-fotos'
+      RetentionInDays: 30
+
+  FuncaoFotos:
+    Type: AWS::Lambda::Function
+    DependsOn: FotosLogs
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-fotos'
+      Runtime: nodejs22.x
+      Handler: index.handler
+      MemorySize: 512
+      Timeout: 30
+      Role: !GetAtt FotosPapel.Arn
+      Environment:
+        Variables:
+          TABLE: !Ref Dados
+          BUCKET: !Ref Fotos
+      Code:
+        ZipFile: |
+          const{DynamoDBClient:e}=require("@aws-sdk/client-dynamodb"),{DynamoDBDocumentClient:t,GetCommand:o,PutCommand:n,QueryCommand:r}=require("@aws-sdk/lib-dynamodb"),{S3Client:a,PutObjectCommand:i,GetObjectCommand:s,DeleteObjectCommand:d}=require("@aws-sdk/client-s3"),m=t.from(new e({})),c=new a({}),u=process.env.TABLE,l=process.env.BUCKET,f="LAB",p=/^[A-Za-z0-9_-]{8,64}$/,y=/^[\w-]{1,64}$/,w=(e,t,o)=>({
+          statusCode:e,headers:{"content-type":"application/json",...o},body:JSON.stringify(t)}),g=async e=>{const t=await m.send(new o({TableName:u,Key:{pk:f,sk:e}}))
+          ;return t.Item&&!t.Item.del&&t.Item.d?JSON.parse(t.Item.d):null},b=async e=>{const t=[];let o;do{const n=await m.send(new r({TableName:u,KeyConditionExpression:"pk=:p and begins_with(sk,:s)",
+          ExpressionAttributeValues:{":p":f,":s":"fotos#"},ExclusiveStartKey:o}));for(const o of n.Items){if(o.del||!o.d)continue;const n=JSON.parse(o.d);n.servicoId===e&&t.push(n)}o=n.LastEvaluatedKey}while(o)
+          ;return t};async function h(e,t,o,r){if("string"!=typeof t.img||t.img.length>5e6||"string"!=typeof t.thumb||t.thumb.length>6e4)return w(400,{erro:"Imagem inválida ou muito grande"})
+          ;const a=Buffer.from(t.img,"base64");if(255!==a[0]||216!==a[1])return w(400,{erro:"Envie uma foto (JPEG)"});const s=require("crypto").randomUUID().replace(/-/g,""),d="servicos/"+e+"/"+s+".jpg"
+          ;await c.send(new i({Bucket:l,Key:d,Body:a,ContentType:"image/jpeg"}));const p={id:s,servicoId:e,key:d,origem:o,em:Date.now(),by:r,w:+t.w||0,h:+t.h||0,nome:String(t.nome||"").slice(0,80),
+          thumb:t.thumb.startsWith("data:image/jpeg;base64,")?t.thumb:""};return await m.send(new n({TableName:u,Item:{pk:f,sk:"fotos#"+s,ts:1e3*Date.now()+Math.floor(999*Math.random()),c:"fotos",id:s,
+          d:JSON.stringify(p),del:!1,by:r,u:p.em}})),w(200,p)}exports.handler=async e=>{try{
+          const t=e.requestContext.http.method,o=(e.rawPath||"").split("/"),r=decodeURIComponent(o[2]||""),a=e.requestContext.authorizer?.jwt?.claims?.email,i=()=>JSON.parse(e.isBase64Encoded?Buffer.from(e.body||"","base64").toString():e.body||"{}")
+          ;if("fotos"===o[1]){if(!a)return w(401,{erro:"Entre no app"});if("POST"===t){const e=i();return y.test(e.servicoId||"")?h(e.servicoId,e,"lab",a):w(400,{erro:"Serviço inválido"})}
+          if(!/^[a-f0-9]{32}$/.test(r))return w(404,{erro:"Foto não encontrada"});const e=await g("fotos#"+r);if(!e)return w(404,{erro:"Foto não encontrada"});const o=await c.send(new s({Bucket:l,Key:e.key}))
+          ;return{statusCode:200,headers:{"content-type":"image/jpeg","cache-control":"private, max-age=86400"},body:Buffer.from(await o.Body.transformToByteArray()).toString("base64"),isBase64Encoded:!0}}
+          if("campo"===o[1]){if(!p.test(r))return w(404,{erro:"Link inexistente"});const e=await g("campo#"+r);if(!e||!1===e.ativo||e.expira&&Date.now()>e.expira)return w(404,{erro:"Link desativado ou vencido"
+          });const o=await b(e.servicoId);if("GET"===t)return w(200,{...e,fotos:o.sort((e,t)=>e.em-t.em).map(e=>({id:e.id,em:e.em,origem:e.origem,thumb:e.thumb}))},{"cache-control":"no-store"})
+          ;const a=i(),s="campo:"+r.slice(0,6);if(a.excluir){const e=o.find(e=>e.id===a.excluir);return e&&"campo"===e.origem?Date.now()-e.em>864e5?w(403,{
+          erro:"Só dá para excluir fotos enviadas nas últimas 24 horas. Peça ao laboratório."}):(await m.send(new n({TableName:u,Item:{pk:f,sk:"fotos#"+e.id,ts:1e3*Date.now()+Math.floor(999*Math.random()),
+          c:"fotos",id:e.id,d:null,del:!0,by:s,u:Date.now()}})),await c.send(new d({Bucket:l,Key:e.key})),w(200,{ok:!0})):w(404,{erro:"Foto não encontrada"})}
+          return o.filter(e=>"campo"===e.origem).length>=60?w(429,{erro:"Limite de fotos deste link atingido"}):h(e.servicoId,a,"campo",s)}return w(404,{erro:"Rota inexistente"})}catch(e){
+          return console.error(e),w(500,{erro:String(e.message||e)})}};
+
+  FotosIntegracao:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt FuncaoFotos.Arn
+      PayloadFormatVersion: '2.0'
+
+  RotaFotoEnviar:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: POST /fotos
+      AuthorizationType: JWT
+      AuthorizerId: !Ref ApiAutorizador
+      Target: !Sub 'integrations/${FotosIntegracao}'
+
+  RotaFotoVer:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: GET /fotos/{id}
+      AuthorizationType: JWT
+      AuthorizerId: !Ref ApiAutorizador
+      Target: !Sub 'integrations/${FotosIntegracao}'
+
+  RotaCampoVer:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: GET /campo/{id}
+      AuthorizationType: NONE
+      Target: !Sub 'integrations/${FotosIntegracao}'
+
+  RotaCampoEnviar:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: POST /campo/{id}
+      AuthorizationType: NONE
+      Target: !Sub 'integrations/${FotosIntegracao}'
+
+  FotosPermissao:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref FuncaoFotos
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*'
+
+  # ---------------- Alerta de custo ----------------
+  AlertaCusto:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: !Sub '${AWS::StackName}-limite-mensal'
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: {Amount: !Ref BudgetUSD, Unit: USD}
+      NotificationsWithSubscribers:
+        - Notification: {NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 80, ThresholdType: PERCENTAGE}
+          Subscribers:
+            - {SubscriptionType: EMAIL, Address: !Ref AdminEmail}
+        - Notification: {NotificationType: FORECASTED, ComparisonOperator: GREATER_THAN, Threshold: 100, ThresholdType: PERCENTAGE}
+          Subscribers:
+            - {SubscriptionType: EMAIL, Address: !Ref AdminEmail}
+
+Outputs:
+  CodigoConexao:
+    Description: Copie este texto inteiro e cole no app em Conexao com a AWS
+    Value: !Sub '{"api":"${Api.ApiEndpoint}","region":"${AWS::Region}","pool":"${Usuarios}","client":"${AppCliente}"}'
+  ApiUrl:
+    Value: !GetAtt Api.ApiEndpoint
+  UserPoolId:
+    Value: !Ref Usuarios
+  ClientId:
+    Value: !Ref AppCliente
+  TabelaDados:
+    Value: !Ref Dados

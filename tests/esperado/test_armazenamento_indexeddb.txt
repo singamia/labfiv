@@ -1,0 +1,6 @@
+1 usa IndexedDB: True | clientes: 4 de 4 | fila: ['clientes#x1'] | saiu do localStorage: True
+2 após recarregar: True
+3 com 8.7 MB salvos: True | aviso de erro: 
+  tela: (sem nuvem configurada)
+4 sem IndexedDB: usa IDB? False | salvo: True | no localStorage: True
+ERR []

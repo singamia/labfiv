@@ -1,0 +1,7 @@
+links distintos: True {'s1': '<CODIGO>', 's2': '<CODIGO>', 's3': '<CODIGO>'}
+reabrir s1 mantém o mesmo link: True
+s1 -> Nº 0070 João Exemplo da Silva | doadoras: ['Exemplo'] 19
+s2 -> Nº 0071 Agropecuária Horizonte | doadoras: ['Horizonte'] 1
+s3 -> Nº 0072 João Exemplo da Silva | doadoras: ['Exemplo'] 1
+registros pub no aparelho: ['empresa', 's1', 's2', 's3']
+ERR []

@@ -1,0 +1,16 @@
+link campo: http://localhost:8765/campo.html?k=<CODIGO>
+botões: ['Enviar pelo WhatsApp', 'Copiar link', 'QR code', 'Desativar', 'Fechar']
+campo: Ficha de campo · Nº 0070 |  | João Exemplo da Silva | Data da OPU | 16/11/2026 | Responsável TE | Carlos Técnico Exemplo | Modalidade | Embrião | Avaliação D7 | 24/11/2026 | Enviar a foto da ficha |  | Tire a foto da ficha preenchida, com boa luz e a folha inteira aparecendo. Depois to
+campos editáveis na página: 0
+seletor aceita: ['image/*', True, None]
+após envio: ✓ Foto enviada para o laboratório. Obrigado! | erro: 
+sem internet: sem erro visível
+tentar de novo: ✓ Foto enviada para o laboratório. Obrigado! | fotos na página: 2 | lixeiras: 2
+após excluir: Foto excluída. | fotos na página: 1
+fichas no app após sync (esperado 1): 1
+fichas após importar no app: 2
+foto grande carregada: ['blob:', 1600, 1200]
+envio não-JPEG: 400 {"erro":"Envie uma foto (JPEG)"}
+foto sem login: 401
+após desativar: Link indisponível |  | Este link venceu ou foi desativado pelo laboratório. Peça um novo link.
+ERR []

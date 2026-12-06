@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light only">
+<title>Lab FIV</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+@@ css/app.css
+</style>
+</head>
+<body>
+<header class="shell">
+  <button class="sbtn" id="backBtn" data-a="back" aria-label="Voltar" hidden><svg class="i" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+  <button class="logo" data-a="go" data-id="home" aria-label="Página inicial">
+    <img id="coLogo" alt="" hidden><svg id="appLogo" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0070f2"/><circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="4"/><circle cx="27" cy="29" r="6" fill="#fff"/><circle cx="38" cy="37" r="4.5" fill="#fff" opacity=".7"/></svg>
+    <b id="labName">Lab FIV</b><i class="sep"></i><span id="appTitle">Página inicial</span>
+  </button>
+  <div class="sp"></div>
+  <button class="sbtn cbtn" id="cloudBtn" data-a="go" data-id="nuvem" aria-label="Conexão com a AWS"><svg class="i" viewBox="0 0 16 16"><path d="M4.6 12.5h7a2.9 2.9 0 0 0 .5-5.7A4.1 4.1 0 0 0 4.2 6a3.3 3.3 0 0 0 .4 6.5z"/></svg><span class="cdot" id="cdot" hidden></span><span class="ctxt" id="ctxt"></span></button>
+  <button class="sbtn" data-a="go" data-id="diag" aria-label="Diagnósticos pendentes"><svg class="i" viewBox="0 0 16 16"><path d="M4 11V7a4 4 0 0 1 8 0v4l1.5 1.5h-11zM6.5 14h3"/></svg><span class="badge" id="bell" hidden></span></button>
+  <button class="sbtn" data-a="menu" aria-label="Menu do usuário"><span class="av" id="avatar">LF</span></button>
+</header>
+<div class="pop" id="pop" hidden></div>
+<main id="page"></main>
+<div class="foot" id="foot" hidden></div>
+<div class="dlg" id="dlg" hidden><div class="dbox" id="dbox" role="dialog" aria-modal="true"></div></div>
+<div class="dlg dlg2" id="dlg2" hidden><div class="dbox" id="dbox2" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden></div>
+<div id="print"></div>
+<input type="file" id="fileIn" hidden>
+<input type="file" id="fileMerge" hidden>
+<input type="file" id="fileLogo" accept="image/*,.svg" hidden>
+<input type="file" id="fileFicha" accept="image/*" multiple hidden>
+
+<script>
+@@ vendor/qrcode.js
+</script>
+<script>
+@@ js/00-base.js
+@@ js/01-dados.js
+@@ js/02-nuvem.js
+@@ js/03-consultas.js
+@@ js/04-estado-rotas.js
+@@ js/10-inicio-painel.js
+@@ js/11-servicos.js
+@@ js/12-te-diagnostico-protocolo-estoque.js
+@@ js/13-faturamento-relatorios.js
+@@ js/14-cadastros-backup.js
+@@ js/15-conexao-aws.js
+@@ js/20-dialogos.js
+@@ js/30-acoes.js
+@@ js/40-empresa-pdf.js
+@@ js/41-painel-publico-campo.js
+@@ js/42-extrato-impressao.js
+@@ js/43-edicao-tabela.js
+@@ js/90-eventos-inicio.js
+</script>
+</body>
+</html>

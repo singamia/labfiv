@@ -1,0 +1,15 @@
+1 abertura | bloqueado: True | shell visível: False | hash: #sem | erro: 
+2 primeiro acesso | bloqueado: False | shell visível: True | hash: #sem | erro: 
+   verificador salvo: ['admin@lab.com']
+3 reabriu | bloqueado: True | shell visível: False | hash: #sem | erro: 
+   e-mail pré-preenchido: admin@lab.com
+4 senha errada online | bloqueado: True | shell visível: False | hash: #sem | erro: E-mail ou senha incorretos.
+5 login online | bloqueado: False | shell visível: True | hash: #sem | erro: 
+6 reabriu sem internet | bloqueado: True | shell visível: False | hash: #sem | erro: 
+7 offline senha errada | bloqueado: True | shell visível: False | hash: #sem | erro: Senha incorreta.
+8 offline usuário nunca logado aqui | bloqueado: True | shell visível: False | hash: #sem | erro: Sem internet. O primeiro acesso com este e-mail neste aparelho precisa de internet.
+9 offline senha certa | bloqueado: False | shell visível: True | hash: #sem | erro: 
+   toast: Entrou sem internet. O que você lançar é enviado quando a conexão voltar.
+10 voltou a internet: pendentes= 0 | status: Sincronizado
+11 sair | bloqueado: True | shell visível: False | hash: #home | erro: 
+ERR []

@@ -1,0 +1,20 @@
+campos acas: ['Doadora *', 'Touro · partida (saldo) *', 'G1', 'G2', 'G3', 'Desnudo (S/C)', 'Degenerados', 'Doses de sêmen', 'Observação']
+tabela acas: Bonança | RGD 1007 | 	Atlas FIV · B565 | 1 dose(s) | 	10	2	40	2	1	55	52	54	
+cultivados auto: 54
+% cliv ao digitar: 74%
+salvo cliv 40 cult None
+foco depois do Tab: ci_<ID>_d6
+% blasto ao digitar: 28%
+rodapé: Total 52 54 40 74% 0 15 28%
+validação: Clivados maior que cultivados · Bonança
+strip/toast data: Data do D3 atualizada
+PIV D3: ['D3 · clivagem\t08/12/2026 ajustada\t—']
+campos data no PIV: ff_mivData=2026-12-05, ff_fivData=2026-12-06, ff_civData=2026-12-07, ff_d3Data=2026-12-08, ff_d6Data=2026-12-12, ff_d7Data=2026-12-13
+TE err:  | toast: 4 transferências registradas
+receptoras criadas: ['F-101', 'F-102', 'F-103', 'F-104'] TEs novas: 4
+receptora ocupada: A receptora F-101 está servida e não pode receber agora.
+detalhe: Serviço Nº 0017 · Agropecuária Santa Clara |  | 05/12/2026 · — · Embrião |  | Item Qtde Valor unitário Subtotal | Taxa de serviço (OPU) 1 serviço R$ 900,00 R$ 900,00 | Quilometragem 120 km R$ 2,50 R$ 300,00 | Embriões produzidos (exceto descartados) 13 embrião(ões) R$ 110,00 R$ 1.430,00 | Embriões descartados 2 embrião(ões) R$ 20,00 R$ 40,00 | Congelamento DT 3 embrião(ões) R$ 50,00 R$ 150,00 | Vitrificação 4 embrião(ões) R$ 80,00 R$ 320,00 | Total   R$ 3.140,00 | Painel público do trabalho | Gere um link com QR code para o cliente acompanhar os resultados desta OPU pelo celular. | Gerar link 
+print chamado: True
+protocolo: Protocolo criado com 3 receptoras
+tile blasto: Taxa de blastocisto  Embriões / cultivados  27% 214 embriões
+ERR []
