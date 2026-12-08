@@ -52,6 +52,9 @@ A versão aparece em **Sincronização** e no rodapé do menu do app.
 - Saem dos relatórios os campos que o laboratório não usa: coluna SE da
   relação de transferência e, na ficha de raqueamento, projeto, etiqueta do
   lacrador e responsável/data do raqueamento (a ficha passa a mostrar o cliente).
+- Etapas PIV: as listas de técnico por etapa e do envase mostram os técnicos de
+  laboratório e os embriologistas cadastrados, em ordem alfabética (antes só
+  apareciam técnicos de laboratório). Quem já estava escolhido continua na lista.
 - Serviços já lançados continuam valendo: o número antigo de Embriões D7 vira o
   D7, e os não enviados digitados à mão são mantidos ao classificar.
 

@@ -70,6 +70,7 @@ const valor=s=>{const it=cobranca(s),st=servStats(s);return {it,v:sum(it,i=>i.t)
 function pendDiag(){return DB.tes.filter(t=>!t.lib&&(((!t.p30||t.p30==='R')&&diff(t.data,today())>=DB.config.d30)||(t.p30==='P'&&!t.p60&&diff(t.data,today())>=DB.config.d60))).length}
 const anos=()=>{const s=new Set([String(new Date().getFullYear())]);DB.servicos.forEach(x=>s.add(x.data.slice(0,4)));DB.tes.forEach(x=>s.add(x.data.slice(0,4)));return [...s].sort().reverse()};
 const cliOpts=()=>DB.clientes.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(c=>[c.id,c.nome]);
-const eqOpts=f=>DB.equipe.filter(e=>!f||e.funcao===f).map(e=>[e.id,e.nome]);
+// pessoas da equipe com uma (ou mais) funções, em ordem alfabética; keep: ids já escolhidos que precisam continuar na lista
+const eqOpts=(f,keep)=>{const F=[].concat(f||[]),K=keep||[];return DB.equipe.filter(e=>!F.length||F.includes(e.funcao)||K.includes(e.id)).sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt-BR')).map(e=>[e.id,e.nome])};
 const seq=s=>'Nº '+String(s.num).padStart(4,'0');
 

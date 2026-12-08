@@ -72,7 +72,9 @@ function acasForm(sid,a){
    if(DB.acas.some(x=>x!==a&&x.servicoId===sid&&x.doadoraId===v.doadoraId))return 'Esta doadora já está neste serviço.';
    if(a){const nc=cultOf(Object.assign({},a,v));if(a.cliv!=null&&a.cliv>nc)return 'Clivados já lançados ('+a.cliv+') maiores que os cultivados ('+nc+'). Ajuste a clivagem antes.';Object.assign(a,v)}else DB.acas.push({id:uid(),servicoId:sid,ordem:acasOf(sid).length+1,cliv:null,emb:null,desc:0,naoEnv:0,...v});save();toast(a?'Acasalamento atualizado':'Doadora adicionada')}});doaHint();
 }
-function pivForm(s){const p=s.piv||{};const tec=eqOpts('Técnico de laboratório');const ks=['miv','fiv','civ','d3','d7','d8'];
+function pivForm(s){const p=s.piv||{};const ks=['miv','fiv','civ','d3','d7','d8'];
+ // técnicos de laboratório e embriologistas (quem já estava escolhido continua na lista)
+ const tec=eqOpts(['Técnico de laboratório','Embriologista'],[...ks.map(k=>p[k+'Tec']),p.tecEnvase,p.auxEnvase].filter(Boolean));
  openForm({title:'Etapas PIV · '+seq(s),data:Object.assign({},p,...ks.map(k=>({[k+'Data']:etapa(s,k)}))),wide:1,fields:[{sec:'Datas das etapas'},...[['miv','MIV'],['fiv','FIV'],['civ','CIV'],['d3','D3 · clivagem'],['d7','D7 · blastocisto / TE'],['d8','D8']].map(([k,l])=>({k:k+'Data',l,t:'date',w:2})),{sec:'Técnico por etapa'},...[['miv','MIV'],['fiv','FIV'],['civ','CIV'],['d3','D3'],['d7','D7 / envase'],['d8','D8']].map(([k,l])=>({k:k+'Tec',l,t:'select',o:tec,w:2})),
   {sec:'Lotes de meios e envase'},{k:'loteMiv',l:'Meio MIV',w:2},{k:'loteFiv',l:'Meio FIV',w:2},{k:'loteCiv',l:'Meio CIV',w:2},{k:'lotePercoll',l:'Percoll',w:2},{k:'loteOleo',l:'Óleo',w:2},{k:'incubadora',l:'Incubadora',w:2},
   {k:'tecEnvase',l:'Técnico do envase',t:'select',o:tec,w:2},{k:'auxEnvase',l:'Auxiliar do envase',t:'select',o:tec,w:2},{k:'diaEnvase',l:'Dia do envase',t:'select',o:[['D6','Dia 6'],['D7','Dia 7'],['D8','Dia 8']],w:2},{k:'horaEntrega',l:'Horário de entrega',t:'time',w:2},{k:'envio',l:'Forma de envio',t:'select',o:['Isopor','Transportador veterinário','Transportador laboratório'].map(x=>[x,x]),w:2}],

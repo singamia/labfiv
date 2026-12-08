@@ -15,6 +15,10 @@ D = json.loads(FX.read_text(encoding='utf-8'))
 A0 = D['acas'][0]
 SID = A0['servicoId']
 T0 = next(t for t in D['tes'] if t['acasId'] == A0['id'])['id']
+# lista de técnicos das etapas: técnicos de laboratório e embriologistas; quem já estava escolhido continua
+D['equipe'].append({'id': 'eqemb1', 'nome': 'Ana Moraes', 'funcao': 'Embriologista'})
+RESP = next(e for e in D['equipe'] if e['funcao'] == 'Responsável TE')
+next(x for x in D['servicos'] if x['id'] == SID).setdefault('piv', {})['d3Tec'] = RESP['id']
 SEED = ("if(!localStorage.getItem('labfiv.seeded')){localStorage.setItem('labfiv.seeded','1');"
         "localStorage.setItem('labfiv.v2'," + json.dumps(json.dumps(D)) + ")}")
 
@@ -70,6 +74,8 @@ async def main():
         await pg.click('[data-a=editPiv]')
         await pg.wait_for_timeout(150)
         tec = await pg.evaluate("[...document.querySelectorAll('#ff_tecEnvase option')].filter(o=>o.value).map(o=>[o.value,o.textContent])")
+        print('técnicos MIV:', await pg.evaluate("[...document.querySelectorAll('#ff_mivTec option')].map(o=>o.textContent)"))
+        print('D3 já escolhido:', await pg.evaluate("document.querySelector('#ff_d3Tec').selectedOptions[0].textContent"))
         await pg.select_option('#ff_tecEnvase', tec[0][0])
         await pg.select_option('#ff_auxEnvase', tec[1][0])
         await pg.fill('#ff_horaEntrega', '14:30')
