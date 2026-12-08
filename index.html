@@ -301,6 +301,7 @@ details.adm{margin-top:16px}details.adm>summary{cursor:pointer;color:var(--ink2)
 .clsb{border:0;background:none;padding:2px 4px;font:inherit;font-size:12px;color:var(--pos);cursor:pointer;text-decoration:underline;white-space:nowrap}
 .clsb.pend{color:var(--cri);font-weight:700}
 .clsl{border:0;background:none;padding:0;font:inherit;color:var(--br);cursor:pointer;text-align:left}
+.clsdias{margin:0 0 10px}.clsdias .chip{min-width:72px}
 .clsq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:13px;color:var(--ink2)}
 .emlist{display:flex;flex-direction:column;border-top:1px solid var(--ln)}
 .emr{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--ln)}
@@ -486,7 +487,7 @@ function applyRemote(items){let n=0;
   if(it.c==='config'){if(it.d&&JSON.stringify(it.d)!==JSON.stringify(DB.config)){DB.config=Object.assign(cfg0(),it.d);n++}continue}
   if(!COLS.includes(it.c))continue;const arr=DB[it.c],i=arr.findIndex(x=>x.id===it.id);
   if(it.del){if(i>=0){arr.splice(i,1);n++}}else{const s=JSON.stringify(it.d);if(i>=0){if(JSON.stringify(arr[i])!==s){arr[i]=it.d;n++}}else{arr.push(it.d);n++}}}
- if(n){if(DB.meta)DB.meta.exemplo=false;saveLocal();snapNow()}return n}
+ if(n){if(DB.meta)DB.meta.exemplo=false;saveLocal();snapNow();if(migD8())setTimeout(save,0)}return n}
 async function sync(){if(!CL.cfg||!CL.auth||CL.busy||gated())return;if(!navigator.onLine){CL.st='off';cloudUI();return}
  CL.busy=true;CL.st='sync';cloudUI();let changed=0;
  try{let keys=Object.keys(CL.out).filter(k=>CL.srv>=2||OLDC.has(k.split('#')[0]));
@@ -508,7 +509,7 @@ async function firstLink(){if(LS.get('labfiv.linked',false))return;
  if(DB.meta?.exemplo){DB=empty();saveLocal();CL.out={}}
  else{CL.out={};const R=recs();if(R.size>1)R.forEach((v,k)=>{const [c,id]=skey(k);CL.out[k]={c,id,d:JSON.parse(v),u:Date.now()}})}
  saveOut();snapNow();CL.cur=0;LS.set('labfiv.cursor',0);LS.set('labfiv.linked',true)}
-const APP_VER='1.5 · 07/12/2026';
+const APP_VER='1.5.1 · 07/12/2026';
 const LAB_AWS='{"api":"https://b9oey9ea62.execute-api.sa-east-1.amazonaws.com","region":"sa-east-1","pool":"sa-east-1_SA1hHQtqB","client":"50lnvr8ce87vkeesuc4av6dse9"}'; // código de conexão da AWS do laboratório (pilha labfiv, sa-east-1)
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const HOME='https://singamia.github.io/labfiv/'; // endereço oficial do app (links do técnico, painéis e QR code)
@@ -745,7 +746,7 @@ VIEWS.servico=()=>{
   `<p class="muted" style="margin:0 4px">% Clivagem = clivados ÷ cultivados · % Blastocisto = embriões (os do D8; sem D8, os do D7) ÷ cultivados.</p>`;
  }else if(tab==='emb'){
   b=card('Destino dos embriões',A.length,btn('Transferir','newTE','A:','em',IC.te),tbl({rows:A,key:a=>a.id,cols:[{h:'Doadora × touro',f:a=>`<b>${esc(N.doaN(a.doadoraId))}</b><span class="sm">${esc(N.tou(get('semen',a.semenId)?.touroId))}</span>`},
-   {h:'Emb.',n:1,f:a=>a.emb??'—'},{h:'Classificação',f:a=>a.emb>0?`<button type="button" class="clsl" data-a="clsOpen" data-id="${a.id}:${e8Of(a)!=null?8:7}">${esc(clsTxt(a)==='—'?'classificar':clsTxt(a))}</button>`:'—'},{h:'TE fresco',n:1,f:a=>teFresh(a.id)},{h:'DT',n:1,f:a=>congQ(a.id,'DT')},{h:'VT',n:1,f:a=>congQ(a.id,'VT')},{h:'Descart.',n:1,f:a=>ci(a,'desc')},{h:'Não env.',n:1,f:a=>a.cls&&a.cls.length?`<button type="button" class="clsb" data-a="clsOpen" data-id="${a.id}:${e8Of(a)!=null?8:7}" title="Definido na classificação dos embriões">${a.naoEnv||0}</button>`:ci(a,'naoEnv')},
+   {h:'Emb.',n:1,f:a=>a.emb??'—'},{h:'Classificação',f:a=>a.emb>0?`<button type="button" class="clsl" data-a="clsOpen" data-id="${a.id}:${clsDia(a)}">${esc(clsTxt(a)==='—'?'classificar':clsTxt(a))}</button>`:'—'},{h:'TE fresco',n:1,f:a=>teFresh(a.id)},{h:'DT',n:1,f:a=>congQ(a.id,'DT')},{h:'VT',n:1,f:a=>congQ(a.id,'VT')},{h:'Descart.',n:1,f:a=>ci(a,'desc')},{h:'Não env.',n:1,f:a=>a.cls&&a.cls.length?`<button type="button" class="clsb" data-a="clsOpen" data-id="${a.id}:${clsDia(a)}" title="Definido na classificação dos embriões">${a.naoEnv||0}</button>`:ci(a,'naoEnv')},
    {h:'Disponível',n:1,f:a=>{const d=dispAcas(a);return a.emb==null?'—':`<b class="${d<0?'st neg':''}">${d}</b>`}},
    {h:'',f:a=>a.emb!=null&&dispAcas(a)>0?`<span class="nw"><button class="btn tr" data-a="congelar" data-id="${a.id}">${IC.snow}Congelar</button><button class="btn tr" data-a="newTE" data-id="A:${a.id}">${IC.te}TE</button></span>`:''}],
    foot:A.length?['Total',nf(st.emb),'',sum(A,a=>teFresh(a.id)),sum(A,a=>congQ(a.id,'DT')),sum(A,a=>congQ(a.id,'VT')),sum(A,a=>a.desc),sum(A,a=>a.naoEnv),`<b>${st.disp}</b>`,'']:null,empty:'Sem acasalamentos.'}))+
@@ -1169,7 +1170,7 @@ const ACT={
  cDisconnect:()=>confirmDlg('Desconectar este aparelho da AWS?'+(pend()?' <b>Atenção: '+pend()+' alterações ainda não foram enviadas e ficarão só neste aparelho.</b>':'')+' Os dados locais são mantidos.',()=>{['labfiv.cloud','labfiv.auth','labfiv.outbox','labfiv.cursor','labfiv.linked','labfiv.last'].forEach(k=>LS.set(k,null));CL.cfg=null;CL.auth=null;saveOut({});CL.cur=0;CL.st='';go('nuvem')},'Desconectar','neg'),
  relTE:id=>relTE(id),repPdf:id=>{const [s,k]=String(id).split(':');repGerar(s,k,'pdf')},repCsv:id=>{const [s,k]=String(id).split(':');repGerar(s,k,'csv')},
  teCls:id=>openTeCls([id]),teClsServ:id=>openTeCls(tesOfServ(id).sort((a,b)=>String(N.rec(a.receptoraId)).localeCompare(String(N.rec(b.receptoraId)),'pt-BR',{numeric:true})).map(t=>t.id)),teClsSet:id=>teClsSet(id),teClsSave:()=>teClsSave(),
- clsOpen:id=>{const [a,d]=String(id).split(':');openCls(a,d)},clsSet:id=>clsSet(id),clsNe:id=>clsNe(id),clsAll:id=>clsAll(id),clsSave:()=>clsSave(),
+ clsOpen:id=>{const [a,d]=String(id).split(':');openCls(a,d)},clsSet:id=>clsSet(id),clsDay:id=>clsDay(id),clsAll:id=>clsAll(id),clsSave:()=>clsSave(),
  saveEdits:()=>{if(saveEdits())render()},discard:()=>{S.dirty=false;$('#foot').hidden=true;render()}
 };
 function entForm(k,x){const E=ENT[k];
@@ -1188,6 +1189,7 @@ function saveEdits(){
   else if(n.emb!=null&&n.cult!=null&&n.emb>n.cult)fail('emb','Embriões maior que cultivados ('+N.doaN(a.doadoraId)+').');
   else if(n.emb!=null&&(n.desc||0)+(n.naoEnv||0)+teFresh(id)+congQ(id)>n.emb)fail('desc','Destinos somam mais que os embriões de '+N.doaN(a.doadoraId)+'.');
   else if(n.emb==null&&(teFresh(id)||congQ(id)))fail('emb','Há embriões destinados — informe o total de D7.');
+  if(!bad&&('e7' in c||'e8' in c)){const m=errDias(a,'e7' in c?c.e7:e7Of(a),'e8' in c?c.e8:e8Of(a));if(m)fail('e7' in c?'e7':'e8',m+' ('+N.doaN(a.doadoraId)+').')}
   if(bad)break}
  if(bad){toast(bad);$('#foot span').textContent=bad;return false}
  for(const [id,c] of Object.entries(ch)){const a=get('acas',id);const d7=('e7' in c),d8=('e8' in c),v7=d7?c.e7:e7Of(a),v8=d8?c.e8:e8Of(a);delete c.e7;delete c.e8;Object.assign(a,c);if(d7||d8)setDias(a,v7,v8);a.desc=a.desc||0;a.naoEnv=a.naoEnv||0}
@@ -1466,7 +1468,7 @@ function printServ(id){const s=get('servicos',id);if(!s)return;const A=acasOf(id
  printDoc('Relatório do serviço '+seq(s),info+'<h3>Produção de embriões</h3>'+prod+'<h3>Cobrança</h3>'+cob)}
 // ---------------- edição direta na tabela (cultivo / embriões) ----------------
 function liveRow(inp){const id=inp.dataset.edit.split(':')[0];const a=get('acas',id);if(!a)return;const g=k=>{const el=document.getElementById('ci_'+id+'_'+k);return el?num(el.value):a[k]};
- const n=Object.assign({},a,{cult:g('cult'),cliv:g('cliv')});const c=cultOf(n);const e7=document.getElementById('ci_'+id+'_e7'),e8=document.getElementById('ci_'+id+'_e8');if(e7||e8)n.emb=num(e8?.value)??num(e7?.value)??null;const pc=document.getElementById('pc_'+id+'_cliv'),pb=document.getElementById('pc_'+id+'_bl');
+ const n=Object.assign({},a,{cult:g('cult'),cliv:g('cliv')});const c=cultOf(n);const e7=document.getElementById('ci_'+id+'_e7'),e8=document.getElementById('ci_'+id+'_e8');if(e7||e8)n.emb=embTot(e7?num(e7.value):e7Of(a),e8?num(e8.value):e8Of(a));const pc=document.getElementById('pc_'+id+'_cliv'),pb=document.getElementById('pc_'+id+'_bl');
  if(pc)pc.textContent=pct(n.cliv,c);if(pb)pb.textContent=n.emb!=null?pct(n.emb,c):'—'}
 function saveRow(inp){const [id,k]=inp.dataset.edit.split(':');const a=get('acas',id);if(!a)return;
  let v=num(inp.value);if(v!=null&&(isNaN(v)||v<0)){inp.classList.add('bad');toast('Valor inválido');return}
@@ -1499,10 +1501,11 @@ function mergeImport(d){const MAP={},res={},order=['clientes','centrais','equipe
  return {res,txt:parts.length?'Importado: '+parts.join(', '):'Nenhum cadastro encontrado no arquivo'}}
 // ---------------- embriões D7 / D8 e classificação ----------------
 // Cada acasalamento guarda:
-//   e7, e8  quantidade de embriões avaliados no D7 e no D8 (null = não avaliado)
+//   e7, e8  embriões do D7 e embriões NOVOS do D8: os dois somam (null = não avaliado)
 //   cls     um item por embrião: {c: classe, ne: dia em que foi marcado "não enviar" (0 = enviar), d: dia em que apareceu}
-//   emb     total de embriões (D8; sem D8, o D7), usado em destinos, cobrança e relatórios
+//   emb     total de embriões = D7 + D8, usado em destinos, cobrança e relatórios
 //   naoEnv  quantos foram marcados "não enviar" (descarte), calculado a partir de cls
+//   dv      2 = D8 já guardado como "embriões novos" (antes da 1.5.1 o D8 era o total acumulado)
 // Registros antigos (antes da 1.5) só têm "emb": ele vale como o D7.
 // previsão de embriões por doadora; registros antigos guardavam a contagem do D6, que faz o mesmo papel
 const prevOf=a=>a.prev??a.d6??null;
@@ -1510,70 +1513,74 @@ const CLS=[['BE','Blastocisto eclodido'],['BN','Blastocisto em eclosão'],['BX',
 const hasDia=a=>a.e7!==undefined||a.e8!==undefined;
 const e7Of=a=>hasDia(a)?(a.e7??null):(a.emb??null);
 const e8Of=a=>hasDia(a)?(a.e8??null):null;
-function fitCls(old,e7,e8,legNE){old=(old||[]).map(x=>({c:x.c||'',ne:x.ne||0,d:x.d===8?8:7}));
- const n7=e7??0,tot=e8??e7??0;let a7=old.filter(x=>x.d===7),a8=old.filter(x=>x.d===8);
- if(e7==null){a8=[...a7.map(x=>({...x,d:8,ne:x.ne?8:0})),...a8];a7=[]}
- const p7=a7.slice(0,n7);while(p7.length<n7)p7.push({c:'',ne:0,d:7});
- const n8=Math.max(0,tot-n7),p8=a8.slice(0,n8);while(p8.length<n8)p8.push({c:'',ne:0,d:8});
+const embTot=(e7,e8)=>e7==null&&e8==null?null:(e7||0)+(e8||0);
+// na 1.5 o D8 era o total (D7 + novos); passa a ser só os novos. Marca dv=2 para não converter de novo.
+function migD8(){let m=0;DB.acas.forEach(a=>{if(a.dv!==2&&a.e7!=null&&a.e8!=null){a.e8=Math.max(0,a.e8-a.e7);a.dv=2;m++}});return m}
+function fitCls(old,e7,e8,legNE){old=(old||[]).map(x=>{const d=x.d===8?8:7;return {c:x.c||'',ne:x.ne?d:0,d}});
+ const n7=e7??0,n8=e8??0,p7=old.filter(x=>x.d===7).slice(0,n7),p8=old.filter(x=>x.d===8).slice(0,n8);
+ while(p7.length<n7)p7.push({c:'',ne:0,d:7});while(p8.length<n8)p8.push({c:'',ne:0,d:8});
  const r=[...p7,...p8];
  // registro antigo com "não enviados" digitados à mão: mantém a contagem marcando os últimos embriões
  if(!old.length&&legNE>0)for(let i=r.length-1,k=legNE;i>=0&&k>0;i--,k--)r[i].ne=r[i].d;
  return r}
-function setDias(a,e7,e8){const leg=a.cls&&a.cls.length?0:(a.naoEnv||0);a.e7=e7;a.e8=e8;a.emb=e8??e7??null;a.cls=fitCls(a.cls,e7,e8,leg);
+function setDias(a,e7,e8){const leg=a.cls&&a.cls.length?0:(a.naoEnv||0);a.e7=e7;a.e8=e8;a.dv=2;a.emb=embTot(e7,e8);a.cls=fitCls(a.cls,e7,e8,leg);
  if(a.cls.length||a.emb===0)a.naoEnv=a.cls.filter(x=>x.ne).length}
-function errDias(a,e7,e8){const c=cultOf(a);
+function errDias(a,e7,e8){const c=cultOf(a),t=embTot(e7,e8);
  if(e7!=null&&e7>c)return 'Embriões D7 ('+e7+') maior que cultivados ('+c+')';
  if(e8!=null&&e8>c)return 'Embriões D8 ('+e8+') maior que cultivados ('+c+')';
- if(e7!=null&&e8!=null&&e8<e7)return 'D8 ('+e8+') menor que D7 ('+e7+'): os embriões do D7 continuam no D8; para descartar, use “Não enviar” na classificação';
+ if(e7!=null&&e8!=null&&t>c)return 'D7 + D8 ('+t+') maior que cultivados ('+c+')';
  const n={...a,cls:(a.cls||[]).map(x=>({...x}))};setDias(n,e7,e8);const te=teFresh(a.id),cg=congQ(a.id);
  if(n.emb==null&&(te||cg))return 'Há embriões destinados (TE ou congelados): informe a quantidade';
  if((n.desc||0)+(n.naoEnv||0)+te+cg>(n.emb||0))return 'Os destinos (TE, congelados, descartes) somam mais que os embriões';
  const cf=clsConflict(a,n.cls);if(cf)return cf;
  return null}
-// salva D7/D8 digitado na tabela de cultivo e abre a classificação
+// salva D7/D8 digitado na tabela de cultivo e abre a classificação daquele dia
 function saveDia(inp,a,k,v){const e7=k==='e7'?v:e7Of(a),e8=k==='e8'?v:e8Of(a),prev=k==='e7'?e7Of(a):e8Of(a);
  const bad=errDias(a,e7,e8);if(bad){inp.classList.add('bad');toast(bad+' · '+N.doaN(a.doadoraId));return}
  inp.classList.remove('bad');if(prev===v&&hasDia(a))return;
  setDias(a,e7,e8);save();const day=k==='e7'?7:8;setTimeout(()=>{render();if(v>0)openCls(a.id,day)},0)}
 function clsCount(L){const r={pend:0,NE:0};CLS.forEach(([k])=>r[k]=0);(L||[]).forEach(x=>{if(x.ne)r.NE++;else if(x.c)r[x.c]++;else r.pend++});return r}
 const clsTxt=a=>{const L=a.cls||[];if(!L.length)return '—';const r=clsCount(L);const p=CLS.filter(([k])=>r[k]).map(([k])=>k+' '+r[k]);if(r.NE)p.push('Não env. '+r.NE);if(r.pend)p.push(r.pend+' sem classif.');return p.join(' · ')};
-const clsPend=(a,d)=>(a.cls||[]).filter(x=>(d===8||x.d===7)&&!x.c&&!x.ne).length;
+// sem classificação: de um dia (7 ou 8) ou de todos
+const clsPend=(a,d)=>(a.cls||[]).filter(x=>(!d||(x.d===8?8:7)===d)&&!x.c&&!x.ne).length;
+// dia a abrir pela aba Embriões: o que tem embrião sem classificação; senão o D7 (ou o D8, se não houve D7)
+const clsDia=a=>clsPend(a,7)?7:clsPend(a,8)?8:(e7Of(a)||0)>0?7:8;
 // célula da tabela de cultivo: quantidade + atalho para a classificação
 const emc=(a,d)=>{const v=d===7?e7Of(a):e8Of(a);const n=a.cls&&a.cls.length?clsPend(a,d):(v||0);
  return `<span class="emc">${v>0?`<button type="button" class="clsb${n?' pend':''}" data-a="clsOpen" data-id="${a.id}:${d}" title="${n?n+' embrião(ões) sem classificação':'Ver ou alterar a classificação'}">${n?'classificar':'classificado'}</button>`:''}${ci(a,'e'+d,v)}</span>`};
 
 // ---- diálogo de classificação
 let CLSED=null;
-function clsBase(a){const e7=e7Of(a),e8=e8Of(a),tot=e8??e7??0;
- if(a.cls&&a.cls.length===tot)return a.cls.map(x=>({c:x.c||'',ne:x.ne||0,d:x.d===8?8:7}));
+function clsBase(a){const e7=e7Of(a),e8=e8Of(a),tot=embTot(e7,e8)??0;
+ if(a.cls&&a.cls.length===tot&&a.cls.filter(x=>x.d!==8).length===(e7??0))return a.cls.map(x=>{const d=x.d===8?8:7;return {c:x.c||'',ne:x.ne?d:0,d}});
  return fitCls(a.cls,e7,e8,a.cls&&a.cls.length?0:(a.naoEnv||0))}
 function openCls(id,day){const a=get('acas',id);if(!a)return;day=Number(day)===8?8:7;
- const v=clsBase(a);if(!v.some(x=>day===8||x.d===7)){toast('Informe primeiro a quantidade de embriões do D'+day);return}
+ const v=clsBase(a);if(!v.some(x=>x.d===day)){toast('Informe primeiro a quantidade de embriões do D'+day);return}
  CLSED={id,day,v};drawCls()}
-const clsLock=(x,day)=>day===8&&x.d===7&&!!(x.c||x.ne===7);
-function drawCls(){const {id,day,v}=CLSED,a=get('acas',id);const idx=v.map((x,i)=>i).filter(i=>day===8||v[i].d===7);
+// cada dia mostra só os seus embriões: o D8 classifica os que apareceram no D8 (somam com os do D7)
+function drawCls(){const {id,day,v}=CLSED,a=get('acas',id);const idx=v.map((x,i)=>i).filter(i=>v[i].d===day),oth=day===7?8:7,nOth=v.filter(x=>x.d===oth).length;
  const chip=(on,act,data,txt,cls='',tt='')=>`<button type="button" class="chip${on?' on':''}${cls?' '+cls:''}" data-a="${act}" data-id="${data}"${tt?` title="${tt}"`:''} aria-pressed="${on}">${txt}</button>`;
- const rows=idx.map((i,n)=>{const x=v[i];let ch;
-  if(clsLock(x,day))ch=x.ne===7?`<span class="chip on ne dis">Não enviado no D7</span>`:`<span class="chip on dis" title="Classificado no D7">${x.c}</span>`+chip(x.ne===8,'clsNe',i,'Não enviar','ne');
-  else ch=CLS.map(([k,t])=>chip(x.c===k&&x.ne!==day,'clsSet',i+':'+k,k,'',t)).join('')+chip(x.ne===day,'clsSet',i+':NE','Não enviar','ne')+(day===7&&x.ne===8?'<span class="muted sm">não enviado no D8</span>':'');
-  return `<div class="emr"><span class="eml">Embrião ${n+1}${day===8?`<small>${x.d===7?'do D7':'novo no D8'}</small>`:''}</span><div class="chips">${ch}</div></div>`}).join('');
- const free=idx.filter(i=>!clsLock(v[i],day)&&!v[i].c&&!v[i].ne).length;
+ const rows=idx.map((i,n)=>{const x=v[i];
+  const ch=CLS.map(([k,t])=>chip(x.c===k&&!x.ne,'clsSet',i+':'+k,k,'',t)).join('')+chip(!!x.ne,'clsSet',i+':NE','Não enviar','ne');
+  return `<div class="emr"><span class="eml">Embrião ${n+1}</span><div class="chips">${ch}</div></div>`}).join('');
+ const free=idx.filter(i=>!v[i].c&&!v[i].ne).length;
  const r=clsCount(idx.map(i=>v[i]));
- const sum=CLS.map(([k])=>`<span>${k}: <b>${r[k]}</b></span>`).join('')+`<span>Não env.: <b>${r.NE}</b></span>`+(r.pend?`<span class="pendt">Sem classificação: <b>${r.pend}</b></span>`:'');
- const note=day===7?'Toque na classe de cada embrião. “Não enviar” marca o embrião como descarte.':'A classificação feita no D7 não muda no D8, mas você pode marcar “Não enviar” para descartar. Embriões que aparecem só no D8 (ou se não houve avaliação no D7) são classificados aqui.';
+ const sum=CLS.map(([k])=>`<span>${k}: <b>${r[k]}</b></span>`).join('')+`<span>Não env.: <b>${r.NE}</b></span>`+(r.pend?`<span class="pendt">Sem classificação: <b>${r.pend}</b></span>`:'')+(nOth?`<span>Total D7 + D8: <b>${v.length}</b></span>`:'');
+ const dias=nOth?`<div class="chips clsdias">${[7,8].map(d=>chip(d===day,'clsDay',d,'D'+d+' · '+v.filter(x=>x.d===d).length)).join('')}</div>`:'';
+ const note=day===7?'Toque na classe de cada embrião. “Não enviar” marca o embrião como descarte.':'Classifique os embriões que apareceram no D8. Eles somam com os do D7.';
  openDlg(`Classificar embriões · D${day} · ${N.doaN(a.doadoraId)}`,
-  `<p class="muted" style="margin:0 0 10px">${note}</p>${free>1?`<div class="clsq"><span>Aplicar aos ${free} sem classificação:</span>${CLS.map(([k,t])=>chip(false,'clsAll',k,k,'',t)).join('')}</div>`:''}<div class="emlist">${rows}</div><div class="clsum">${sum}</div><div class="err" id="clserr"></div>`,
+  `${dias}<p class="muted" style="margin:0 0 10px">${note}</p>${free>1?`<div class="clsq"><span>Aplicar aos ${free} sem classificação:</span>${CLS.map(([k,t])=>chip(false,'clsAll',k,k,'',t)).join('')}</div>`:''}<div class="emlist">${rows}</div><div class="clsum">${sum}</div><div class="err" id="clserr"></div>`,
   `<button class="btn em" data-a="clsSave">Salvar</button><button class="btn tr" data-a="close">Cancelar</button>`,1)}
-function clsSet(arg){if(!CLSED)return;const [i,k]=String(arg).split(':');const x=CLSED.v[+i],day=CLSED.day;if(!x||clsLock(x,day))return;
- if(k==='NE'){if(x.ne===day)x.ne=0;else{x.ne=day;x.c=''}}else{x.c=k;if(x.ne===day)x.ne=0}drawCls()}
-function clsNe(i){if(!CLSED)return;const x=CLSED.v[+i];if(!x||!clsLock(x,CLSED.day)||x.ne===7)return;x.ne=x.ne===8?0:8;drawCls()}
-function clsAll(k){if(!CLSED)return;const {v,day}=CLSED;v.forEach(x=>{if((day===8||x.d===7)&&!clsLock(x,day)&&!x.c&&!x.ne)x.c=k});drawCls()}
+function clsDay(d){if(!CLSED)return;d=Number(d)===8?8:7;if(!CLSED.v.some(x=>x.d===d))return;CLSED.day=d;drawCls()}
+function clsSet(arg){if(!CLSED)return;const [i,k]=String(arg).split(':');const x=CLSED.v[+i];if(!x)return;
+ if(k==='NE'){if(x.ne)x.ne=0;else{x.ne=x.d;x.c=''}}else{x.c=k;x.ne=0}drawCls()}
+function clsAll(k){if(!CLSED)return;const {v,day}=CLSED;v.forEach(x=>{if(x.d===day&&!x.c&&!x.ne)x.c=k});drawCls()}
 function clsSave(){if(!CLSED)return;const a=get('acas',CLSED.id);if(!a){closeDlg();return}const v=CLSED.v;
- const ne=v.filter(x=>x.ne).length,tot=e8Of(a)??e7Of(a)??0;
+ const ne=v.filter(x=>x.ne).length,tot=embTot(e7Of(a),e8Of(a))??0;
  if((a.desc||0)+ne+teFresh(a.id)+congQ(a.id)>tot){$('#clserr').textContent='Com '+ne+' não enviado(s), os destinos (TE, congelados, descartes) passam dos '+tot+' embriões. Ajuste os destinos antes.';return}
  const cf=clsConflict(a,v);if(cf){$('#clserr').textContent=cf;return}
  if(!hasDia(a)){a.e7=e7Of(a);a.e8=null}
- a.cls=v;a.naoEnv=ne;a.emb=tot;save();const p=clsPend(a,8);closeDlg();render();toast(p?'Classificação salva · '+p+' sem classificação':'Classificação salva')}
+ a.dv=2;a.cls=v;a.naoEnv=ne;a.emb=tot;save();const p=clsPend(a);closeDlg();render();toast(p?'Classificação salva · '+p+' sem classificação':'Classificação salva')}
 // ---------------- classe do embrião nos destinos (TE a fresco e congelamento) ----------------
 // TE a fresco guarda t.cls; lote congelado guarda e.cls; TE de estoque herda a classe do lote.
 // O que vale por classe: embriões classificados (sem "Não enviar") − TEs a fresco − congelados daquela classe.
@@ -1933,6 +1940,7 @@ if(DB.meta?.exemplo&&!linked()){DB=empty();saveLocal()}
 if(/Demonstra/.test(DB.config.lab||''))DB.config.lab='Lab FIV';
 if(!CL.cfg&&!inFrame&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))connect(LAB_AWS);
 snapNow();
+if(migD8())save();
 if(!LS.get('labfiv.mig3',false)){let m=0;DB.acas.forEach(a=>{if(a.cliv==null&&a.emb==null&&a.cult!=null){a.cult=null;m++}});if(m)save();LS.set('labfiv.mig3',true)}
 setInterval(()=>sync(),60000);window.addEventListener('online',()=>sync());window.addEventListener('offline',()=>{if(CL.cfg){CL.st='off';cloudUI()}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 setTimeout(()=>sync(),300);

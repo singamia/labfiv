@@ -2,6 +2,15 @@
 
 A versão aparece em **Sincronização** e no rodapé do menu do app.
 
+## 1.5.1 · 07/12/2026
+- D8 passa a ser só os embriões **novos** do D8: o total é D7 + D8. Ex.: 3 no D7
+  e mais 2 no D8 = 5 embriões. A classificação do D8 mostra só os embriões novos;
+  a do D7 continua no D7 (no diálogo dá para trocar entre D7 e D8).
+- D7 + D8 maior que os cultivados é recusado; sai a regra "D8 menor que D7".
+- Serviços lançados na 1.5, em que o D8 era o total, são convertidos sozinhos uma
+  vez (D8 = total − D7), sem perder a classificação; isso vale também para dados
+  vindos de aparelhos que ainda estejam na 1.5.
+
 ## 1.5 · 07/12/2026
 - Cultivo: sai a coluna D6; entram Embriões D7 e Embriões D8 (e a data do D8 no
   topo da tabela e nas Etapas PIV).

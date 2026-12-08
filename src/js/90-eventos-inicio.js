@@ -56,6 +56,7 @@ if(DB.meta?.exemplo&&!linked()){DB=empty();saveLocal()}
 if(/Demonstra/.test(DB.config.lab||''))DB.config.lab='Lab FIV';
 if(!CL.cfg&&!inFrame&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))connect(LAB_AWS);
 snapNow();
+if(migD8())save();
 if(!LS.get('labfiv.mig3',false)){let m=0;DB.acas.forEach(a=>{if(a.cliv==null&&a.emb==null&&a.cult!=null){a.cult=null;m++}});if(m)save();LS.set('labfiv.mig3',true)}
 setInterval(()=>sync(),60000);window.addEventListener('online',()=>sync());window.addEventListener('offline',()=>{if(CL.cfg){CL.st='off';cloudUI()}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 setTimeout(()=>sync(),300);

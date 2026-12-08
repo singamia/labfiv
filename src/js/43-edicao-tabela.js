@@ -1,6 +1,6 @@
 // ---------------- edição direta na tabela (cultivo / embriões) ----------------
 function liveRow(inp){const id=inp.dataset.edit.split(':')[0];const a=get('acas',id);if(!a)return;const g=k=>{const el=document.getElementById('ci_'+id+'_'+k);return el?num(el.value):a[k]};
- const n=Object.assign({},a,{cult:g('cult'),cliv:g('cliv')});const c=cultOf(n);const e7=document.getElementById('ci_'+id+'_e7'),e8=document.getElementById('ci_'+id+'_e8');if(e7||e8)n.emb=num(e8?.value)??num(e7?.value)??null;const pc=document.getElementById('pc_'+id+'_cliv'),pb=document.getElementById('pc_'+id+'_bl');
+ const n=Object.assign({},a,{cult:g('cult'),cliv:g('cliv')});const c=cultOf(n);const e7=document.getElementById('ci_'+id+'_e7'),e8=document.getElementById('ci_'+id+'_e8');if(e7||e8)n.emb=embTot(e7?num(e7.value):e7Of(a),e8?num(e8.value):e8Of(a));const pc=document.getElementById('pc_'+id+'_cliv'),pb=document.getElementById('pc_'+id+'_bl');
  if(pc)pc.textContent=pct(n.cliv,c);if(pb)pb.textContent=n.emb!=null?pct(n.emb,c):'—'}
 function saveRow(inp){const [id,k]=inp.dataset.edit.split(':');const a=get('acas',id);if(!a)return;
  let v=num(inp.value);if(v!=null&&(isNaN(v)||v<0)){inp.classList.add('bad');toast('Valor inválido');return}

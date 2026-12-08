@@ -2,8 +2,9 @@
 
 - registro antigo (só "Embriões D7" e "Não env." digitados) abre a classificação mantendo os não enviados
 - D7: classificar cada embrião; "aplicar a todos"
-- D8: a classe do D7 fica travada, mas dá para marcar "Não enviar"; embrião novo do D8 é classificado
-- D8 menor que D7 é recusado
+- D8 = embriões novos do D8: somam com os do D7; a tela do D8 mostra só os novos
+- D7 + D8 maior que cultivados é recusado; dá para trocar entre D7 e D8 no diálogo
+- registro gravado na 1.5 (D8 = total acumulado) é convertido uma vez para "novos do D8"
 - sem avaliação no D7: vai direto ao D8 e classifica lá
 - aba Embriões mostra a classificação e os não enviados vindos dela
 """
@@ -18,6 +19,10 @@ SID = A0['servicoId']
 NOVO = {'id': 'anovo', 'servicoId': SID, 'ordem': 9, 'doadoraId': A0['doadoraId'], 'semenId': A0['semenId'],
         'g1': 5, 'g2': 3, 'g3': 0, 'sc': 0, 'deg': 0, 'cult': None, 'cliv': 6}
 D['acas'].append(NOVO)
+# gravado na 1.5: D7 4 (classificados), D8 6 = total acumulado (2 novos sem classificação)
+VELHO = {**NOVO, 'id': 'avelho', 'ordem': 10, 'g1': 8, 'cliv': 8, 'e7': 4, 'e8': 6, 'emb': 6, 'naoEnv': 0,
+         'cls': [{'c': 'BX', 'ne': 0, 'd': 7}] * 4 + [{'c': '', 'ne': 0, 'd': 8}] * 2}
+D['acas'].append(VELHO)
 SEED = ("if(!localStorage.getItem('labfiv.seeded')){localStorage.setItem('labfiv.seeded','1');"
         "localStorage.setItem('labfiv.v2'," + json.dumps(json.dumps(D)) + ")}")
 
@@ -70,35 +75,48 @@ async def main():
         a = await acas(a0)
         print('salvo:', {k: a.get(k) for k in ['e7', 'e8', 'emb', 'naoEnv']}, [x['c'] or ('NE' if x['ne'] else '?') for x in a['cls']])
 
-        # --- D8 menor que D7 é recusado
-        await pg.fill(f'#ci_{a0}_e8', '5')
-        await pg.keyboard.press('Tab')
-        await pg.wait_for_timeout(200)
-        print('D8 menor:', await pg.inner_text('#toast'), '| dialogo aberto:', not await pg.is_hidden('#dlg'))
-        print('continua sem D8:', (await acas(a0)).get('e8'))
-
-        # --- D8 = 7: classe do D7 travada, descarta o 1º, classifica o novo
-        await pg.fill(f'#ci_{a0}_e8', '7')
+        # --- D8 = 2 embriões novos: a tela do D8 mostra só eles
+        await pg.fill(f'#ci_{a0}_e8', '2')
         await pg.keyboard.press('Tab')
         await pg.wait_for_timeout(300)
         print('D8 abriu sozinho:', await pg.inner_text('#dbox .dh'))
+        print('troca de dia:', await pg.evaluate("[...document.querySelectorAll('#dbox [data-a=clsDay]')].map(b=>b.textContent+(b.classList.contains('on')?' (atual)':''))"))
         print('linhas D8:', await linhas())
-        print('travados:', await pg.evaluate("document.querySelectorAll('#dbox [data-a=clsSet][data-id^=\"0:\"]').length"),
-              '| novo pode classificar:', await pg.evaluate("document.querySelectorAll('#dbox [data-a=clsSet][data-id^=\"6:\"]').length"))
-        await pg.click('#dbox [data-a=clsNe][data-id="0"]')
         await pg.click('#dbox [data-a=clsSet][data-id="6:MO"]')
+        await pg.click('#dbox [data-a=clsSet][data-id="7:NE"]')
         print('resumo D8:', await resumo())
         await pg.click('#dbox [data-a=clsSave]')
         await pg.wait_for_timeout(200)
         a = await acas(a0)
-        print('salvo D8:', {k: a.get(k) for k in ['e7', 'e8', 'emb', 'naoEnv']}, a['cls'][0], a['cls'][6])
+        print('salvo D8:', {k: a.get(k) for k in ['e7', 'e8', 'emb', 'naoEnv', 'dv']}, [x['c'] or ('NE' if x['ne'] else '?') for x in a['cls']])
         print('% blasto:', await pg.inner_text(f'#pc_{a0}_bl'), '| rodapé:', (await pg.inner_text('.tbl tfoot')).replace('\n', ' | ').replace('\t', ' '))
-
+        print('atalhos:', await pg.inner_text(f'[data-a=clsOpen][data-id="{a0}:7"]'), '/', await pg.inner_text(f'[data-a=clsOpen][data-id="{a0}:8"]'))
         await pg.screenshot(path=out('cultivo_d7_d8.png'))
-        # --- reabre o D7: o embrião 1 aparece como não enviado no D8
-        await pg.click(f'[data-a=clsOpen][data-id="{a0}:7"]')
+
+        # --- D7 + D8 maior que cultivados (19) é recusado
+        await pg.fill(f'#ci_{a0}_e8', '14')
+        await pg.keyboard.press('Tab')
+        await pg.wait_for_timeout(200)
+        print('soma demais:', await pg.inner_text('#toast'), '| diálogo aberto:', not await pg.is_hidden('#dlg'), '| D8 continua:', (await acas(a0)).get('e8'))
+        await pg.fill(f'#ci_{a0}_e8', '2')
+        await pg.keyboard.press('Tab')
+        await pg.wait_for_timeout(200)
+
+        # --- do D8 para o D7 dentro do diálogo
+        await pg.click(f'[data-a=clsOpen][data-id="{a0}:8"]')
         await pg.wait_for_timeout(150)
-        print('D7 de novo, embrião 1:', (await linhas())[0])
+        await pg.click('#dbox [data-a=clsDay][data-id="7"]')
+        await pg.wait_for_timeout(100)
+        print('trocou para:', await pg.inner_text('#dbox .dh'), '| embriões:', len(await linhas()))
+        await pg.click('#dbox [data-a=close]')
+
+        # --- registro gravado na 1.5 com D8 acumulado: vira 2 novos
+        a = await acas('avelho')
+        print('convertido:', {k: a.get(k) for k in ['e7', 'e8', 'emb', 'dv']}, '| na tela:', await pg.input_value('#ci_avelho_e7'), '/', await pg.input_value('#ci_avelho_e8'),
+              '| D8:', await pg.inner_text('[data-a=clsOpen][data-id="avelho:8"]'))
+        await pg.click('[data-a=clsOpen][data-id="avelho:8"]')
+        await pg.wait_for_timeout(150)
+        print('D8 do convertido:', await linhas())
         await pg.click('#dbox [data-a=close]')
 
         # --- sem D7: direto ao D8
@@ -118,7 +136,7 @@ async def main():
         await pg.wait_for_timeout(150)
         rows = await pg.evaluate("[...document.querySelectorAll('.tbl')[0].querySelectorAll('tbody tr')].map(r=>[...r.cells].slice(0,9).map(c=>c.innerText.trim()).join(' | '))")
         print('embriões (linha 1):', rows[0])
-        print('embriões (novo):', [r for r in rows if r.startswith(rows[0].split(' | ')[0])][-1])
+        print('embriões (direto no D8, convertido):', rows[-2:])
 
         # --- Etapas PIV
         await pg.click('.itb button[data-id=piv]')
@@ -129,7 +147,7 @@ async def main():
         await pg.set_viewport_size({'width': 390, 'height': 844})
         await pg.click('.itb button[data-id=cult]')
         await pg.wait_for_timeout(150)
-        await pg.click(f'[data-a=clsOpen][data-id="{a0}:8"]')
+        await pg.click(f'[data-a=clsOpen][data-id="{a0}:7"]')
         await pg.wait_for_timeout(200)
         print('celular, largura do diálogo:', await pg.evaluate("document.querySelector('#dbox').scrollWidth<=window.innerWidth"))
         await pg.screenshot(path=out('classificacao_celular.png'))
