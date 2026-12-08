@@ -18,7 +18,8 @@ async def main():
         vistos=[]
         for i in range(40):
             await pg.wait_for_timeout(1500);e=await st()+' | fila: '+str(await pg.evaluate("Object.keys(__lab.out()).length"))
-            if not vistos or vistos[-1]!=e: vistos.append(e)
+            # "Sincronizando…" é passageiro: aparece ou não conforme a velocidade da máquina
+            if not e.startswith('Sincronizando') and (not vistos or vistos[-1]!=e): vistos.append(e)
             if e.startswith('Sincronizado') and e.endswith('fila: 0'): break
         for e in vistos: print('estado:',e)
         await pg.evaluate("location.hash='nuvem'");await pg.wait_for_timeout(500);txt=await pg.inner_text('main');print('erro na tela:', 'Erro' in txt.split('Como funciona')[0], '|', txt[:160].replace('\n',' | '))
