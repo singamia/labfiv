@@ -20,12 +20,12 @@ VIEWS.home=()=>{
  const estE=sum(DB.estoque,e=>Math.max(0,estSaldo(e))),estS=sum(DB.semen,l=>Math.max(0,semSaldo(l)));
  const aF=DB.servicos.filter(s=>!s.faturado&&servStats(s).embOk);const vaF=sum(aF,s=>valor(s).v);
  const recL=DB.receptoras.filter(recLivre).length;
- const funnel=[['Viáveis',vi,vi],['Cultivados',cult,vi],['Embriões D7',emb,vi]];
+ const funnel=[['Viáveis',vi,vi],['Cultivados',cult,vi],['Embriões',emb,vi]];
  const mx=Math.max(vi,1);
  return `
  <div class="lp">${hero(Sv.length)}${setupCard()}
  <h2>Visão geral ${YR}</h2><div class="tiles">
-  ${tile({t:'Produção de embriões',s:'Oócitos viáveis → D7',h:'dash',wide:1,mini:funnel.map(([l,v])=>`<div class="mr"><span>${l}</span><span class="mb"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><b>${nf(v)}</b></div>`).join('')+`<div class="mr"><span>Blastocistos</span><span></span><b>${pct(emb,cult)}</b></div>`})}
+  ${tile({t:'Produção de embriões',s:'Oócitos viáveis → embriões',h:'dash',wide:1,mini:funnel.map(([l,v])=>`<div class="mr"><span>${l}</span><span class="mb"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><b>${nf(v)}</b></div>`).join('')+`<div class="mr"><span>Blastocistos</span><span></span><b>${pct(emb,cult)}</b></div>`})}
   ${tile({t:'Taxa de blastocisto',s:'Embriões / cultivados',v:cult?Math.round(emb/cult*100):'—',u:'%',c:'inf',f:nf(emb)+' embriões',h:'dash'})}
   ${tile({t:'Prenhez P30',s:'Sobre palpadas',v:d30.length?Math.round(p30/d30.length*100):'—',u:'%',c:'pos',f:p30+' de '+d30.length+' palpadas',h:'rel'})}
   ${tile({t:'Viáveis por doadora',s:'Média por aspiração',v:A.length?nf1(vi/A.length):'—',f:pl(A.length,'aspiração','aspirações'),h:'dash'})}
@@ -68,13 +68,13 @@ VIEWS.dash=()=>{
  const pal30=T.filter(t=>t.p30==='P'||t.p30==='V'),p30=pal30.filter(t=>t.p30==='P');const pal60=p30.filter(t=>t.p60),p60=pal60.filter(t=>t.p60==='P');
  const fe=p60.filter(t=>t.sexo==='F').length,ma=p60.filter(t=>t.sexo==='M').length,ab=pal60.length-p60.length;
  const K={asp:[['Serviços',nf(Sv.length)],['Doadoras aspiradas',nf(doad)],['Doadoras por serviço',Sv.length?nf1(doad/Sv.length):'—'],['Oócitos totais',nf(oo)],['Oócitos viáveis',nf(vi)],['Viáveis',pct(vi,oo)],['Oócitos cultivados',nf(cult)],['Totais por serviço',Sv.length?nf1(oo/Sv.length):'—'],['Totais por doadora',doad?nf1(oo/doad):'—'],['Viáveis por serviço',Sv.length?nf1(vi/Sv.length):'—'],['Viáveis por doadora',doad?nf1(vi/doad):'—']],
-  emb:[['Embriões D7',nf(emb)],['Blastocisto (s/ cultivados)',pct(emb,cult)],['Clivagem (s/ cultivados)',pct(cliv,cult)],['Transferidos a fresco',nf(teF)],['Congelados / vitrificados',nf(cg)],['Descartados',nf(desc)],['Não envasados',nf(ne)],['Estoque de embriões',nf(sum(DB.estoque.filter(e=>!f.cli||estGen(e).clienteId===f.cli),e=>Math.max(0,estSaldo(e))))],['Estoque de sêmen',nf1(sum(DB.semen.filter(l=>!f.cli||l.clienteId===f.cli||!l.clienteId),l=>Math.max(0,semSaldo(l))))+' doses']],
+  emb:[['Embriões (D7/D8)',nf(emb)],['Blastocisto (s/ cultivados)',pct(emb,cult)],['Clivagem (s/ cultivados)',pct(cliv,cult)],['Transferidos a fresco',nf(teF)],['Congelados / vitrificados',nf(cg)],['Descartados',nf(desc)],['Não envasados',nf(ne)],['Estoque de embriões',nf(sum(DB.estoque.filter(e=>!f.cli||estGen(e).clienteId===f.cli),e=>Math.max(0,estSaldo(e))))],['Estoque de sêmen',nf1(sum(DB.semen.filter(l=>!f.cli||l.clienteId===f.cli||!l.clienteId),l=>Math.max(0,semSaldo(l))))+' doses']],
   te:[['Transferências',nf(T.length)],['Palpadas P30',nf(pal30.length)],['Prenhez P30',nf(p30.length)],['Taxa de prenhez P30',pct(p30.length,pal30.length)],['Palpadas P60',nf(pal60.length)],['Prenhez P60',nf(p60.length)],['Fêmeas',nf(fe)],['Machos',nf(ma)],['Absorção',nf(ab)],['Taxa de absorção',pct(ab,pal60.length)]]}[f.et];
- const rows=[['Oócitos totais',oo,null],['Oócitos viáveis',vi,pct(vi,oo)],['Cultivados',cult,pct(cult,vi)],['Clivados D3',cliv,pct(cliv,cult)],['Embriões D7',emb,pct(emb,cult)],['Transferidos',T.length,null,1],['Prenhes P30',p30.length,pct(p30.length,pal30.length),1],['Prenhes P60',p60.length,pct(p60.length,pal60.length),1]];const mx=Math.max(oo,1);
+ const rows=[['Oócitos totais',oo,null],['Oócitos viáveis',vi,pct(vi,oo)],['Cultivados',cult,pct(cult,vi)],['Clivados D3',cliv,pct(cliv,cult)],['Embriões (D7/D8)',emb,pct(emb,cult)],['Transferidos',T.length,null,1],['Prenhes P30',p30.length,pct(p30.length,pal30.length),1],['Prenhes P60',p60.length,pct(p60.length,pal60.length),1]];const mx=Math.max(oo,1);
  const meses=Array.from({length:12},(_,i)=>{const m=pad(i+1);const ss=Sv.filter(s=>s.data.slice(5,7)===m);const aa=A.filter(a=>ss.some(s=>s.id===a.servicoId));return {m:['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][i],e:sum(aa,a=>a.emb),v:sum(aa,viav)}});const mm=Math.max(1,...meses.map(x=>x.e));
  return head({title:'Dashboard de produção',sub:'Indicadores por etapa, no formato do laboratório',filters:fsel('dash.ano','Ano',anoOpts(),'Todos')+fsel('dash.cli','Cliente',cliOpts(),'Todos')+`<label>Etapa${segH([['asp','Aspiração'],['emb','Embrião'],['te','Transferência']],f.et,'dashEt')}</label>`})+
  `<div class="pc"><div class="kg">${K.map(([l,v])=>`<div class="kc"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
  <div class="cols"><section class="card"><div class="tbar"><h2>Cascata do oócito à prenhez</h2></div><div class="bars">${rows.map(([l,v,p,c])=>`<div class="brow"><span class="lb">${l}</span><span class="bt"><i class="${c?'p':''}" style="width:${Math.min(100,v/mx*100).toFixed(1)}%"></i></span><span class="vl">${nf(v)}${p?`<small>${p}</small>`:''}</span></div>`).join('')}</div></section>
- <section class="card"><div class="tbar"><h2>Embriões D7 por mês</h2></div><div class="vbars">${meses.map(x=>`<div class="vb">${x.e?`<b>${x.e}</b>`:''}<i style="height:${(x.e/mm*130).toFixed(0)}px"></i></div>`).join('')}</div><div class="vlab">${meses.map(x=>`<span>${x.m}</span>`).join('')}</div></section></div></div>`;
+ <section class="card"><div class="tbar"><h2>Embriões por mês</h2></div><div class="vbars">${meses.map(x=>`<div class="vb">${x.e?`<b>${x.e}</b>`:''}<i style="height:${(x.e/mm*130).toFixed(0)}px"></i></div>`).join('')}</div><div class="vlab">${meses.map(x=>`<span>${x.m}</span>`).join('')}</div></section></div></div>`;
 };
 

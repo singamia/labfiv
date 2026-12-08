@@ -122,7 +122,7 @@ function draw(d){const S=d.serv||{},D=d.doadoras||[];
   tile('Oócitos viáveis','Graus I a III',nf(vi),'',`${pc(vi,oo)} do total · ${md(vi)} por doadora`,oo?vi/oo*100:0)+
   tile('Oócitos cultivados','Levados à FIV',nf(cu),'',`Média de ${md(cu)} por doadora`,null)+
   (clOk?tile('Taxa de clivagem','Clivados ÷ cultivados',cu?nf(cl/cu*100,1):'—',cu?'%':'',`${nf(cl)} clivados`,cu?cl/cu*100:0):'')+
-  (emOk?tile('Embriões','Produzidos no D7',nf(em),'',`Média de ${md(em)} por doadora`,null)+
+  (emOk?tile('Embriões','Produzidos (D7/D8)',nf(em),'',`Média de ${md(em)} por doadora`,null)+
    tile('Taxa de blastocisto','Embriões ÷ cultivados',cu?nf(em/cu*100,1):'—',cu?'%':'',`${nf(em)} de ${nf(cu)} cultivados`,cu?em/cu*100:0)+
    tile('Transferidos','A fresco',nf(te),'',em?pc(te,em)+' dos embriões':'',null)+
    tile('Congelados','DT e vitrificados',nf(dt+vt),'',`DT ${nf(dt)} · VT ${nf(vt)}`,null)+

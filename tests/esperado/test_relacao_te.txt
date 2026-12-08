@@ -1,0 +1,5 @@
+botões: ['Relação de transferência', 'Importar ficha de campo', 'Link do técnico', 'Dados das receptoras', 'Nova TE']
+pronta: Relação de transferência pronta | Serviço | Nº 0001 · Agropecuária Santa Clara | Receptoras | 15 | Arquivo | Relacao_TE_Agropecuaria_Santa_Clara_0001.pdf | Páginas | 1 | Baixar PDF | Abrir | Fechar
+arquivo: Relacao_TE_Agropecuaria_Santa_Clara_0001.pdf | PDF: True | páginas: 1 | logo: True | título: True
+serviço sem TE, botão: False
+ERR []

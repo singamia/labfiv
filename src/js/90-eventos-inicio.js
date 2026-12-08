@@ -47,7 +47,10 @@ window.addEventListener('hashchange',route);
 
 (async()=>{
 await storeInit();
-if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__lab={DB:()=>DB,out:()=>CL.out,idb:()=>USE_IDB};
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__lab={DB:()=>DB,out:()=>CL.out,idb:()=>USE_IDB,get,
+ // testes: texto de um relatório (planilha) e da relação de transferência (PDF), sem baixar arquivo
+ rep:(sid,k,o)=>{const s=get('servicos',sid),rp=REPS.find(r=>r.k===k),sp=rp.f(s,Object.assign(repOpts(rp),o||{}));return sp.lte?lteCsv(s,sp.lte):repCsv(s,sp)},
+ relTE:async(sid,o)=>(await relTEBlob(get('servicos',sid),o||{})).blob.text()};
 if(LS.get('labfiv.verSync','')!==APP_VER){CL.cur=0;LS.set('labfiv.cursor',0);LS.set('labfiv.verSync',APP_VER)}
 if(DB.meta?.exemplo&&!linked()){DB=empty();saveLocal()}
 if(/Demonstra/.test(DB.config.lab||''))DB.config.lab='Lab FIV';

@@ -296,6 +296,35 @@ details.adm{margin-top:16px}details.adm>summary{cursor:pointer;color:var(--ink2)
  .pt{width:100%;border-collapse:collapse;font-size:8.5pt}.pt th,.pt td{border:1px solid #bbb;padding:3px 5px;text-align:left}.pt th{background:#eef3f9}.pt .n{text-align:right}.pt tfoot td{font-weight:700;background:#f5f6f7}.pt tr{break-inside:avoid}
  .pf{margin-top:24px;color:#555;font-size:8pt}
 }
+/* embriões D7/D8 e classificação */
+.emc{display:inline-flex;align-items:center;gap:6px;justify-content:flex-end}
+.clsb{border:0;background:none;padding:2px 4px;font:inherit;font-size:12px;color:var(--pos);cursor:pointer;text-decoration:underline;white-space:nowrap}
+.clsb.pend{color:var(--cri);font-weight:700}
+.clsl{border:0;background:none;padding:0;font:inherit;color:var(--br);cursor:pointer;text-align:left}
+.clsq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:13px;color:var(--ink2)}
+.emlist{display:flex;flex-direction:column;border-top:1px solid var(--ln)}
+.emr{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.eml{flex:none;width:96px;font-weight:700}.eml small{display:block;font-weight:400;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{min-width:44px;height:34px;padding:0 10px;border:1px solid var(--fldb);border-radius:17px;background:var(--sf);font:inherit;font-weight:700;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.chip.on{background:var(--br);border-color:var(--br);color:var(--onbr)}
+.chip.ne{font-weight:400}.chip.ne.on{background:var(--neg);border-color:var(--neg);color:#fff}
+.chip.dis{cursor:default;opacity:.85}
+.clsum{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--ink2)}.clsum b{color:var(--ink)}.clsum .pendt b{color:var(--cri)}
+@media(max-width:600px){.emr{flex-direction:column;align-items:flex-start;gap:6px}.eml{width:auto}}
+@media(pointer:coarse){.chip{height:40px;min-width:48px}}
+.tcg+.tcg{margin-top:14px}.tch{font-size:15px;margin:6px 0 4px}.tch small{display:block;font-weight:400;color:var(--ink2);font-size:13px;margin-top:2px}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.tcr{align-items:flex-start}.tcb{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.tcf{display:flex;flex-wrap:wrap;gap:8px 10px}.tcf label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--ink2)}
+.tcf select.inp{width:auto;min-width:64px;height:36px;padding:0 8px}.tcf .tco{flex:1 1 180px}.tcf .tco .inp{width:100%;height:36px}
+@media(max-width:600px){.tcb{width:100%}.tcf label{flex:1 1 21%}.tcf select.inp{width:100%}.tcf .tco{flex-basis:100%}}
+.rlist{display:flex;flex-direction:column}
+.rrow{display:flex;align-items:center;gap:16px;padding:12px 16px;border-top:1px solid var(--ln)}.rrow:first-child{border-top:0}
+.rtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rtx b{font-size:15px}.rtx span{color:var(--ink2);font-size:13px}.rtx i{color:var(--cri);font-style:normal}
+.ropts{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:6px}.ropts label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--ink2)}.ropts .inp{width:auto;min-width:150px}
+.racts{display:flex;gap:8px;flex:none}
+@media(max-width:640px){.rrow{flex-direction:column;align-items:stretch}.racts .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -479,7 +508,7 @@ async function firstLink(){if(LS.get('labfiv.linked',false))return;
  if(DB.meta?.exemplo){DB=empty();saveLocal();CL.out={}}
  else{CL.out={};const R=recs();if(R.size>1)R.forEach((v,k)=>{const [c,id]=skey(k);CL.out[k]={c,id,d:JSON.parse(v),u:Date.now()}})}
  saveOut();snapNow();CL.cur=0;LS.set('labfiv.cursor',0);LS.set('labfiv.linked',true)}
-const APP_VER='1.4 · 05/12/2026';
+const APP_VER='1.5 · 07/12/2026';
 const LAB_AWS='{"api":"https://b9oey9ea62.execute-api.sa-east-1.amazonaws.com","region":"sa-east-1","pool":"sa-east-1_SA1hHQtqB","client":"50lnvr8ce87vkeesuc4av6dse9"}'; // código de conexão da AWS do laboratório (pilha labfiv, sa-east-1)
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const HOME='https://singamia.github.io/labfiv/'; // endereço oficial do app (links do técnico, painéis e QR code)
@@ -497,7 +526,7 @@ const viav=a=>(a.g1||0)+(a.g2||0)+(a.g3||0);
 const totO=a=>viav(a)+(a.sc||0)+(a.deg||0);
 const cultAuto=a=>viav(a)+(a.sc||0);
 const cultOf=a=>a.cult!=null&&a.cult!==''?Number(a.cult):cultAuto(a);
-const OFFS={miv:0,fiv:1,civ:2,d3:4,d6:7,d7:8};
+const OFFS={miv:0,fiv:1,civ:2,d3:4,d6:7,d7:8,d8:9};
 const etapa=(s,k)=>(s&&s.piv&&s.piv[k+'Data'])||addD(s.data,OFFS[k]);
 const teFresh=id=>DB.tes.filter(t=>t.acasId===id&&!t.estoqueId).length;
 const congQ=(id,tipo)=>sum(DB.estoque.filter(e=>e.acasId===id&&(!tipo||e.tipo===tipo)),e=>e.qtd);
@@ -619,12 +648,12 @@ VIEWS.home=()=>{
  const estE=sum(DB.estoque,e=>Math.max(0,estSaldo(e))),estS=sum(DB.semen,l=>Math.max(0,semSaldo(l)));
  const aF=DB.servicos.filter(s=>!s.faturado&&servStats(s).embOk);const vaF=sum(aF,s=>valor(s).v);
  const recL=DB.receptoras.filter(recLivre).length;
- const funnel=[['Viáveis',vi,vi],['Cultivados',cult,vi],['Embriões D7',emb,vi]];
+ const funnel=[['Viáveis',vi,vi],['Cultivados',cult,vi],['Embriões',emb,vi]];
  const mx=Math.max(vi,1);
  return `
  <div class="lp">${hero(Sv.length)}${setupCard()}
  <h2>Visão geral ${YR}</h2><div class="tiles">
-  ${tile({t:'Produção de embriões',s:'Oócitos viáveis → D7',h:'dash',wide:1,mini:funnel.map(([l,v])=>`<div class="mr"><span>${l}</span><span class="mb"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><b>${nf(v)}</b></div>`).join('')+`<div class="mr"><span>Blastocistos</span><span></span><b>${pct(emb,cult)}</b></div>`})}
+  ${tile({t:'Produção de embriões',s:'Oócitos viáveis → embriões',h:'dash',wide:1,mini:funnel.map(([l,v])=>`<div class="mr"><span>${l}</span><span class="mb"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><b>${nf(v)}</b></div>`).join('')+`<div class="mr"><span>Blastocistos</span><span></span><b>${pct(emb,cult)}</b></div>`})}
   ${tile({t:'Taxa de blastocisto',s:'Embriões / cultivados',v:cult?Math.round(emb/cult*100):'—',u:'%',c:'inf',f:nf(emb)+' embriões',h:'dash'})}
   ${tile({t:'Prenhez P30',s:'Sobre palpadas',v:d30.length?Math.round(p30/d30.length*100):'—',u:'%',c:'pos',f:p30+' de '+d30.length+' palpadas',h:'rel'})}
   ${tile({t:'Viáveis por doadora',s:'Média por aspiração',v:A.length?nf1(vi/A.length):'—',f:pl(A.length,'aspiração','aspirações'),h:'dash'})}
@@ -667,14 +696,14 @@ VIEWS.dash=()=>{
  const pal30=T.filter(t=>t.p30==='P'||t.p30==='V'),p30=pal30.filter(t=>t.p30==='P');const pal60=p30.filter(t=>t.p60),p60=pal60.filter(t=>t.p60==='P');
  const fe=p60.filter(t=>t.sexo==='F').length,ma=p60.filter(t=>t.sexo==='M').length,ab=pal60.length-p60.length;
  const K={asp:[['Serviços',nf(Sv.length)],['Doadoras aspiradas',nf(doad)],['Doadoras por serviço',Sv.length?nf1(doad/Sv.length):'—'],['Oócitos totais',nf(oo)],['Oócitos viáveis',nf(vi)],['Viáveis',pct(vi,oo)],['Oócitos cultivados',nf(cult)],['Totais por serviço',Sv.length?nf1(oo/Sv.length):'—'],['Totais por doadora',doad?nf1(oo/doad):'—'],['Viáveis por serviço',Sv.length?nf1(vi/Sv.length):'—'],['Viáveis por doadora',doad?nf1(vi/doad):'—']],
-  emb:[['Embriões D7',nf(emb)],['Blastocisto (s/ cultivados)',pct(emb,cult)],['Clivagem (s/ cultivados)',pct(cliv,cult)],['Transferidos a fresco',nf(teF)],['Congelados / vitrificados',nf(cg)],['Descartados',nf(desc)],['Não envasados',nf(ne)],['Estoque de embriões',nf(sum(DB.estoque.filter(e=>!f.cli||estGen(e).clienteId===f.cli),e=>Math.max(0,estSaldo(e))))],['Estoque de sêmen',nf1(sum(DB.semen.filter(l=>!f.cli||l.clienteId===f.cli||!l.clienteId),l=>Math.max(0,semSaldo(l))))+' doses']],
+  emb:[['Embriões (D7/D8)',nf(emb)],['Blastocisto (s/ cultivados)',pct(emb,cult)],['Clivagem (s/ cultivados)',pct(cliv,cult)],['Transferidos a fresco',nf(teF)],['Congelados / vitrificados',nf(cg)],['Descartados',nf(desc)],['Não envasados',nf(ne)],['Estoque de embriões',nf(sum(DB.estoque.filter(e=>!f.cli||estGen(e).clienteId===f.cli),e=>Math.max(0,estSaldo(e))))],['Estoque de sêmen',nf1(sum(DB.semen.filter(l=>!f.cli||l.clienteId===f.cli||!l.clienteId),l=>Math.max(0,semSaldo(l))))+' doses']],
   te:[['Transferências',nf(T.length)],['Palpadas P30',nf(pal30.length)],['Prenhez P30',nf(p30.length)],['Taxa de prenhez P30',pct(p30.length,pal30.length)],['Palpadas P60',nf(pal60.length)],['Prenhez P60',nf(p60.length)],['Fêmeas',nf(fe)],['Machos',nf(ma)],['Absorção',nf(ab)],['Taxa de absorção',pct(ab,pal60.length)]]}[f.et];
- const rows=[['Oócitos totais',oo,null],['Oócitos viáveis',vi,pct(vi,oo)],['Cultivados',cult,pct(cult,vi)],['Clivados D3',cliv,pct(cliv,cult)],['Embriões D7',emb,pct(emb,cult)],['Transferidos',T.length,null,1],['Prenhes P30',p30.length,pct(p30.length,pal30.length),1],['Prenhes P60',p60.length,pct(p60.length,pal60.length),1]];const mx=Math.max(oo,1);
+ const rows=[['Oócitos totais',oo,null],['Oócitos viáveis',vi,pct(vi,oo)],['Cultivados',cult,pct(cult,vi)],['Clivados D3',cliv,pct(cliv,cult)],['Embriões (D7/D8)',emb,pct(emb,cult)],['Transferidos',T.length,null,1],['Prenhes P30',p30.length,pct(p30.length,pal30.length),1],['Prenhes P60',p60.length,pct(p60.length,pal60.length),1]];const mx=Math.max(oo,1);
  const meses=Array.from({length:12},(_,i)=>{const m=pad(i+1);const ss=Sv.filter(s=>s.data.slice(5,7)===m);const aa=A.filter(a=>ss.some(s=>s.id===a.servicoId));return {m:['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][i],e:sum(aa,a=>a.emb),v:sum(aa,viav)}});const mm=Math.max(1,...meses.map(x=>x.e));
  return head({title:'Dashboard de produção',sub:'Indicadores por etapa, no formato do laboratório',filters:fsel('dash.ano','Ano',anoOpts(),'Todos')+fsel('dash.cli','Cliente',cliOpts(),'Todos')+`<label>Etapa${segH([['asp','Aspiração'],['emb','Embrião'],['te','Transferência']],f.et,'dashEt')}</label>`})+
  `<div class="pc"><div class="kg">${K.map(([l,v])=>`<div class="kc"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
  <div class="cols"><section class="card"><div class="tbar"><h2>Cascata do oócito à prenhez</h2></div><div class="bars">${rows.map(([l,v,p,c])=>`<div class="brow"><span class="lb">${l}</span><span class="bt"><i class="${c?'p':''}" style="width:${Math.min(100,v/mx*100).toFixed(1)}%"></i></span><span class="vl">${nf(v)}${p?`<small>${p}</small>`:''}</span></div>`).join('')}</div></section>
- <section class="card"><div class="tbar"><h2>Embriões D7 por mês</h2></div><div class="vbars">${meses.map(x=>`<div class="vb">${x.e?`<b>${x.e}</b>`:''}<i style="height:${(x.e/mm*130).toFixed(0)}px"></i></div>`).join('')}</div><div class="vlab">${meses.map(x=>`<span>${x.m}</span>`).join('')}</div></section></div></div>`;
+ <section class="card"><div class="tbar"><h2>Embriões por mês</h2></div><div class="vbars">${meses.map(x=>`<div class="vb">${x.e?`<b>${x.e}</b>`:''}<i style="height:${(x.e/mm*130).toFixed(0)}px"></i></div>`).join('')}</div><div class="vlab">${meses.map(x=>`<span>${x.m}</span>`).join('')}</div></section></div></div>`;
 };
 
 // ---------------- serviços (list report) ----------------
@@ -695,10 +724,10 @@ VIEWS.serv=()=>{
 VIEWS.servico=()=>{
  const s=get('servicos',S.pid);if(!s)return head({title:'Serviço não encontrado',crumb:[['Serviços','serv']]});
  const st=servStats(s),A=acasOf(s.id),tab=S.tab.servico,T=tesOfServ(s.id);
- const tabs=tabsH([['acas','Acasalamentos',A.length],['cult','Cultivo'],['emb','Embriões'],['te','Transferências',T.length],['piv','Etapas PIV'],['dados','Dados gerais'],['cob','Cobrança']],tab,'servTab');
+ const tabs=tabsH([['acas','Acasalamentos',A.length],['cult','Cultivo'],['emb','Embriões'],['te','Transferências',T.length],['piv','Etapas PIV'],['dados','Dados gerais'],['cob','Cobrança'],['rel','Relatórios']],tab,'servTab');
  const h=head({crumb:[['Serviços','serv']],title:`Serviço ${seq(s)} · ${esc(N.cli(s.clienteId))}`,sub:`${br(s.data)} · ${esc(N.loc(s.localId))} · ${esc(s.modalidade||'Embrião')}`,status:servStatus(s),
   acts:btn('Editar','editServ',s.id,'',IC.edit)+btn('Excluir','delServ',s.id,'tr'),
-  facets:[['Doadoras',st.n],['Oócitos viáveis',nf(st.vi),' / '+nf(st.oo)],['Clivagem',A.some(a=>a.cliv!=null)?pct(st.cliv,st.cult):'—'],['Embriões D7',st.embOk?nf(st.emb):'—'],['Blastocisto',st.embOk?pct(st.emb,st.cult):'—'],['Prenhez P30',pct(st.p30,st.d30)]],tabs});
+  facets:[['Doadoras',st.n],['Oócitos viáveis',nf(st.vi),' / '+nf(st.oo)],['Clivagem',A.some(a=>a.cliv!=null)?pct(st.cliv,st.cult):'—'],['Embriões',st.embOk?nf(st.emb):'—'],['Blastocisto',st.embOk?pct(st.emb,st.cult):'—'],['Prenhez P30',pct(st.p30,st.d30)]],tabs});
  let b='';
  if(tab==='acas'){
   b=card('Acasalamentos',A.length,btn('Adicionar doadora','newAcas',s.id,'em',IC.plus),tbl({rows:A,key:a=>a.id,cols:[
@@ -708,28 +737,30 @@ VIEWS.servico=()=>{
    foot:A.length?['Total','',sum(A,a=>a.g1),sum(A,a=>a.g2),sum(A,a=>a.g3),sum(A,a=>a.sc),sum(A,a=>a.deg),st.oo,st.vi,st.cult,'']:null,empty:'Adicione as doadoras aspiradas e o touro de cada acasalamento.'}));
  }else if(tab==='cult'){
   const dIn=k=>`<label class="dtin">${k.toUpperCase()}<input class="inp" type="date" data-piv="${s.id}:${k}Data" value="${etapa(s,k)}" aria-label="Data do ${k.toUpperCase()}"></label>`;
-  b=`<div class="strip"><span>Cultivados vêm automáticos de G1 + G2 + G3 + desnudos; altere aqui só se precisar. Clivagem e blastocisto são calculados enquanto você digita, e cada campo é salvo ao sair dele. Ajuste as datas do D3 e D7 no topo da tabela.</span></div>`+
-  card('Cultivo e clivagem',A.length,dIn('d3')+dIn('d7'),tbl({rows:A,key:a=>a.id,cols:[{h:'Doadora × touro',f:a=>`<b>${esc(N.doaN(a.doadoraId))}</b><span class="sm">${esc(N.tou(get('semen',a.semenId)?.touroId))}</span>`},{h:'Viáv.',n:1,f:a=>viav(a)},
-   {h:'Cultivados',n:1,f:a=>ci(a,'cult')},{h:'Clivados D3',n:1,f:a=>ci(a,'cliv')},{h:'% Cliv.',n:1,f:a=>`<span id="pc_${a.id}_cliv">${pct(a.cliv,cultOf(a))}</span>`},{h:'D6',n:1,f:a=>ci(a,'d6')},{h:'Embriões D7',n:1,f:a=>ci(a,'emb')},{h:'% Blasto',n:1,f:a=>`<span id="pc_${a.id}_bl">${a.emb!=null?pct(a.emb,cultOf(a)):'—'}</span>`}],
-   foot:A.length?['Total',st.vi,nf(st.cult),nf(st.cliv),pct(st.cliv,st.cult),nf(sum(A,a=>a.d6)),nf(st.emb),pct(st.emb,st.cult)]:null,empty:'Sem acasalamentos neste serviço.'}))+
-  `<p class="muted" style="margin:0 4px">% Clivagem = clivados ÷ cultivados · % Blastocisto = embriões D7 ÷ cultivados.</p>`;
+  b=`<div class="strip"><span>Cultivados vêm automáticos de G1 + G2 + G3 + desnudos; altere aqui só se precisar. Clivagem e blastocisto são calculados enquanto você digita, e cada campo é salvo ao sair dele. Ao informar os embriões do D7 ou do D8, abre a classificação de cada embrião. Ajuste as datas do D3, D7 e D8 no topo da tabela.</span></div>`+
+  card('Cultivo e clivagem',A.length,dIn('d3')+dIn('d7')+dIn('d8'),tbl({rows:A,key:a=>a.id,cols:[{h:'Doadora × touro',f:a=>`<b>${esc(N.doaN(a.doadoraId))}</b><span class="sm">${esc(N.tou(get('semen',a.semenId)?.touroId))}</span>`},{h:'Viáv.',n:1,f:a=>viav(a)},
+   {h:'Cultivados',n:1,f:a=>ci(a,'cult')},{h:'Clivados D3',n:1,f:a=>ci(a,'cliv')},{h:'% Cliv.',n:1,f:a=>`<span id="pc_${a.id}_cliv">${pct(a.cliv,cultOf(a))}</span>`},{h:'Previsão',n:1,f:a=>ci(a,'prev',prevOf(a))},{h:'Embriões D7',n:1,f:a=>emc(a,7)},{h:'Embriões D8',n:1,f:a=>emc(a,8)},{h:'% Blasto',n:1,f:a=>`<span id="pc_${a.id}_bl">${a.emb!=null?pct(a.emb,cultOf(a)):'—'}</span>`}],
+   foot:A.length?['Total',st.vi,nf(st.cult),nf(st.cliv),pct(st.cliv,st.cult),A.some(a=>prevOf(a)!=null)?nf(sum(A,prevOf)):'—',A.some(a=>e7Of(a)!=null)?nf(sum(A,e7Of)):'—',A.some(a=>e8Of(a)!=null)?nf(sum(A,e8Of)):'—',pct(st.emb,st.cult)]:null,empty:'Sem acasalamentos neste serviço.'}))+
+  `<p class="muted" style="margin:0 4px">% Clivagem = clivados ÷ cultivados · % Blastocisto = embriões (os do D8; sem D8, os do D7) ÷ cultivados.</p>`;
  }else if(tab==='emb'){
   b=card('Destino dos embriões',A.length,btn('Transferir','newTE','A:','em',IC.te),tbl({rows:A,key:a=>a.id,cols:[{h:'Doadora × touro',f:a=>`<b>${esc(N.doaN(a.doadoraId))}</b><span class="sm">${esc(N.tou(get('semen',a.semenId)?.touroId))}</span>`},
-   {h:'Emb.',n:1,f:a=>a.emb??'—'},{h:'TE fresco',n:1,f:a=>teFresh(a.id)},{h:'DT',n:1,f:a=>congQ(a.id,'DT')},{h:'VT',n:1,f:a=>congQ(a.id,'VT')},{h:'Descart.',n:1,f:a=>ci(a,'desc')},{h:'Não env.',n:1,f:a=>ci(a,'naoEnv')},
+   {h:'Emb.',n:1,f:a=>a.emb??'—'},{h:'Classificação',f:a=>a.emb>0?`<button type="button" class="clsl" data-a="clsOpen" data-id="${a.id}:${e8Of(a)!=null?8:7}">${esc(clsTxt(a)==='—'?'classificar':clsTxt(a))}</button>`:'—'},{h:'TE fresco',n:1,f:a=>teFresh(a.id)},{h:'DT',n:1,f:a=>congQ(a.id,'DT')},{h:'VT',n:1,f:a=>congQ(a.id,'VT')},{h:'Descart.',n:1,f:a=>ci(a,'desc')},{h:'Não env.',n:1,f:a=>a.cls&&a.cls.length?`<button type="button" class="clsb" data-a="clsOpen" data-id="${a.id}:${e8Of(a)!=null?8:7}" title="Definido na classificação dos embriões">${a.naoEnv||0}</button>`:ci(a,'naoEnv')},
    {h:'Disponível',n:1,f:a=>{const d=dispAcas(a);return a.emb==null?'—':`<b class="${d<0?'st neg':''}">${d}</b>`}},
    {h:'',f:a=>a.emb!=null&&dispAcas(a)>0?`<span class="nw"><button class="btn tr" data-a="congelar" data-id="${a.id}">${IC.snow}Congelar</button><button class="btn tr" data-a="newTE" data-id="A:${a.id}">${IC.te}TE</button></span>`:''}],
-   foot:A.length?['Total',nf(st.emb),sum(A,a=>teFresh(a.id)),sum(A,a=>congQ(a.id,'DT')),sum(A,a=>congQ(a.id,'VT')),sum(A,a=>a.desc),sum(A,a=>a.naoEnv),`<b>${st.disp}</b>`,'']:null,empty:'Sem acasalamentos.'}))+
-  card('Embriões congelados deste serviço',DB.estoque.filter(e=>A.some(a=>a.id===e.acasId)).length,'',tbl({rows:DB.estoque.filter(e=>A.some(a=>a.id===e.acasId)),key:e=>e.id,cols:[{h:'Doadora × touro',f:e=>esc(embLbl(estGen(e)))},{h:'Tipo',f:e=>e.tipo==='VT'?'Vitrificado':'Congelado (DT)'},{h:'Botijão / caneco / raque',f:e=>esc([e.botijao,e.caneco,e.raque].filter(Boolean).join(' / ')||'—')},{h:'Qtd.',n:1,f:e=>e.qtd},{h:'Saldo',n:1,f:e=>estSaldo(e)},{h:'',f:e=>`<button class="ibtn neg" data-a="delEst" data-id="${e.id}" aria-label="Excluir">${IC.del}</button>`}],empty:'Nada congelado.'}));
+   foot:A.length?['Total',nf(st.emb),'',sum(A,a=>teFresh(a.id)),sum(A,a=>congQ(a.id,'DT')),sum(A,a=>congQ(a.id,'VT')),sum(A,a=>a.desc),sum(A,a=>a.naoEnv),`<b>${st.disp}</b>`,'']:null,empty:'Sem acasalamentos.'}))+
+  card('Embriões congelados deste serviço',DB.estoque.filter(e=>A.some(a=>a.id===e.acasId)).length,'',tbl({rows:DB.estoque.filter(e=>A.some(a=>a.id===e.acasId)),key:e=>e.id,cols:[{h:'Doadora × touro',f:e=>esc(embLbl(estGen(e)))},{h:'Tipo',f:e=>e.tipo==='VT'?'Vitrificado':'Congelado (DT)'},{h:'Classe',f:e=>esc(e.cls||'—')},{h:'Botijão / caneco / raque',f:e=>esc([e.botijao,e.caneco,e.raque].filter(Boolean).join(' / ')||'—')},{h:'Qtd.',n:1,f:e=>e.qtd},{h:'Saldo',n:1,f:e=>estSaldo(e)},{h:'',f:e=>`<button class="ibtn neg" data-a="delEst" data-id="${e.id}" aria-label="Excluir">${IC.del}</button>`}],empty:'Nada congelado.'}));
  }else if(tab==='te'){
   const FT=(DB.fotos||[]).filter(f=>f.servicoId===s.id).sort((a,b)=>a.em-b.em),cl=campoOn(s.id);
-  b=card('Transferências',T.length,btn('Importar ficha de campo','fichaUp',s.id,'',IC.up)+btn(cl?'Link do técnico (ativo)':'Link do técnico','campoLink',s.id,'',IC.copy)+btn('Nova TE','newTE','A:','em',IC.plus),teTable(T))+
+  b=card('Transferências',T.length,(T.length?btn('Relação de transferência','relTE',s.id,'',IC.dl):'')+btn('Importar ficha de campo','fichaUp',s.id,'',IC.up)+btn(cl?'Link do técnico (ativo)':'Link do técnico','campoLink',s.id,'',IC.copy)+(T.length?btn((()=>{const n=T.filter(teClsPend).length;return n?'Dados das receptoras ('+n+' sem classe)':'Dados das receptoras'})(),'teClsServ',s.id,T.some(teClsPend)?'cri':''):'')+btn('Nova TE','newTE','A:','em',IC.plus),teTable(T))+
   card('Fichas de campo',FT.length,'',FT.length?`<div class="fgal">${FT.map(f=>`<button class="fth" data-a="fotoVer" data-id="${f.id}">${thumbOk(f.thumb)?`<img src="${f.thumb}" alt="">`:'<i></i>'}<span>${f.origem==='campo'?'Técnico':'Laboratório'} · ${new Date(f.em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span></button>`).join('')}</div>`:`<p class="muted" style="margin:0;padding:4px 16px 16px">Nenhuma ficha ainda. Use “Importar ficha de campo” ou envie o link para o técnico${cl?' (o link está ativo)':''}.</p>`);
  }else if(tab==='piv'){
-  const p=s.piv||{};const et=[['MIV · maturação','miv',0],['FIV · fecundação','fiv',1],['CIV · cultivo','civ',2],['D3 · clivagem','d3',4],['D6','d6',7],['D7 · blastocisto / TE','d7',8]];
+  const p=s.piv||{};const et=[['MIV · maturação','miv',0],['FIV · fecundação','fiv',1],['CIV · cultivo','civ',2],['D3 · clivagem','d3',4],['D7 · blastocisto / TE','d7',8],['D8','d8',9]];
   b=card('Etapas da produção in vitro',null,btn('Editar','editPiv',s.id,'',IC.edit),tbl({rows:et,key:x=>x[1],stack:true,cols:[{h:'Etapa',f:x=>`<b>${x[0]}</b>`},{h:'Data',f:x=>br(etapa(s,x[1]))+(p[x[1]+'Data']?' <span class="tag inf">ajustada</span>':'')},{h:'Técnico',f:x=>esc(N.eq(p[x[1]+'Tec'])==='—'?(get('equipe',s.tecId)?.nome||'—'):N.eq(p[x[1]+'Tec']))}]}))+
   card('Lotes de meios e envase',null,'',`<div class="form">${[['Meio MIV','loteMiv'],['Meio FIV','loteFiv'],['Meio CIV','loteCiv'],['Percoll','lotePercoll'],['Óleo','loteOleo'],['Incubadora','incubadora'],['Dia do envase','diaEnvase'],['Forma de envio','envio']].map(([l,k])=>`<div><span>${l}</span><b>${esc(p[k]||'—')}</b></div>`).join('')}</div>`);
  }else if(tab==='dados'){
   b=card('Dados gerais',null,btn('Editar','editServ',s.id,'',IC.edit),`<div class="form">${[['Nº do serviço',seq(s)],['Data da OPU',br(s.data)],['Cliente',N.cli(s.clienteId)],['Local da OPU',N.loc(s.localId)],['Veterinário OPU',N.eq(s.vetId)],['Técnico',N.eq(s.tecId)],['Embriologista',N.eq(s.embId)],['Responsável TE',N.eq(s.respId)],['Central de TE',get('centrais',s.centralId)?.nome||'—'],['Modalidade',s.modalidade||'Embrião'],['Hora início / fim',(s.hIni||'—')+' / '+(s.hFim||'—')],['KM rodados',s.km||'—'],['Data FIV',br(etapa(s,'fiv'))],['Data D3',br(etapa(s,'d3'))],['Data D7 / TE',br(etapa(s,'d7'))],['Data prevista P30',br(addD(etapa(s,'d7'),DB.config.d30))],['Data prevista sexagem',br(addD(etapa(s,'d7'),DB.config.d60))],['Previsão de parto',br(addD(etapa(s,'d7'),276))],['Observação',s.obs||'—']].map(([l,v])=>`<div><span>${l}</span><b>${esc(v)}</b></div>`).join('')}</div>`);
+ }else if(tab==='rel'){
+  b=repTab(s);
  }else if(tab==='cob'){
   const vv=valor(s);
   b=(vv.it.some(i=>i.q&&!i.u)?`<div class="strip cri"><span>Há itens sem preço. Confira a tabela de preços.</span><span class="sp"></span>${btn('Tabela de preços','precos','','',IC.gear)}</div>`:'')+
@@ -737,10 +768,10 @@ VIEWS.servico=()=>{
  }
  return h+`<div class="pc">${b}</div>`;
 };
-const ci=(a,k)=>`<input class="ci" id="ci_${a.id}_${k}" type="number" inputmode="numeric" min="0" step="1" data-edit="${a.id}:${k}" value="${k==='cult'?cultOf(a):(a[k]??'')}" aria-label="${k}">`;
+const ci=(a,k,val)=>`<input class="ci" id="ci_${a.id}_${k}" type="number" inputmode="numeric" min="0" step="1" data-edit="${a.id}:${k}" value="${val!==undefined?(val??''):k==='cult'?cultOf(a):(a[k]??'')}" aria-label="${k}">`;
 const cobTbl=vv=>tbl({rows:vv.it,key:i=>i.d,cols:[{h:'Item',f:i=>`<b>${esc(i.d)}</b>`},{h:'Qtde',n:1,f:i=>nf1(i.q)+' '+esc(i.un)},{h:'Valor unitário',n:1,f:i=>i.u?brl(i.u):'<span class="st cri">sem preço</span>'},{h:'Subtotal',n:1,f:i=>`<b>${brl(i.t)}</b>`}],foot:['Total','','',`<b>${brl(vv.v)}</b>`]});
 function teTable(T,act='openTE'){
- return tbl({rows:T.slice().sort((a,b)=>b.data.localeCompare(a.data)),key:t=>t.id,act,cols:[{h:'Receptora',f:t=>`<b>${esc(N.rec(t.receptoraId))}</b><span class="sm">${esc(N.cli(teGen(t).clienteId))}</span>`},{h:'Embrião',f:t=>esc(embLbl(teGen(t)))},
+ return tbl({rows:T.slice().sort((a,b)=>b.data.localeCompare(a.data)),key:t=>t.id,act,cols:[{h:'Receptora',f:t=>`<b>${esc(N.rec(t.receptoraId))}</b><span class="sm">${esc(N.cli(teGen(t).clienteId))}</span>`},{h:'Embrião',f:t=>esc(embLbl(teGen(t)))},{h:'Classe',f:t=>teCls(t)?`<b>${esc(teCls(t))}</b>`:teClsPend(t)?'<span class="st cri">definir</span>':'—'},
   {h:'Data TE',f:t=>br(t.data)},{h:'Origem',f:t=>t.estoqueId?(get('estoque',t.estoqueId)?.tipo==='VT'?'Vitrificado':'Congelado'):'Fresco'},{h:'Gestação',n:1,f:t=>t.lib||t.p30==='V'||t.p60==='A'?'—':gest(t)+' d'},{h:'Situação',f:t=>stt(teSt(t))}],empty:'Nenhuma transferência.'});
 }
 
@@ -780,7 +811,7 @@ VIEWS.emb=()=>{
  const f=S.f.emb;const R=DB.estoque.filter(e=>estSaldo(e)>0&&(!f.cli||estGen(e).clienteId===f.cli)&&(!f.tipo||e.tipo===f.tipo)).sort((a,b)=>b.data.localeCompare(a.data));
  return head({title:'Estoque de embriões',filters:fsel('emb.cli','Cliente',cliOpts(),'Todos')+fsel('emb.tipo','Tipo',[['DT','Congelado (DT)'],['VT','Vitrificado (VT)']],'Todos')})+
  `<div class="pc">${card('Embriões em estoque',sum(R,estSaldo),btn('Entrada manual','newEst','','',IC.plus)+btn('Transferir','newTE','E:','em',IC.te),tbl({rows:R,key:e=>e.id,cols:[{h:'Doadora × touro',f:e=>`<b>${esc(embLbl(estGen(e)))}</b><span class="sm">${e.acasId?esc(seq(get('servicos',acasGen(get('acas',e.acasId)).servicoId)||{num:0})):'Entrada manual'}</span>`},{h:'Cliente',f:e=>esc(N.cli(estGen(e).clienteId))},
-  {h:'Tipo',f:e=>tag(e.tipo==='VT'?['Vitrificado','inf']:['Congelado DT','non'])},{h:'Modalidade',f:e=>esc(e.modalidade||'Convencional')},{h:'Congelamento',f:e=>br(e.data)},{h:'Botijão / caneco / raque',f:e=>esc([e.botijao,e.caneco,e.raque].filter(Boolean).join(' / ')||'—')},{h:'Entrada',n:1,f:e=>e.qtd},{h:'Saldo',n:1,f:e=>`<b>${estSaldo(e)}</b>`},
+  {h:'Tipo',f:e=>tag(e.tipo==='VT'?['Vitrificado','inf']:['Congelado DT','non'])},{h:'Classe',f:e=>esc(e.cls||'—')},{h:'Modalidade',f:e=>esc(e.modalidade||'Convencional')},{h:'Congelamento',f:e=>br(e.data)},{h:'Botijão / caneco / raque',f:e=>esc([e.botijao,e.caneco,e.raque].filter(Boolean).join(' / ')||'—')},{h:'Entrada',n:1,f:e=>e.qtd},{h:'Saldo',n:1,f:e=>`<b>${estSaldo(e)}</b>`},
   {h:'',f:e=>`<span class="nw"><button class="btn tr" data-a="newTE" data-id="E:${e.id}">${IC.te}TE</button><button class="btn tr" data-a="baixaEst" data-id="${e.id}">Baixa</button></span>`}],empty:'Nenhum embrião em estoque.'}))}</div>`;
 };
 
@@ -924,7 +955,7 @@ function servForm(s){
   {k:'data',l:'Data da OPU',t:'date',req:1,w:2},{k:'modalidade',l:'Modalidade de cobrança',t:'select',o:[['Embrião','Embrião'],['Prenhez','Prenhez']],req:1,w:2},
   {k:'clienteId',l:'Cliente',t:'select',o:cliOpts(),req:1},{k:'localId',l:'Local da OPU',t:'select',o:v=>DB.locais.filter(l=>!v.clienteId||!l.clienteId||l.clienteId===v.clienteId).sort((a,b)=>(b.clienteId===v.clienteId)-(a.clienteId===v.clienteId)||a.nome.localeCompare(b.nome)).map(l=>[l.id,l.nome])},
   {k:'vetId',l:'Veterinário OPU',t:'select',o:eqOpts('Veterinário OPU'),w:2},{k:'tecId',l:'Técnico de laboratório',t:'select',o:eqOpts('Técnico de laboratório'),w:2},{k:'embId',l:'Embriologista',t:'select',o:eqOpts('Embriologista'),w:2},
-  {k:'respId',l:'Responsável TE',t:'select',o:eqOpts('Responsável TE'),w:2},{k:'centralId',l:'Central de TE',t:'select',o:DB.centrais.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(c=>[c.id,c.nome]),w:2},{k:'km',l:'KM rodados (cobrança)',t:'number',w:2},{k:'hIni',l:'Hora início',t:'time',w:2},{k:'hFim',l:'Hora término',t:'time',w:2},{k:'obs',l:'Observação geral',t:'textarea'}],
+  {k:'respId',l:'Responsável TE',t:'select',o:eqOpts('Responsável TE'),w:2},{k:'centralId',l:'Central de TE',t:'select',o:DB.centrais.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(c=>[c.id,c.nome]),w:2},{k:'km',l:'KM rodados (cobrança)',t:'number',w:2},{k:'manip',l:'Nº manipulação',w:2},{k:'seqNum',l:'Nº sequência do serviço (proc.)',w:2},{k:'hIni',l:'Hora início',t:'time',w:2},{k:'hFim',l:'Hora término',t:'time',w:2},{k:'obs',l:'Observação geral',t:'textarea'}],
   save:v=>{if(s){Object.assign(s,v);save();toast('Serviço atualizado');return}
    const n={id:uid(),num:Math.max(0,...DB.servicos.map(x=>x.num||0))+1,piv:{},...v};DB.servicos.push(n);save();toast('Serviço '+seq(n)+' criado');S.tab.servico='acas';go('servico-'+n.id);return 'nav'},
   remove:null});
@@ -960,7 +991,9 @@ function acasForm(sid,a){
   {k:'doaTxt',l:'Doadora',req:1,w:2,list:DS.map(lblDoa).sort((x,y)=>x.localeCompare(y,'pt-BR',{numeric:true})),h:'<span class="dhint" id="doaHint">Digite o nome, o número ou o RGD da doadora.</span>'},
   {k:'semenId',l:'Touro · partida (saldo)',t:'select',o:DB.semen.filter(l=>!l.hist||l.id===a?.semenId).map(l=>[l.id,semLbl(l)+' ('+nf1(semSaldo(l))+')']),req:1,w:2},
   {sec:'Classificação dos oócitos'},{k:'g1',l:'G1',t:'number',w:1},{k:'g2',l:'G2',t:'number',w:1},{k:'g3',l:'G3',t:'number',w:1},{k:'sc',l:'Desnudo (S/C)',t:'number',w:1},{k:'deg',l:'Degenerados',t:'number',w:1},
-  {k:'doses',l:'Doses de sêmen',t:'number',w:1},{k:'obs',l:'Observação',t:'text',w:2}],
+  {k:'doses',l:'Doses de sêmen',t:'number',w:1},{k:'obs',l:'Observação',t:'text',w:2},
+  {sec:'Envase à distância'},{k:'tubo',l:'Nº do tubo',w:1},{k:'corTubo',l:'Cor do tubo',w:1},{k:'estrut',l:'Estruturas enviadas',t:'number',w:2},
+  {sec:'Comunicação à associação'},{k:'cdc',l:'CDC-FIV (nº da comunicação)',w:2},{k:'motivoCom',l:'Motivo de não comunicação',w:2}],
   note:'Viáveis = G1 + G2 + G3. Cultivados = G1 + G2 + G3 + desnudo (calculado sozinho; ajuste na aba Cultivo se precisar). Total = cultivados + degenerados.',
   save:v=>{const fd=findDoa(v.doaTxt,s.clienteId);if(fd.st==='multi')return 'Há mais de uma doadora com “'+v.doaTxt+'”. Escolha uma da lista.';
    if(fd.st!=='ok'){qdOpen(v.doaTxt,true);return 'A doadora “'+v.doaTxt+'” não está cadastrada. Cadastre na janela aberta.'}
@@ -969,24 +1002,30 @@ function acasForm(sid,a){
    if(DB.acas.some(x=>x!==a&&x.servicoId===sid&&x.doadoraId===v.doadoraId))return 'Esta doadora já está neste serviço.';
    if(a){const nc=cultOf(Object.assign({},a,v));if(a.cliv!=null&&a.cliv>nc)return 'Clivados já lançados ('+a.cliv+') maiores que os cultivados ('+nc+'). Ajuste a clivagem antes.';Object.assign(a,v)}else DB.acas.push({id:uid(),servicoId:sid,ordem:acasOf(sid).length+1,cliv:null,emb:null,desc:0,naoEnv:0,...v});save();toast(a?'Acasalamento atualizado':'Doadora adicionada')}});doaHint();
 }
-function pivForm(s){const p=s.piv||{};const tec=eqOpts('Técnico de laboratório');const ks=['miv','fiv','civ','d3','d6','d7'];
- openForm({title:'Etapas PIV · '+seq(s),data:Object.assign({},p,...ks.map(k=>({[k+'Data']:etapa(s,k)}))),wide:1,fields:[{sec:'Datas das etapas'},...[['miv','MIV'],['fiv','FIV'],['civ','CIV'],['d3','D3 · clivagem'],['d6','D6'],['d7','D7 · blastocisto / TE']].map(([k,l])=>({k:k+'Data',l,t:'date',w:2})),{sec:'Técnico por etapa'},...[['miv','MIV'],['fiv','FIV'],['civ','CIV'],['d3','D3'],['d6','D6'],['d7','D7 / envase']].map(([k,l])=>({k:k+'Tec',l,t:'select',o:tec,w:2})),
+function pivForm(s){const p=s.piv||{};const tec=eqOpts('Técnico de laboratório');const ks=['miv','fiv','civ','d3','d7','d8'];
+ openForm({title:'Etapas PIV · '+seq(s),data:Object.assign({},p,...ks.map(k=>({[k+'Data']:etapa(s,k)}))),wide:1,fields:[{sec:'Datas das etapas'},...[['miv','MIV'],['fiv','FIV'],['civ','CIV'],['d3','D3 · clivagem'],['d7','D7 · blastocisto / TE'],['d8','D8']].map(([k,l])=>({k:k+'Data',l,t:'date',w:2})),{sec:'Técnico por etapa'},...[['miv','MIV'],['fiv','FIV'],['civ','CIV'],['d3','D3'],['d7','D7 / envase'],['d8','D8']].map(([k,l])=>({k:k+'Tec',l,t:'select',o:tec,w:2})),
   {sec:'Lotes de meios e envase'},{k:'loteMiv',l:'Meio MIV',w:2},{k:'loteFiv',l:'Meio FIV',w:2},{k:'loteCiv',l:'Meio CIV',w:2},{k:'lotePercoll',l:'Percoll',w:2},{k:'loteOleo',l:'Óleo',w:2},{k:'incubadora',l:'Incubadora',w:2},
-  {k:'diaEnvase',l:'Dia do envase',t:'select',o:[['D6','Dia 6'],['D7','Dia 7'],['D8','Dia 8']],w:2},{k:'envio',l:'Forma de envio',t:'select',o:['Isopor','Transportador veterinário','Transportador laboratório'].map(x=>[x,x]),w:2}],
+  {k:'tecEnvase',l:'Técnico do envase',t:'select',o:tec,w:2},{k:'auxEnvase',l:'Auxiliar do envase',t:'select',o:tec,w:2},{k:'diaEnvase',l:'Dia do envase',t:'select',o:[['D6','Dia 6'],['D7','Dia 7'],['D8','Dia 8']],w:2},{k:'horaEntrega',l:'Horário de entrega',t:'time',w:2},{k:'envio',l:'Forma de envio',t:'select',o:['Isopor','Transportador veterinário','Transportador laboratório'].map(x=>[x,x]),w:2}],
   save:v=>{ks.forEach(k=>{if(!v[k+'Data']||v[k+'Data']===addD(s.data,OFFS[k]))v[k+'Data']=''});s.piv=Object.assign({},p,v);save();toast('Etapas atualizadas')}});}
-function congForm(aid){const a=get('acas',aid),d=dispAcas(a);
- openForm({title:'Congelar embriões · '+N.doaN(a.doadoraId),data:{qtd:d,tipo:'VT',data:etapa(get('servicos',a.servicoId),'d7')>today()?today():etapa(get('servicos',a.servicoId),'d7'),modalidade:'Convencional'},note:d+' embriões disponíveis neste acasalamento.',fields:[
-  {k:'tipo',l:'Método',t:'select',o:[['VT','Vitrificação (VT)'],['DT','Congelamento lento (DT)']],req:1,w:2},{k:'qtd',l:'Quantidade',t:'number',req:1,w:2},{k:'data',l:'Data',t:'date',req:1,w:2},{k:'modalidade',l:'Modalidade',t:'select',o:[['Convencional','Convencional'],['Sexado','Sexado']],w:2},
+function congForm(aid){const a=get('acas',aid),d=dispAcas(a),s=get('servicos',a.servicoId),dt=etapa(s,'d7')>today()?today():etapa(s,'d7');
+ // com classificação: uma quantidade por classe, e cada classe vira um lote no estoque
+ const C=clsOk(a)?congClsFields(a,d):null,pre={};if(C){const ks=CLS.map(([k])=>k).filter(k=>C.f[k]>0);if(ks.length===1&&!C.sc)pre['q_'+ks[0]]=Math.min(d,C.f[ks[0]])}
+ openForm({title:'Congelar embriões · '+N.doaN(a.doadoraId),data:{...(C?pre:{qtd:d}),tipo:'VT',data:dt,modalidade:'Convencional'},note:C?d+' embriões disponíveis. Informe quantos de cada classe serão congelados; cada classe vira um lote no estoque.':d+' embriões disponíveis neste acasalamento.',fields:[
+  ...(C?[{sec:'Quantidade por classe (disponíveis)'},...C.fields,{sec:'Congelamento'}]:[]),
+  {k:'tipo',l:'Método',t:'select',o:[['VT','Vitrificação (VT)'],['DT','Congelamento lento (DT)']],req:1,w:2},...(C?[]:[{k:'qtd',l:'Quantidade',t:'number',req:1,w:2}]),{k:'data',l:'Data',t:'date',req:1,w:2},{k:'modalidade',l:'Modalidade',t:'select',o:[['Convencional','Convencional'],['Sexado','Sexado']],w:2},
   {k:'botijao',l:'Botijão',w:1},{k:'caneco',l:'Caneco',w:1},{k:'raque',l:'Raque',w:1},{k:'lacrador',l:'Cor do lacrador',w:1}],
-  save:v=>{if(!v.qtd)return 'Informe a quantidade.';if(v.qtd>d)return 'Só há '+d+' embriões disponíveis.';DB.estoque.push({id:uid(),acasId:aid,...v});save();toast(pl(v.qtd,'embrião congelado','embriões congelados'))}});}
+  save:v=>{if(!C){if(!v.qtd)return 'Informe a quantidade.';if(v.qtd>d)return 'Só há '+d+' embriões disponíveis.';DB.estoque.push({id:uid(),acasId:aid,...v});save();toast(pl(v.qtd,'embrião congelado','embriões congelados'));return}
+   const q=[];let tot=0;for(const f of C.fields){const k=f.k.slice(2),n=v[f.k]||0,mx=k==='SC'?C.sc:C.f[k];delete v[f.k];if(n>mx)return 'Só há '+mx+' embrião(ões) '+(k==='SC'?'sem classificação':k)+' disponível(is).';if(n){q.push([k,n]);tot+=n}}
+   if(!tot)return 'Informe quantos embriões de cada classe serão congelados.';if(tot>d)return 'Só há '+d+' embriões disponíveis.';
+   q.forEach(([k,n])=>DB.estoque.push({id:uid(),acasId:aid,...v,qtd:n,...(k==='SC'?{}:{cls:k})}));save();toast(pl(tot,'embrião congelado','embriões congelados')+(q.length>1?' em '+q.length+' lotes (um por classe)':''))}});}
 function estForm(){openForm({title:'Entrada manual de embriões',data:{data:today(),tipo:'VT',modalidade:'Convencional'},note:'Para embriões recebidos de outro laboratório ou cadastrados antes do sistema.',fields:[
  {k:'clienteId',l:'Cliente',t:'select',o:cliOpts(),req:1},{k:'doadoraId',l:'Doadora',t:'select',o:v=>DB.doadoras.filter(d=>!v.clienteId||d.clienteId===v.clienteId).map(d=>[d.id,d.nome]),req:1,w:2},{k:'touroId',l:'Touro',t:'select',o:DB.touros.map(t=>[t.id,t.nome]),req:1,w:2},
- {k:'tipo',l:'Tipo',t:'select',o:[['VT','Vitrificado'],['DT','Congelado DT']],w:2},{k:'qtd',l:'Quantidade',t:'number',req:1,w:2},{k:'data',l:'Data',t:'date',w:2},{k:'modalidade',l:'Modalidade',t:'select',o:[['Convencional','Convencional'],['Sexado','Sexado']],w:2},{k:'botijao',l:'Botijão',w:1},{k:'caneco',l:'Caneco',w:1},{k:'raque',l:'Raque',w:2}],
- save:v=>{if(!v.qtd)return 'Informe a quantidade.';DB.estoque.push({id:uid(),acasId:null,...v});save();toast('Entrada registrada')}})}
+ {k:'tipo',l:'Tipo',t:'select',o:[['VT','Vitrificado'],['DT','Congelado DT']],w:2},{k:'cls',l:'Classe do embrião',t:'select',o:CLS.map(([k,t])=>[k,k+' · '+t]),w:2},{k:'qtd',l:'Quantidade',t:'number',req:1,w:2},{k:'data',l:'Data',t:'date',w:2},{k:'modalidade',l:'Modalidade',t:'select',o:[['Convencional','Convencional'],['Sexado','Sexado']],w:2},{k:'botijao',l:'Botijão',w:1},{k:'caneco',l:'Caneco',w:1},{k:'raque',l:'Raque',w:2}],
+ save:v=>{if(!v.qtd)return 'Informe a quantidade.';if(!v.cls)delete v.cls;DB.estoque.push({id:uid(),acasId:null,...v});save();toast('Entrada registrada')}})}
 // ---- TE
 function origens(){const o=[];
- DB.acas.filter(a=>a.emb!=null&&dispAcas(a)>0).forEach(a=>{const g=acasGen(a),s=get('servicos',a.servicoId);o.push(['A:'+a.id,'Fresco · '+seq(s)+' · '+embLbl(g)+' — '+dispAcas(a)+' disp.'])});
- DB.estoque.filter(e=>estSaldo(e)>0).forEach(e=>o.push(['E:'+e.id,(e.tipo==='VT'?'Vitrificado':'Congelado')+' · '+embLbl(estGen(e))+' · '+([e.botijao,e.caneco].filter(Boolean).join('/')||'s/ local')+' — '+estSaldo(e)+' disp.']));return o}
+ DB.acas.filter(a=>a.emb!=null&&dispAcas(a)>0).forEach(a=>{const g=acasGen(a),s=get('servicos',a.servicoId);const ft=clsOk(a)?freeTxt(a):'';o.push(['A:'+a.id,'Fresco · '+seq(s)+' · '+embLbl(g)+' — '+dispAcas(a)+' disp.'+(ft?' ('+ft+')':'')])});
+ DB.estoque.filter(e=>estSaldo(e)>0).forEach(e=>o.push(['E:'+e.id,(e.tipo==='VT'?'Vitrificado':'Congelado')+(e.cls?' '+e.cls:'')+' · '+embLbl(estGen(e))+' · '+([e.botijao,e.caneco].filter(Boolean).join('/')||'s/ local')+' — '+estSaldo(e)+' disp.']));return o}
 const origCli=v=>{if(!v)return '';const [t,id]=v.split(':');return t==='A'?acasGen(get('acas',id)).clienteId:estGen(get('estoque',id)).clienteId};
 const origDisp=v=>{const [t,id]=v.split(':');return t==='A'?dispAcas(get('acas',id)):estSaldo(get('estoque',id))};
 const parseNums=t=>[...new Set(String(t||'').split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean))];
@@ -1003,11 +1042,12 @@ function teForm(pre){const O=origens();if(!O.length){toast('Não há embriões d
   {k:'rec',l:'Ou marque receptoras já cadastradas (opcional)',t:'multi',o:v=>{const c=origCli(v.origem);return DB.receptoras.filter(r=>(!c||r.clienteId===c)&&recLivre(r)).sort((a,b)=>String(a.brinco).localeCompare(String(b.brinco),undefined,{numeric:true})).map(r=>{const st=recSt(r);return [r.id,r.brinco,st[0]+(st[2]?' · '+(st[2].modelo||'protocolo')+' '+br(st[2].data):'')]})}}],
   save:v=>{const disp=origDisp(v.origem),cli=origCli(v.origem);const [mk,n]=resolveRecs(parseNums(v.nums),v.rec,cli);if(!mk)return n;
    if(!n)return 'Digite o número de pelo menos uma receptora ou marque na lista.';if(n>disp)return n+' receptoras informadas, mas só há '+disp+' embrião(ões) disponível(is).';
-   const ids=mk();const [t,id]=v.origem.split(':');
-   ids.forEach(r=>DB.tes.push({id:uid(),data:v.data,respId:v.respId,receptoraId:r,acasId:t==='A'?id:(get('estoque',id).acasId||null),estoqueId:t==='E'?id:null,p30:'',p60:'',sexo:''}));save();toast(pl(ids.length,'transferência registrada','transferências registradas'))}});}
+   const ids=mk();const [t,id]=v.origem.split(':');const ec=t==='E'?get('estoque',id).cls:'';const novos=[];
+   ids.forEach(r=>{const x={id:uid(),data:v.data,respId:v.respId,receptoraId:r,acasId:t==='A'?id:(get('estoque',id).acasId||null),estoqueId:t==='E'?id:null,p30:'',p60:'',sexo:''};if(ec)x.cls=ec;DB.tes.push(x);novos.push(x.id)});
+   const auto=t==='A'?afterTeFresh(get('acas',id),novos):'';save();toast(pl(ids.length,'transferência registrada','transferências registradas')+(auto?' · classe '+auto:''))}});}
 function teDetail(id){const t=get('tes',id);if(!t)return;const g=teGen(t);FORM=null;
- openDlg('Receptora '+N.rec(t.receptoraId),`<div class="form" style="padding:0">${[['Situação',stt(teSt(t))],['Cliente',esc(N.cli(g.clienteId))],['Embrião',esc(embLbl(g))],['Origem',t.estoqueId?'Descongelado':'Fresco'],['Serviço',g.servicoId?esc(seq(get('servicos',g.servicoId))):'—'],['Data da TE',br(t.data)],['Responsável',esc(N.eq(t.respId))],['Gestação',gest(t)+' dias (se prenhe)'],['P30',t.p30?({P:'Prenhe',V:'Vazia',R:'Retoque'}[t.p30])+' em '+br(t.p30d):'—'],['P60',t.p60?({P:'Prenhe',A:'Absorção'}[t.p60])+(t.sexo?' · '+(t.sexo==='F'?'fêmea':'macho'):'')+' em '+br(t.p60d):'—'],['Previsão de parto',t.p30==='P'&&t.p60!=='A'?br(addD(t.data,276)):'—']].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>`,
- `<button class="btn neg l" data-a="delTE" data-id="${id}">Excluir</button>${t.p30?`<button class="btn" data-a="undoDg" data-id="${id}">Desfazer diagnóstico</button>`:''}${!t.lib&&t.p60==='P'?`<button class="btn" data-a="liberar" data-id="${id}">Registrar parto / liberar</button>`:''}${g.servicoId?`<button class="btn" data-a="goServ" data-id="${g.servicoId}">Abrir serviço</button>`:''}<button class="btn em" data-a="close">Fechar</button>`);}
+ openDlg('Receptora '+N.rec(t.receptoraId),`<div class="form" style="padding:0">${[['Situação',stt(teSt(t))],['Cliente',esc(N.cli(g.clienteId))],['Embrião',esc(embLbl(g))],['Origem',t.estoqueId?'Descongelado':'Fresco'],['Classe do embrião',teCls(t)?esc(teCls(t)):teClsPend(t)?'<span class="st cri">a definir</span>':'—'],['Tipo · grau',[teDia(t),t.grau].filter(Boolean).join(' · ')||'—'],['Ovário · CL',teOva(t)||'—'],['Observação',t.obs?esc(t.obs):'—'],['Serviço',g.servicoId?esc(seq(get('servicos',g.servicoId))):'—'],['Data da TE',br(t.data)],['Responsável',esc(N.eq(t.respId))],['Gestação',gest(t)+' dias (se prenhe)'],['P30',t.p30?({P:'Prenhe',V:'Vazia',R:'Retoque'}[t.p30])+' em '+br(t.p30d):'—'],['P60',t.p60?({P:'Prenhe',A:'Absorção'}[t.p60])+(t.sexo?' · '+(t.sexo==='F'?'fêmea':'macho'):'')+' em '+br(t.p60d):'—'],['Previsão de parto',t.p30==='P'&&t.p60!=='A'?br(addD(t.data,276)):'—']].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>`,
+ `<button class="btn neg l" data-a="delTE" data-id="${id}">Excluir</button>${t.p30?`<button class="btn" data-a="undoDg" data-id="${id}">Desfazer diagnóstico</button>`:''}${!t.lib&&t.p60==='P'?`<button class="btn" data-a="liberar" data-id="${id}">Registrar parto / liberar</button>`:''}<button class="btn" data-a="teCls" data-id="${id}">Editar dados</button>${g.servicoId?`<button class="btn" data-a="goServ" data-id="${g.servicoId}">Abrir serviço</button>`:''}<button class="btn em" data-a="close">Fechar</button>`);}
 // ---- protocolo
 function protForm(p){
  openForm({title:p?'Protocolo de '+br(p.data):'Novo protocolo',wide:1,data:p||{data:today(),modelo:'IATF 3 manejos'},fields:[
@@ -1038,7 +1078,7 @@ function extrato(lid){const l=get('semen',lid);FORM=null;
 function download(name,text,type){try{const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}}
 function showText(title,text,name,type){download(name,text,type);FORM=null;openDlg(title,`<p class="muted" style="margin-top:0">Se o download não começar, copie o conteúdo e salve como <b>${esc(name)}</b>.</p><textarea class="inp code" id="expTxt" readonly>${esc(text)}</textarea>`,`<button class="btn em" data-a="copy">${IC.copy}Copiar</button><button class="btn tr" data-a="close">Fechar</button>`,1)}
 const csvq=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-function csvTE(){const h=['data_te','cliente','receptora','doadora','touro','servico','origem','p30','data_p30','p60','sexo','data_p60'];return [h.join(';'),...DB.tes.map(t=>{const g=teGen(t);return [t.data,N.cli(g.clienteId),N.rec(t.receptoraId),N.doaN(g.doadoraId),N.tou(g.touroId),g.servicoId?seq(get('servicos',g.servicoId)):'',t.estoqueId?'descongelado':'fresco',t.p30,t.p30d,t.p60,t.sexo,t.p60d].map(csvq).join(';')})].join('\n')}
+function csvTE(){const h=['data_te','cliente','receptora','doadora','touro','servico','origem','classe','p30','data_p30','p60','sexo','data_p60'];return [h.join(';'),...DB.tes.map(t=>{const g=teGen(t);return [t.data,N.cli(g.clienteId),N.rec(t.receptoraId),N.doaN(g.doadoraId),N.tou(g.touroId),g.servicoId?seq(get('servicos',g.servicoId)):'',t.estoqueId?'descongelado':'fresco',teCls(t),t.p30,t.p30d,t.p60,t.sexo,t.p60d].map(csvq).join(';')})].join('\n')}
 
 // ---------------- ações ----------------
 const ACT={
@@ -1124,6 +1164,9 @@ const ACT={
  cLogout:()=>confirmDlg('Sair do Lab FIV neste aparelho? Os dados continuam salvos aqui'+(pend()?' e as '+pend()+' alterações pendentes serão enviadas quando você entrar de novo':'')+'.',()=>{CL.auth=null;LS.set('labfiv.auth',null);UNLOCKED=false;LOCKNEXT='';CL.ui={mode:'login',email:'',session:'',msg:''};go('home')},'Sair'),
  cLogoutWipe:()=>{if(pend()){toast('Há '+pend()+' alterações não enviadas. Sincronize antes de apagar.');return}confirmDlg('Sair e apagar todos os dados deste aparelho? Os dados continuam na AWS.',()=>{CL.auth=null;LS.set('labfiv.auth',null);UNLOCKED=false;LOCKNEXT='';LS.set('labfiv.offauth',[]);DB=empty();saveLocal();saveOut({});CL.cur=0;LS.set('labfiv.cursor',0);snapNow();go('nuvem')},'Sair e apagar','neg')},
  cDisconnect:()=>confirmDlg('Desconectar este aparelho da AWS?'+(pend()?' <b>Atenção: '+pend()+' alterações ainda não foram enviadas e ficarão só neste aparelho.</b>':'')+' Os dados locais são mantidos.',()=>{['labfiv.cloud','labfiv.auth','labfiv.outbox','labfiv.cursor','labfiv.linked','labfiv.last'].forEach(k=>LS.set(k,null));CL.cfg=null;CL.auth=null;saveOut({});CL.cur=0;CL.st='';go('nuvem')},'Desconectar','neg'),
+ relTE:id=>relTE(id),repPdf:id=>{const [s,k]=String(id).split(':');repGerar(s,k,'pdf')},repCsv:id=>{const [s,k]=String(id).split(':');repGerar(s,k,'csv')},
+ teCls:id=>openTeCls([id]),teClsServ:id=>openTeCls(tesOfServ(id).sort((a,b)=>String(N.rec(a.receptoraId)).localeCompare(String(N.rec(b.receptoraId)),'pt-BR',{numeric:true})).map(t=>t.id)),teClsSet:id=>teClsSet(id),teClsSave:()=>teClsSave(),
+ clsOpen:id=>{const [a,d]=String(id).split(':');openCls(a,d)},clsSet:id=>clsSet(id),clsNe:id=>clsNe(id),clsAll:id=>clsAll(id),clsSave:()=>clsSave(),
  saveEdits:()=>{if(saveEdits())render()},discard:()=>{S.dirty=false;$('#foot').hidden=true;render()}
 };
 function entForm(k,x){const E=ENT[k];
@@ -1144,7 +1187,7 @@ function saveEdits(){
   else if(n.emb==null&&(teFresh(id)||congQ(id)))fail('emb','Há embriões destinados — informe o total de D7.');
   if(bad)break}
  if(bad){toast(bad);$('#foot span').textContent=bad;return false}
- for(const [id,c] of Object.entries(ch)){const a=get('acas',id);Object.assign(a,c);a.desc=a.desc||0;a.naoEnv=a.naoEnv||0}
+ for(const [id,c] of Object.entries(ch)){const a=get('acas',id);const d7=('e7' in c),d8=('e8' in c),v7=d7?c.e7:e7Of(a),v8=d8?c.e8:e8Of(a);delete c.e7;delete c.e8;Object.assign(a,c);if(d7||d8)setDias(a,v7,v8);a.desc=a.desc||0;a.naoEnv=a.naoEnv||0}
  save();S.dirty=false;$('#foot').hidden=true;toast('Alterações salvas');return true}
 
 // ---------------- empresa e logotipo ----------------
@@ -1420,19 +1463,20 @@ function printServ(id){const s=get('servicos',id);if(!s)return;const A=acasOf(id
  printDoc('Relatório do serviço '+seq(s),info+'<h3>Produção de embriões</h3>'+prod+'<h3>Cobrança</h3>'+cob)}
 // ---------------- edição direta na tabela (cultivo / embriões) ----------------
 function liveRow(inp){const id=inp.dataset.edit.split(':')[0];const a=get('acas',id);if(!a)return;const g=k=>{const el=document.getElementById('ci_'+id+'_'+k);return el?num(el.value):a[k]};
- const n=Object.assign({},a,{cult:g('cult'),cliv:g('cliv'),emb:g('emb')});const c=cultOf(n);const pc=document.getElementById('pc_'+id+'_cliv'),pb=document.getElementById('pc_'+id+'_bl');
+ const n=Object.assign({},a,{cult:g('cult'),cliv:g('cliv')});const c=cultOf(n);const e7=document.getElementById('ci_'+id+'_e7'),e8=document.getElementById('ci_'+id+'_e8');if(e7||e8)n.emb=num(e8?.value)??num(e7?.value)??null;const pc=document.getElementById('pc_'+id+'_cliv'),pb=document.getElementById('pc_'+id+'_bl');
  if(pc)pc.textContent=pct(n.cliv,c);if(pb)pb.textContent=n.emb!=null?pct(n.emb,c):'—'}
 function saveRow(inp){const [id,k]=inp.dataset.edit.split(':');const a=get('acas',id);if(!a)return;
  let v=num(inp.value);if(v!=null&&(isNaN(v)||v<0)){inp.classList.add('bad');toast('Valor inválido');return}
+ if(k==='e7'||k==='e8'){saveDia(inp,a,k,v);return}
  if(k==='cult'&&(v==null||v===cultAuto(a)))v=null;
  const n=Object.assign({},a,{[k]:v}),c=cultOf(n),used=(n.desc||0)+(n.naoEnv||0)+teFresh(id)+congQ(id);let bad=null;
  if(c>totO(n))bad='Cultivados ('+c+') maior que o total de oócitos ('+totO(n)+')';
  else if(n.cliv!=null&&n.cliv>c)bad='Clivados maior que cultivados';
- else if(n.d6!=null&&n.d6>c)bad='D6 maior que cultivados';
+ else if(prevOf(n)!=null&&prevOf(n)>c)bad='Previsão maior que cultivados';
  else if(n.emb!=null&&n.emb>c)bad='Embriões maior que cultivados';
- else if(used>0&&used>(n.emb||0))bad='Os destinos (TE, congelados, descartes) somam mais que os embriões D7';
+ else if(used>0&&used>(n.emb||0))bad='Os destinos (TE, congelados, descartes) somam mais que os embriões';
  if(bad){inp.classList.add('bad');toast(bad+' · '+N.doaN(a.doadoraId));return}
- inp.classList.remove('bad');a[k]=(k==='desc'||k==='naoEnv')?(v||0):v;save();setTimeout(render,0)}
+ inp.classList.remove('bad');a[k]=(k==='desc'||k==='naoEnv')?(v||0):v;if(k==='prev')delete a.d6;save();setTimeout(render,0)}
 let PEND_IMPORT=null;
 const normTxt=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const REFS={clienteId:'clientes',touroId:'touros',localId:'locais',centralId:'centrais',doadoraId:'doadoras',receptoraId:'receptoras',semenId:'semen',loteId:'semen',servicoId:'servicos',acasId:'acas',estoqueId:'estoque',vetId:'equipe',tecId:'equipe',embId:'equipe',respId:'equipe'};
@@ -1450,6 +1494,384 @@ function mergeImport(d){const MAP={},res={},order=['clientes','centrais','equipe
  const nm=CNAME;
  const parts=Object.entries(res).filter(([c])=>c!=='semMov').map(([c,r])=>pl(r.nw+r.up,(nm[c]||[c,c])[0],(nm[c]||[c,c])[1])+(r.up?' ('+r.nw+' novos, '+r.up+' atualizados)':''));
  return {res,txt:parts.length?'Importado: '+parts.join(', '):'Nenhum cadastro encontrado no arquivo'}}
+// ---------------- embriões D7 / D8 e classificação ----------------
+// Cada acasalamento guarda:
+//   e7, e8  quantidade de embriões avaliados no D7 e no D8 (null = não avaliado)
+//   cls     um item por embrião: {c: classe, ne: dia em que foi marcado "não enviar" (0 = enviar), d: dia em que apareceu}
+//   emb     total de embriões (D8; sem D8, o D7), usado em destinos, cobrança e relatórios
+//   naoEnv  quantos foram marcados "não enviar" (descarte), calculado a partir de cls
+// Registros antigos (antes da 1.5) só têm "emb": ele vale como o D7.
+// previsão de embriões por doadora; registros antigos guardavam a contagem do D6, que faz o mesmo papel
+const prevOf=a=>a.prev??a.d6??null;
+const CLS=[['BE','Blastocisto eclodido'],['BN','Blastocisto em eclosão'],['BX','Blastocisto expandido'],['BL','Blastocisto'],['BI','Blastocisto inicial'],['MO','Mórula']];
+const hasDia=a=>a.e7!==undefined||a.e8!==undefined;
+const e7Of=a=>hasDia(a)?(a.e7??null):(a.emb??null);
+const e8Of=a=>hasDia(a)?(a.e8??null):null;
+function fitCls(old,e7,e8,legNE){old=(old||[]).map(x=>({c:x.c||'',ne:x.ne||0,d:x.d===8?8:7}));
+ const n7=e7??0,tot=e8??e7??0;let a7=old.filter(x=>x.d===7),a8=old.filter(x=>x.d===8);
+ if(e7==null){a8=[...a7.map(x=>({...x,d:8,ne:x.ne?8:0})),...a8];a7=[]}
+ const p7=a7.slice(0,n7);while(p7.length<n7)p7.push({c:'',ne:0,d:7});
+ const n8=Math.max(0,tot-n7),p8=a8.slice(0,n8);while(p8.length<n8)p8.push({c:'',ne:0,d:8});
+ const r=[...p7,...p8];
+ // registro antigo com "não enviados" digitados à mão: mantém a contagem marcando os últimos embriões
+ if(!old.length&&legNE>0)for(let i=r.length-1,k=legNE;i>=0&&k>0;i--,k--)r[i].ne=r[i].d;
+ return r}
+function setDias(a,e7,e8){const leg=a.cls&&a.cls.length?0:(a.naoEnv||0);a.e7=e7;a.e8=e8;a.emb=e8??e7??null;a.cls=fitCls(a.cls,e7,e8,leg);
+ if(a.cls.length||a.emb===0)a.naoEnv=a.cls.filter(x=>x.ne).length}
+function errDias(a,e7,e8){const c=cultOf(a);
+ if(e7!=null&&e7>c)return 'Embriões D7 ('+e7+') maior que cultivados ('+c+')';
+ if(e8!=null&&e8>c)return 'Embriões D8 ('+e8+') maior que cultivados ('+c+')';
+ if(e7!=null&&e8!=null&&e8<e7)return 'D8 ('+e8+') menor que D7 ('+e7+'): os embriões do D7 continuam no D8; para descartar, use “Não enviar” na classificação';
+ const n={...a,cls:(a.cls||[]).map(x=>({...x}))};setDias(n,e7,e8);const te=teFresh(a.id),cg=congQ(a.id);
+ if(n.emb==null&&(te||cg))return 'Há embriões destinados (TE ou congelados): informe a quantidade';
+ if((n.desc||0)+(n.naoEnv||0)+te+cg>(n.emb||0))return 'Os destinos (TE, congelados, descartes) somam mais que os embriões';
+ const cf=clsConflict(a,n.cls);if(cf)return cf;
+ return null}
+// salva D7/D8 digitado na tabela de cultivo e abre a classificação
+function saveDia(inp,a,k,v){const e7=k==='e7'?v:e7Of(a),e8=k==='e8'?v:e8Of(a),prev=k==='e7'?e7Of(a):e8Of(a);
+ const bad=errDias(a,e7,e8);if(bad){inp.classList.add('bad');toast(bad+' · '+N.doaN(a.doadoraId));return}
+ inp.classList.remove('bad');if(prev===v&&hasDia(a))return;
+ setDias(a,e7,e8);save();const day=k==='e7'?7:8;setTimeout(()=>{render();if(v>0)openCls(a.id,day)},0)}
+function clsCount(L){const r={pend:0,NE:0};CLS.forEach(([k])=>r[k]=0);(L||[]).forEach(x=>{if(x.ne)r.NE++;else if(x.c)r[x.c]++;else r.pend++});return r}
+const clsTxt=a=>{const L=a.cls||[];if(!L.length)return '—';const r=clsCount(L);const p=CLS.filter(([k])=>r[k]).map(([k])=>k+' '+r[k]);if(r.NE)p.push('Não env. '+r.NE);if(r.pend)p.push(r.pend+' sem classif.');return p.join(' · ')};
+const clsPend=(a,d)=>(a.cls||[]).filter(x=>(d===8||x.d===7)&&!x.c&&!x.ne).length;
+// célula da tabela de cultivo: quantidade + atalho para a classificação
+const emc=(a,d)=>{const v=d===7?e7Of(a):e8Of(a);const n=a.cls&&a.cls.length?clsPend(a,d):(v||0);
+ return `<span class="emc">${v>0?`<button type="button" class="clsb${n?' pend':''}" data-a="clsOpen" data-id="${a.id}:${d}" title="${n?n+' embrião(ões) sem classificação':'Ver ou alterar a classificação'}">${n?'classificar':'classificado'}</button>`:''}${ci(a,'e'+d,v)}</span>`};
+
+// ---- diálogo de classificação
+let CLSED=null;
+function clsBase(a){const e7=e7Of(a),e8=e8Of(a),tot=e8??e7??0;
+ if(a.cls&&a.cls.length===tot)return a.cls.map(x=>({c:x.c||'',ne:x.ne||0,d:x.d===8?8:7}));
+ return fitCls(a.cls,e7,e8,a.cls&&a.cls.length?0:(a.naoEnv||0))}
+function openCls(id,day){const a=get('acas',id);if(!a)return;day=Number(day)===8?8:7;
+ const v=clsBase(a);if(!v.some(x=>day===8||x.d===7)){toast('Informe primeiro a quantidade de embriões do D'+day);return}
+ CLSED={id,day,v};drawCls()}
+const clsLock=(x,day)=>day===8&&x.d===7&&!!(x.c||x.ne===7);
+function drawCls(){const {id,day,v}=CLSED,a=get('acas',id);const idx=v.map((x,i)=>i).filter(i=>day===8||v[i].d===7);
+ const chip=(on,act,data,txt,cls='',tt='')=>`<button type="button" class="chip${on?' on':''}${cls?' '+cls:''}" data-a="${act}" data-id="${data}"${tt?` title="${tt}"`:''} aria-pressed="${on}">${txt}</button>`;
+ const rows=idx.map((i,n)=>{const x=v[i];let ch;
+  if(clsLock(x,day))ch=x.ne===7?`<span class="chip on ne dis">Não enviado no D7</span>`:`<span class="chip on dis" title="Classificado no D7">${x.c}</span>`+chip(x.ne===8,'clsNe',i,'Não enviar','ne');
+  else ch=CLS.map(([k,t])=>chip(x.c===k&&x.ne!==day,'clsSet',i+':'+k,k,'',t)).join('')+chip(x.ne===day,'clsSet',i+':NE','Não enviar','ne')+(day===7&&x.ne===8?'<span class="muted sm">não enviado no D8</span>':'');
+  return `<div class="emr"><span class="eml">Embrião ${n+1}${day===8?`<small>${x.d===7?'do D7':'novo no D8'}</small>`:''}</span><div class="chips">${ch}</div></div>`}).join('');
+ const free=idx.filter(i=>!clsLock(v[i],day)&&!v[i].c&&!v[i].ne).length;
+ const r=clsCount(idx.map(i=>v[i]));
+ const sum=CLS.map(([k])=>`<span>${k}: <b>${r[k]}</b></span>`).join('')+`<span>Não env.: <b>${r.NE}</b></span>`+(r.pend?`<span class="pendt">Sem classificação: <b>${r.pend}</b></span>`:'');
+ const note=day===7?'Toque na classe de cada embrião. “Não enviar” marca o embrião como descarte.':'A classificação feita no D7 não muda no D8, mas você pode marcar “Não enviar” para descartar. Embriões que aparecem só no D8 (ou se não houve avaliação no D7) são classificados aqui.';
+ openDlg(`Classificar embriões · D${day} · ${N.doaN(a.doadoraId)}`,
+  `<p class="muted" style="margin:0 0 10px">${note}</p>${free>1?`<div class="clsq"><span>Aplicar aos ${free} sem classificação:</span>${CLS.map(([k,t])=>chip(false,'clsAll',k,k,'',t)).join('')}</div>`:''}<div class="emlist">${rows}</div><div class="clsum">${sum}</div><div class="err" id="clserr"></div>`,
+  `<button class="btn em" data-a="clsSave">Salvar</button><button class="btn tr" data-a="close">Cancelar</button>`,1)}
+function clsSet(arg){if(!CLSED)return;const [i,k]=String(arg).split(':');const x=CLSED.v[+i],day=CLSED.day;if(!x||clsLock(x,day))return;
+ if(k==='NE'){if(x.ne===day)x.ne=0;else{x.ne=day;x.c=''}}else{x.c=k;if(x.ne===day)x.ne=0}drawCls()}
+function clsNe(i){if(!CLSED)return;const x=CLSED.v[+i];if(!x||!clsLock(x,CLSED.day)||x.ne===7)return;x.ne=x.ne===8?0:8;drawCls()}
+function clsAll(k){if(!CLSED)return;const {v,day}=CLSED;v.forEach(x=>{if((day===8||x.d===7)&&!clsLock(x,day)&&!x.c&&!x.ne)x.c=k});drawCls()}
+function clsSave(){if(!CLSED)return;const a=get('acas',CLSED.id);if(!a){closeDlg();return}const v=CLSED.v;
+ const ne=v.filter(x=>x.ne).length,tot=e8Of(a)??e7Of(a)??0;
+ if((a.desc||0)+ne+teFresh(a.id)+congQ(a.id)>tot){$('#clserr').textContent='Com '+ne+' não enviado(s), os destinos (TE, congelados, descartes) passam dos '+tot+' embriões. Ajuste os destinos antes.';return}
+ const cf=clsConflict(a,v);if(cf){$('#clserr').textContent=cf;return}
+ if(!hasDia(a)){a.e7=e7Of(a);a.e8=null}
+ a.cls=v;a.naoEnv=ne;a.emb=tot;save();const p=clsPend(a,8);closeDlg();render();toast(p?'Classificação salva · '+p+' sem classificação':'Classificação salva')}
+// ---------------- classe do embrião nos destinos (TE a fresco e congelamento) ----------------
+// TE a fresco guarda t.cls; lote congelado guarda e.cls; TE de estoque herda a classe do lote.
+// O que vale por classe: embriões classificados (sem "Não enviar") − TEs a fresco − congelados daquela classe.
+// Destinos sem classe (antigos, ou TE ainda sem classe definida) só contam no total do acasalamento.
+const clsOk=a=>!!a&&(a.cls||[]).some(x=>!x.ne&&x.c);
+function clsDisp(a,exTe){const r={};CLS.forEach(([k])=>r[k]=0);(a.cls||[]).forEach(x=>{if(!x.ne&&x.c)r[x.c]++});
+ DB.tes.forEach(t=>{if(t.acasId===a.id&&!t.estoqueId&&t.cls&&!(exTe&&exTe.has(t.id))&&t.cls in r)r[t.cls]--});
+ DB.estoque.forEach(e=>{if(e.acasId===a.id&&e.cls&&e.cls in r)r[e.cls]-=e.qtd});return r}
+// classificação nova não pode deixar menos embriões de uma classe do que já foi transferido/congelado com ela
+function clsConflict(a,cls){const n={};CLS.forEach(([k])=>n[k]=0);(cls||[]).forEach(x=>{if(!x.ne&&x.c)n[x.c]++});const u={};
+ DB.tes.forEach(t=>{if(t.acasId===a.id&&!t.estoqueId&&t.cls)u[t.cls]=(u[t.cls]||0)+1});
+ DB.estoque.forEach(e=>{if(e.acasId===a.id&&e.cls)u[e.cls]=(u[e.cls]||0)+e.qtd});
+ for(const [k,q] of Object.entries(u))if(q>(n[k]||0))return 'Já há '+q+' embrião(ões) '+k+' deste acasalamento transferido(s) ou congelado(s), e a classificação deixa '+(n[k]||0)+'. Ajuste a classe desses destinos antes.';
+ return null}
+const teCls=t=>t.estoqueId?(get('estoque',t.estoqueId)?.cls||''):(t.cls||t.cla||'');
+const teClsPend=t=>!t.estoqueId&&!t.cls&&!t.cla&&clsOk(get('acas',t.acasId));
+const freeTxt=a=>{const f=clsDisp(a);return CLS.filter(([k])=>f[k]>0).map(([k])=>k+' '+f[k]).join(' · ')};
+
+// ---- diálogo: embrião e receptora (classe, dia, grau, ovário/CL e observação de cada TE)
+// Mesmos campos da manutenção de transferência da NetBovino (Cla., Tipo, Grau, Ová., CL, Obs.).
+// TEs importadas da NetBovino já trazem cla/dia/grau/obs.
+const GRAUS=['I','II','III'],OVAS=[['E','Esquerdo'],['D','Direito']],CLS_N=['1','2','3'];
+const teDiaAuto=t=>{if(t.estoqueId)return '';const a=get('acas',t.acasId);if(!a)return '';const e7=e7Of(a),e8=e8Of(a);return e8==null&&e7!=null?'D7':e7==null&&e8!=null?'D8':''};
+const teDia=t=>t.dia||teDiaAuto(t);
+const teOva=t=>(t.ova||'')+(t.cl||'');
+let TECLS=null;
+function openTeCls(ids){const T=(ids||[]).map(i=>get('tes',i)).filter(Boolean);
+ if(!T.length){toast('Nenhuma transferência para editar');return}
+ TECLS={ids:T.map(t=>t.id),v:Object.fromEntries(T.map(t=>[t.id,{cls:t.estoqueId?'':(t.cls||t.cla||''),dia:t.dia||teDiaAuto(t),grau:t.grau||'',ova:t.ova||'',cl:t.cl||'',obs:t.obs||''}]))};drawTeCls()}
+function teClsFree(a){const r=clsDisp(a,new Set(TECLS.ids));TECLS.ids.forEach(id=>{const t=get('tes',id),k=TECLS.v[id].cls;if(t.acasId===a.id&&!t.estoqueId&&k&&k in r)r[k]--});return r}
+function drawTeCls(){const by=new Map();TECLS.ids.forEach(id=>{const t=get('tes',id),k=t.estoqueId?'E:'+t.estoqueId:'A:'+t.acasId;if(!by.has(k))by.set(k,[]);by.get(k).push(t)});
+ const sel=(id,f,opts,cur,lbl)=>`<label>${lbl}<select class="inp" data-tcf="${id}:${f}"><option value="">—</option>${opts.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${v}"${cur===v?' selected':''}>${esc(t)}</option>`}).join('')}</select></label>`;
+ const body=[...by.entries()].map(([k,T])=>{const st=k[0]==='E',e=st?get('estoque',k.slice(2)):null,a=st?get('acas',e?.acasId):get('acas',k.slice(2)),g=st?estGen(e):acasGen(a),s=get('servicos',g.servicoId);
+  const ok=!st&&clsOk(a),free=ok?teClsFree(a):null,tot=ok?clsCount(a.cls):null,ks=ok?CLS.filter(([c])=>tot[c]>0):[];
+  const sub=st?'Do estoque ('+(e?.tipo==='VT'?'vitrificado':'congelado')+')'+(e?.cls?' · classe '+e.cls:''):ok?'sobram: '+ks.map(([c])=>c+' '+Math.max(0,free[c])).join(' · '):'sem classificação no D7/D8';
+  return `<div class="tcg"><h3 class="tch">${esc(embLbl(g))}<small>${s?esc(seq(s))+' · ':''}${esc(sub)}</small></h3>${T.map(t=>{const v=TECLS.v[t.id];
+   const chips=st?`<span class="chip on dis">${esc(e?.cls||'—')}</span>`:ok?ks.map(([c,tt])=>{const on=v.cls===c,dis=!on&&free[c]<=0;return `<button type="button" class="chip${on?' on':''}${dis?' dis':''}" data-a="teClsSet" data-id="${t.id}:${c}" title="${tt}${dis?' · sem embriões desta classe':''}"${dis?' disabled':''} aria-pressed="${on}">${c}</button>`}).join(''):
+    sel(t.id,'cls',CLS.map(([c,tt])=>[c,c+' · '+tt.toLowerCase()]),v.cls,'Classe');
+   return `<div class="emr tcr"><span class="eml">${esc(N.rec(t.receptoraId))}<small>TE ${br(t.data)}</small></span><div class="tcb"><div class="chips">${chips}</div><div class="tcf">
+    ${sel(t.id,'dia',['D7','D8'],v.dia,'Tipo')}${sel(t.id,'grau',GRAUS,v.grau,'Grau')}${sel(t.id,'ova',OVAS,v.ova,'Ovário')}${sel(t.id,'cl',CLS_N,v.cl,'CL')}
+    <label class="tco">Observação<input class="inp" data-tcf="${t.id}:obs" value="${esc(v.obs)}" maxlength="60" placeholder="Ex.: CIDR dentro"></label></div></div></div>`}).join('')}</div>`}).join('');
+ openDlg('Embrião e receptora',`<p class="muted" style="margin:0 0 10px">Para cada receptora: a classe do embrião (só ficam liberadas as classes que sobram na classificação do D7/D8), o tipo (D7 ou D8), o grau, o ovário com o corpo lúteo (CL) e uma observação. Esses dados saem nos relatórios de transferência.</p>${body}<div class="err" id="tcerr"></div>`,
+  `<button class="btn em" data-a="teClsSave">Salvar</button><button class="btn tr" data-a="close">Fechar</button>`,1)}
+function teClsSet(arg){if(!TECLS)return;const [id,k]=String(arg).split(':');const v=TECLS.v[id];if(!v)return;v.cls=v.cls===k?'':k;drawTeCls()}
+document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('[data-tcf]');if(!el||!TECLS)return;const [id,f]=el.dataset.tcf.split(':');if(TECLS.v[id])TECLS.v[id][f]=el.value});
+document.addEventListener('change',e=>{const el=e.target.closest&&e.target.closest('[data-tcf]');if(!el||!TECLS)return;const [id,f]=el.dataset.tcf.split(':');if(TECLS.v[id])TECLS.v[id][f]=el.value});
+function teClsSave(){if(!TECLS)return;
+ for(const aid of new Set(TECLS.ids.map(id=>get('tes',id)).filter(t=>!t.estoqueId).map(t=>t.acasId))){const a=get('acas',aid);if(!clsOk(a))continue;const bad=Object.entries(teClsFree(a)).find(([,q])=>q<0);
+  if(bad){$('#tcerr').textContent='Há mais receptoras com '+bad[0]+' do que embriões '+bad[0]+' de '+N.doaN(a.doadoraId)+'.';return}}
+ let n=0;TECLS.ids.forEach(id=>{const t=get('tes',id),v=TECLS.v[id];const F=t.estoqueId?['dia','grau','ova','cl','obs']:['cls','dia','grau','ova','cl','obs'];
+  F.forEach(f=>{const nv=String(v[f]||'').trim(),ov=f==='cls'?(t.cls||t.cla||''):f==='dia'?teDia(t):(t[f]||'');if(nv===ov)return;n++;if(nv)t[f]=nv;else delete t[f];if(f==='cls'&&t.cla&&t.cla!==nv)delete t.cla})});
+ const pend=TECLS.ids.filter(id=>{const t=get('tes',id);return teClsPend(t)}).length;closeDlg();if(n)save();render();toast(pend?'Dados salvos · '+pend+' receptora(s) ainda sem classe':'Dados das receptoras salvos')}
+// depois de uma TE a fresco: com uma classe só sobrando, já aplica; senão pergunta
+function afterTeFresh(a,ids){if(!clsOk(a)||!ids.length)return '';const f=clsDisp(a),ks=CLS.map(([k])=>k).filter(k=>f[k]>0);
+ if(ks.length===1&&f[ks[0]]>=ids.length){ids.forEach(i=>{get('tes',i).cls=ks[0]});return ks[0]}
+ setTimeout(()=>openTeCls(ids),0);return ''}
+
+// ---- congelamento por classe
+function congClsFields(a,d){const f=clsDisp(a),ks=CLS.filter(([k])=>f[k]>0);const sc=Math.max(0,d-sum(ks,([k])=>f[k]));
+ return {f,sc,fields:[...ks.map(([k,t])=>({k:'q_'+k,l:k+' · '+t.toLowerCase()+' ('+f[k]+')',t:'number',w:2})),...(sc?[{k:'q_SC',l:'Sem classificação ('+sc+')',t:'number',w:2}]:[])]}}
+// ---------------- relação de transferência (PDF, A4 retrato) ----------------
+// Mesmo modelo da NetBovino: cabeçalho do serviço, uma linha por receptora com a classe do embrião,
+// colunas em branco para anotar no campo (OVA, P30, P60, SX, OBS) e o resumo de diagnósticos no fim.
+// linhas da relação: filtros de P30/P60, ordem (acasalamento ou receptora) e numeração (padrão, reinicia por acasalamento, campo ordem, sequencial)
+function lteRows(s,o={}){const A=acasOf(s.id),ord=new Map(A.map((a,i)=>[a.id,i]));const fil=(v,m)=>!m||m==='N'||(m==='S'?v==='P':(v==='P'||!v));
+ let T=tesOfServ(s.id).map((t,i)=>({t,i:DB.tes.indexOf(t)})).filter(x=>fil(x.t.p30,o.p30)&&fil(x.t.p60,o.p60)&&(!o.dia||o.dia==='T'||teDia(x.t)===o.dia));
+ const rec=t=>String(N.rec(t.receptoraId));
+ T.sort(o.ord==='rec'?(p,q)=>rec(p.t).localeCompare(rec(q.t),'pt-BR',{numeric:true}):o.num==='S'?(p,q)=>p.i-q.i:(p,q)=>(ord.get(p.t.acasId)??999)-(ord.get(q.t.acasId)??999)||String(p.t.data).localeCompare(String(q.t.data))||p.i-q.i);
+ const cnt={};return T.map((x,k)=>{const t=x.t,a=get('acas',t.acasId);let n=k+1;if(o.num==='R'){cnt[t.acasId]=(cnt[t.acasId]||0)+1;n=cnt[t.acasId]}else if(o.num==='O')n=a?.ordem??((ord.get(t.acasId)??-1)+1);
+  return {t,n,e:t.estoqueId?get('estoque',t.estoqueId):null}})}
+function lteCsv(s,o={}){const L=o.col==='L';const h=['SEQ.','CLASSE','DOADORA','RAÇA DOADORA','RGD DOADORA','TOURO','RAÇA TOURO','RGD TOURO','RECEPTORA','OVA',...(L?['LACRADOR']:['P30','P60','SX']),o.last==='parto'?'PREV. PARTO':'OBS.'];
+ const rows=lteRows(s,o).map(({t,n,e})=>{const g=teGen(t),dd=get('doadoras',g.doadoraId)||{},to=get('touros',g.touroId)||{};
+  return [n,teCls(t),N.doaN(g.doadoraId),dd.raca||'',dd.rgd||'',to.nome||'',to.raca||'',to.rgd||'',N.rec(t.receptoraId),teOva(t),...(L?[e?.lacrador||'']:[t.p30||'',t.p60||'',t.sexo||'']),o.last==='parto'?(t.p30==='P'&&t.p60!=='A'?br(addD(t.data,276)):''):[e?'EMBRIÃO '+e.tipo:'',t.obs||''].filter(Boolean).join(' · ')]});
+ return '\ufeff'+['Relação de transferência · '+seq(s)+' · '+N.cli(s.clienteId),'',h.join(';'),...rows.map(r=>r.map(csvq).join(';'))].join('\r\n')}
+async function relTEBlob(s,o={}){const cfg=DB.config,E=EMP(),cor=corRel(),d=Pdf(true),L=24,RR=d.W-24,LIM=716,n2=x=>Number(x||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const logo=logoOk()?await logoJpeg(cfg.logo):null,base=etapa(s,'d7'),LR=lteRows(s,o),T=LR.map(r=>r.t);
+ const resp=[...new Set(T.map(t=>t.respId).filter(Boolean))].map(N.eq).join(', ')||(s.respId?N.eq(s.respId):'');
+ const nm=id=>id?N.eq(id):'',per=(a,b)=>br(addD(base,a))+' a '+br(addD(base,b));
+ const LAC=o.col==='L',PARTO=o.last==='parto';
+ const C=[{h:'SEQ.',w:22,c:1},{h:'',w:18,c:1},{h:'DOADORA / RAÇA',w:110},{h:'RGD',w:52},{h:'TOURO / RAÇA',w:92},{h:'RGD',w:62},{h:'RECEPTORA',w:50},{h:'OVA',w:24,c:1},...(LAC?[{h:'LACRADOR',w:68}]:[{h:'P30',w:18,c:1},{h:'P60',w:18,c:1},{h:'SX',w:16,c:1}]),{h:PARTO?'PREV. PARTO':'OBS.',w:0}];
+ let x=L;C.forEach((k,i)=>{k.x=x;if(i===C.length-1)k.w=RR-x;x+=k.w});
+ const put=(k,y,t,o={})=>k.c?d.text(k.x+k.w/2,y,t,Object.assign({align:'c',max:k.w-2},o)):d.text(k.x+3,y,t,Object.assign({max:k.w-5},o));
+ const top=()=>{d.page();
+  if(logo){const bw=110,bh=46,k=Math.min(bw/logo.w,bh/logo.h);d.image(logo,L+2,14+(bh-logo.h*k)/2,logo.w*k,logo.h*k)}
+  d.text(d.W/2,32,E.razao||cfg.lab||'Lab FIV',{size:11,align:'c',max:260});d.text(d.W/2,54,'RELAÇÃO DE TRANSFERÊNCIA',{size:11,align:'c',bold:1});
+  d.text(RR,24,'Emissão: '+br(today()),{size:9,align:'r'});if(E.mapa)d.text(RR,54,'REG.MAPA  '+E.mapa,{size:7.5,align:'r'});
+  d.line(L,64,RR,64,{w:1.2,color:cor});
+  const lb=(xx,y,l,v,mx)=>{d.text(xx,y,l,{size:7.5,color:'#333333'});d.text(xx+tw(pdfTxt(l),7.5)+4,y,v||'',{size:7.5,max:mx})};
+  const X2=300,X3=410;let y=76;
+  lb(L+2,y,'CLIENTE:',N.cli(s.clienteId),X2-L-60);lb(X2,y,'DATA OPU:',br(s.data),100);lb(X3,y,'MANIP.:',s.manip||'',RR-X3-40);y+=12;
+  lb(L+2,y,'LOCAL OPU:',N.loc(s.localId),X3-L-60);lb(X3,y,'DATA BASE TE:',br(base),90);y+=12;
+  lb(L+2,y,'RESP. OPU:',nm(s.vetId),X3-L-60);lb(X3,y,'RESP. TE:',resp,RR-X3-44);y+=12;
+  lb(L+2,y,'TÉC. ENVASE:',RP.tecEnv(s),X3-L-70);lb(X3,y,'AUX. ENVASE:',RP.auxEnv(s),RR-X3-60);y+=12;
+  lb(L+2,y,'PREV. PARTO:',br(addD(base,276)),90);lb(L+150,y,'PREV. DG:',per(cfg.d30,cfg.d30+10),130);lb(X3,y,'PREV. SX:',per(cfg.d60,cfg.d60+10),130);y+=6;
+  d.line(L,y,RR,y,{w:.6,color:cor});y+=11;lb(L+2,y,'LOCAL DE TE:',N.loc(s.localId),RR-L-80);y+=6;
+  d.rect(L,y,RR-L,13,tint(cor,.16));C.forEach(k=>put(k,y+9,k.h,{bold:1,size:6.8}));return y+13};
+ let y=top();const H=22;
+ if(!T.length){d.text(L+3,y+14,'Nenhuma transferência lançada neste serviço.',{size:8,color:'#555555'});y+=24}
+ LR.forEach(({t,n:sq,e},i)=>{if(y+H>LIM)y=top();const g=teGen(t),dd=get('doadoras',g.doadoraId)||{},to=get('touros',g.touroId)||{};
+  if(i%2)d.rect(L,y,RR-L,H,'#f3f3f3');
+  const obs=[e?'EMBRIÃO '+(e.tipo==='VT'?'VT':'DT'):'',t.obs||''].filter(Boolean).join(' · ');
+  put(C[0],y+9,String(sq),{size:7});put(C[1],y+9,teCls(t),{size:7,bold:1});
+  put(C[2],y+9,N.doaN(g.doadoraId)+(dd.raca?' ('+dd.raca+')':''),{size:6.5});put(C[3],y+9,dd.rgd||'',{size:6.5});
+  put(C[4],y+9,to.nome||N.tou(g.touroId),{size:6.5});if(to.raca)put(C[4],y+17,'('+to.raca+')',{size:6.3,color:'#555555'});put(C[5],y+9,to.rgd||'',{size:6.5});
+  put(C[6],y+9,N.rec(t.receptoraId),{size:7.5});put(C[7],y+9,teOva(t),{size:7.5});
+  const last=C[C.length-1];if(LAC)put(C[8],y+9,e?.lacrador||'',{size:6.8});else{put(C[8],y+9,t.p30||'',{size:7.5,bold:1});put(C[9],y+9,t.p60||'',{size:7.5,bold:1});put(C[10],y+9,t.sexo||'',{size:7.5,bold:1})}
+  put(last,y+9,PARTO?(t.p30==='P'&&t.p60!=='A'?br(addD(t.data,276)):''):obs,{size:PARTO?7:6.3});
+  C.slice(1).forEach(k=>d.line(k.x,y,k.x,y+H,{w:.4,color:'#9a9a9a'}));d.line(L,y,L,y+H,{w:.4,color:'#9a9a9a'});d.line(RR,y,RR,y+H,{w:.4,color:'#9a9a9a'});d.line(L,y+H,RR,y+H,{w:.4,color:'#9a9a9a'});y+=H});
+ // resumo (diagnósticos já lançados; antes do P30 sai tudo zerado, como na ficha de campo)
+ const n=T.length,p30=T.filter(t=>t.p30),pr=T.filter(t=>t.p30==='P').length,ret=T.filter(t=>t.p30==='R').length,p60=T.filter(t=>t.p60),sx=T.filter(t=>t.sexo),fe=T.filter(t=>t.sexo==='F').length,ma=T.filter(t=>t.sexo==='M').length,ab=T.filter(t=>t.p60==='A').length;
+ const pc=(a,b)=>n2(b?a*100/b:0);
+ if(y+124>812)y=top();y+=14;const cw=(RR-L)/5;
+ [[['Nº embriões:',n],['Nº receptoras:',new Set(T.map(t=>t.receptoraId)).size],['Nº fêmea:',fe],['Nº macho:',ma],['Nº absorção:',ab]],
+  [['Palpadas P30:',p30.length],['Nº prenhez:',pr],['Nº retoque:',ret],['Não avaliadas:',n-p30.length],['(%) Prenhez:',pc(pr,p30.length)]],
+  [['Palpadas P60:',p60.length],['Nº sexagem:',sx.length],['Nº retoque:',T.filter(t=>t.p60==='R').length],['Não avaliadas:',n-p60.length],['(%) Sexagem:',pc(sx.length,p60.length)]]].forEach(r=>{
+  r.forEach(([l,v],j)=>{const xx=L+2+j*cw;d.text(xx,y,l,{size:8,color:'#333333'});d.text(xx+cw-12,y,String(v),{size:8,align:'r',bold:1})});y+=13});
+ d.line(L,y-6,RR,y-6,{w:.6,color:cor});y+=8;
+ d.text(L+2,y,'Embriões levados a campo:',{size:8});d.line(L+112,y+2,L+200,y+2,{w:.4,color:'#555555'});y+=18;
+ d.text(L+2,y,'Embriões transferidos:',{size:8});d.line(L+100,y+2,L+150,y+2,{w:.4,color:'#555555'});d.text(L+160,y,'Data: ___/___/_____',{size:8});
+ d.text(L+262,y,'Ass.:',{size:8});d.line(L+284,y+2,RR,y+2,{w:.4,color:'#555555'});y+=24;d.text(L+262,y,'Ass.:',{size:8});d.line(L+284,y+2,RR,y+2,{w:.4,color:'#555555'});
+ const nP=d.pages.length,em=new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+ for(let i=0;i<nP;i++){d.go(i);d.text(RR,39,'Página: '+(i+1)+' de '+nP,{size:9,align:'r'});d.text(L,828,'Gerado pelo Lab FIV em '+em,{size:6.5,color:'#777777'})}
+ const c=(N.cli(s.clienteId).normalize('NFD').replace(/[^A-Za-z0-9 ]/g,'').trim().split(/\s+/).slice(0,3).join('_'))||'Cliente';
+ return {blob:d.blob('Relação de transferência '+seq(s)),name:`Relacao_TE_${c}_${String(s.num??'').padStart(4,'0')}.pdf`,pages:nP,n,pend:T.filter(t=>teClsPend(t)).length}}
+async function relTE(id){const s=get('servicos',id);if(!s)return;if(!tesOfServ(s.id).length){toast('Ainda não há transferências neste serviço');return}
+ let o;try{o=await relTEBlob(s)}catch(e){console.error(e);toast('Não consegui gerar o PDF');return}
+ pdfShow(o,'Relação de transferência pronta',[['Serviço',seq(s)+' · '+N.cli(s.clienteId)],['Receptoras',o.n],...(o.pend?[['Sem classe definida',o.pend+' (saem em branco)']]:[]),['Arquivo',o.name],['Páginas',o.pages]])}
+// ---------------- relatórios do serviço (aba Relatórios) ----------------
+// Mesmos relatórios da aba "Listagem" da NetBovino. Cada relatório é descrito uma vez (cabeçalho +
+// blocos de tabela/resumo) e sai em PDF ou em planilha (CSV, abre no Excel).
+const RP={doa:a=>get('doadoras',a.doadoraId)||{},tou:a=>get('touros',get('semen',a.semenId)?.touroId)||{},
+ touL:a=>{const l=get('semen',a.semenId)||{},t=RP.tou(a);return (t.nome||'—')+(l.modalidade==='Sexado'?' ('+(l.sexo==='Macho'?'M':'F')+')':'')},
+ pc:(a,b)=>(b?a*100/b:0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}),
+ tes:a=>DB.tes.filter(t=>t.acasId===a.id&&!t.estoqueId),
+ lots:(a,tipo)=>DB.estoque.filter(e=>e.acasId===a.id&&(!tipo||e.tipo===tipo)),
+ cid:s=>{const l=get('locais',s.localId)||{},c=get('clientes',s.clienteId)||{};return splitUF(l.cidade||c.cidade||'')},
+ central:s=>get('centrais',s.centralId)?.nome||'',
+ respTE:s=>[...new Set(tesOfServ(s.id).map(t=>t.respId).filter(Boolean))].map(N.eq).join(', ')||(s.respId?N.eq(s.respId):''),
+ eqn:id=>id?N.eq(id):'',tecEnv:s=>RP.eqn(s.piv?.tecEnvase||s.piv?.d7Tec),auxEnv:s=>RP.eqn(s.piv?.auxEnvase)};
+const num0=v=>v==null||v===''?'':String(v);
+// cabeçalho "OPU" (relatórios de produção, em paisagem)
+function repHeadOpu(s){const [cid,uf]=RP.cid(s),E=EMP();return [
+ [['CLIENTE',N.cli(s.clienteId)],['OPU / PROC.',String(s.num??'')+(s.seqNum?' / '+s.seqNum:'')],['DATA OPU',br(s.data)]],
+ [['LOCAL ASPIRAÇÃO',N.loc(s.localId)],['CIDADE',cid],['ESTADO',uf]],
+ [['LOCAL FIV',E.razao||DB.config.lab||''],['VETERINÁRIO',RP.eqn(s.vetId)],['TÉCNICO',RP.eqn(s.tecId)]],
+ [['CENTRAL TE',RP.central(s)],['RESP. TE',RP.respTE(s)],['DATA TE',br(etapa(s,'d7'))]],
+ [['DATA FIV',br(etapa(s,'fiv'))],['MANIPULAÇÃO',s.manip||''],['MODALIDADE',s.modalidade||'Embrião']]]}
+// colunas que se repetem
+const RC={ord:{h:'ORD',w:24,a:'c',v:(a,i)=>String(i+1)},doa:{h:'DOADORA',w:92,v:a=>N.doaN(a.doadoraId)},rgd:{h:'RGD',w:52,v:a=>RP.doa(a).rgd||''},raca:{h:'RAÇA',w:50,v:a=>RP.doa(a).raca||''},
+ tou:{h:'TOURO',w:110,v:a=>RP.touL(a)},touR:{h:'TOURO / RAÇA',w:110,v:a=>RP.touL(a),v2:a=>RP.tou(a).raca||''},touRgd:{h:'RGD',w:62,v:a=>RP.tou(a).rgd||''},touRaca:{h:'RAÇA',w:48,v:a=>RP.tou(a).raca||''},
+ touRR:{h:'TOURO / RGD / RAÇA',w:130,v:a=>RP.touL(a),v2:a=>[RP.tou(a).rgd,RP.tou(a).raca].filter(Boolean).join(' · ')}};
+const N_=(h,f,w=36,o={})=>Object.assign({h,w,a:'r',v:f,t:1},o);
+const P_=(h,a,b,w=40)=>({h,w,a:'r',v:x=>RP.pc(a(x),b(x)),t:R=>RP.pc(sum(R,a),sum(R,b))});
+const cOo=[N_('GI',a=>a.g1||0,24),N_('GII',a=>a.g2||0,24),N_('GIII',a=>a.g3||0,26),N_('S/C',a=>a.sc||0,24),N_('DEG/AT',a=>a.deg||0,32),N_('TOTAL',totO,30),N_('VIÁVEIS',viav,36)];
+const fresh=a=>RP.tes(a),palp30=a=>fresh(a).filter(t=>t.p30).length,pr30=a=>fresh(a).filter(t=>t.p30==='P').length,palp60=a=>fresh(a).filter(t=>t.p60).length,pr60=a=>fresh(a).filter(t=>t.p60==='P').length,
+ sxM=a=>fresh(a).filter(t=>t.sexo==='M').length,sxF=a=>fresh(a).filter(t=>t.sexo==='F').length,abs=a=>fresh(a).filter(t=>t.p60==='A').length;
+// resumo por touro
+function resTouro(A,cols){const g=new Map();A.forEach(a=>{const k=RP.touL(a);if(!g.has(k))g.set(k,[]);g.get(k).push(a)});
+ return {type:'table',title:'Resumo touro',cols:[{h:'TOURO',w:200,v:r=>r.k},...cols.map(c=>Object.assign({},c,{v:r=>c.t===1?sum(r.A,c.v):typeof c.t==='function'?c.t(r.A):''}))],rows:[...g.entries()].map(([k,A])=>({k,A})),tot:R=>cols.map(c=>c.t===1?sum(R.flatMap(r=>r.A),c.v):typeof c.t==='function'?c.t(R.flatMap(r=>r.A)):'')}}
+function resCentral(s,cols){const T=tesOfServ(s.id).filter(t=>!t.estoqueId),c=RP.central(s)||'—';
+ return {type:'table',title:'Resumo central de transferência',cols:[{h:'CENTRAL',w:200,v:()=>c},...cols],rows:T.length?[T]:[],tot:null}}
+const tAll=(f)=>R=>sum(R,f);
+
+// ---- catálogo
+const REPS=[
+ {g:'OPU e laboratório',k:'asp',n:'Aspiração folicular',d:'Oócitos por doadora: GI, GII, GIII, desnudos, degenerados e viáveis.',csv:1,
+  f:s=>{const A=acasOf(s.id);return {t:'Aspiração folicular',head:repHeadOpu(s),blocks:[{type:'table',cols:[RC.ord,RC.doa,RC.rgd,RC.raca,...cOo,RC.touR,RC.touRgd,{h:'PROPRIETÁRIO',w:0,v:a=>N.cli(RP.doa(a).clienteId||s.clienteId)}],rows:A,tot:1}]}}},
+ {g:'OPU e laboratório',k:'cliv',n:'Clivagem de embriões',d:'Viáveis, cultivados e clivados por doadora, com resumo por touro.',csv:1,
+  f:s=>{const A=acasOf(s.id),C=[N_('VIÁVEIS',viav,44),N_('CULTIV.',cultOf,44),N_('CLIVAGEM',a=>a.cliv??'',46),P_('(%) CLIVAGEM',a=>a.cliv||0,cultOf,58)];
+   return {t:'Clivagem',head:repHeadOpu(s),blocks:[{type:'table',cols:[RC.ord,RC.doa,RC.rgd,RC.raca,RC.touRR,...C],rows:A,tot:1},resTouro(A,C)]}}},
+ {g:'OPU e laboratório',k:'clivG',n:'Clivagem c/ grau de oócitos',d:'Clivagem com o grau dos oócitos de cada doadora.',csv:1,
+  f:s=>{const A=acasOf(s.id),C=[N_('CULTIV.',cultOf,40),N_('CLIVAGEM',a=>a.cliv??'',44),P_('(%) CLIV.',a=>a.cliv||0,cultOf,46)];
+   return {t:'Clivagem com grau de oócitos',head:repHeadOpu(s),blocks:[{type:'table',cols:[RC.ord,RC.doa,RC.rgd,RC.raca,RC.tou,...cOo,...C],rows:A,tot:1},resTouro(A,[cOo[6],...C])]}}},
+ {g:'OPU e laboratório',k:'prev',n:'Previsão de embriões',d:'Clivagem e previsão de embriões por doadora.',csv:1,
+  f:s=>{const A=acasOf(s.id),C=[N_('VIÁVEIS',viav,42),N_('CULTIV.',cultOf,42),N_('CLIVAGEM',a=>a.cliv??'',44),P_('(%) CLIV.',a=>a.cliv||0,cultOf,44),N_('PREV.',a=>prevOf(a)??'',36),P_('(%) PREV.',a=>prevOf(a)||0,cultOf,44)];
+   return {t:'Previsão de embriões',head:repHeadOpu(s),blocks:[{type:'table',cols:[RC.ord,RC.doa,RC.rgd,RC.raca,RC.touRR,...C],rows:A,tot:1},resTouro(A,C)]}}},
+ {g:'OPU e laboratório',k:'prevP',n:'Previsão c/ produção',d:'Previsão comparada com os embriões produzidos.',csv:1,
+  f:s=>{const A=acasOf(s.id),C=[N_('VIÁVEIS',viav,40),N_('CULTIV.',cultOf,40),N_('CLIVAGEM',a=>a.cliv??'',42),P_('(%) CLIV.',a=>a.cliv||0,cultOf,42),N_('PREV.',a=>prevOf(a)??'',34),P_('(%) PREV.',a=>prevOf(a)||0,cultOf,42),N_('EMB.',a=>a.emb||0,32),P_('(%) EMB.',a=>a.emb||0,cultOf,42)];
+   return {t:'Previsão de embriões com produção',head:repHeadOpu(s),blocks:[{type:'table',cols:[RC.ord,RC.doa,RC.rgd,RC.raca,RC.touRR,...C],rows:A,tot:1},resTouro(A,C)]}}},
+ {g:'OPU e laboratório',k:'prod',n:'Produção de embriões',d:'D7, D8 e destino dos embriões por doadora, com resumo por touro e central.',csv:1,
+  f:s=>{const A=acasOf(s.id),C=prodCols();return {t:'Produção de embriões',head:repHeadOpu(s),qr:1,blocks:[{type:'table',cols:[RC.ord,RC.doa,RC.rgd,RC.raca,RC.tou,RC.touRgd,...C],rows:A,tot:1},resTouro(A,[C[1],C[2],C[10],C[11]]),resCentral(s,[{h:'TRANSFERIDOS',w:70,a:'r',v:T=>T.length}])]}}},
+ {g:'OPU e laboratório',k:'extr',n:'Extrato OPU',d:'Resumo da OPU em uma página: produção e transferência.',csv:1,
+  f:s=>{const A=acasOf(s.id),E=EMP(),T=tesOfServ(s.id).filter(t=>!t.estoqueId),one=[A];const q=f=>sum(A,f),qT=f=>T.filter(f).length;
+   return {t:'Extrato OPU',head:[[['OPU',String(s.num??'')],['DATA OPU',br(s.data)],['UNIDADE',splitUF(E.cidade||'')[0]]],[['CLIENTE',N.cli(s.clienteId)],['LOCAL',N.loc(s.localId)],['VETERINÁRIO',RP.eqn(s.vetId)]]],blocks:[
+    {type:'table',title:'Produção',cols:[{h:'DOADORAS',w:60,a:'r',v:()=>A.length},{h:'TOUROS',w:50,a:'r',v:()=>new Set(A.map(RP.touL)).size},{h:'VIÁVEIS',w:54,a:'r',v:()=>q(viav)},{h:'TOTAL',w:50,a:'r',v:()=>q(totO)},{h:'CULTIVADOS',w:66,a:'r',v:()=>q(cultOf)},{h:'CLIVAGEM',w:60,a:'r',v:()=>q(a=>a.cliv||0)},{h:'PREVISÃO',w:60,a:'r',v:()=>q(a=>prevOf(a)||0)},{h:'EMBRIÃO',w:54,a:'r',v:()=>q(a=>a.emb||0)},{h:'(%) EMB.',w:54,a:'r',v:()=>RP.pc(q(a=>a.emb||0),q(cultOf))},{h:'CONGELADOS',w:70,a:'r',v:()=>q(a=>congQ(a.id,'DT'))},{h:'VITRIFICADOS',w:72,a:'r',v:()=>q(a=>congQ(a.id,'VT'))},{h:'DESCARTADOS',w:72,a:'r',v:()=>q(a=>a.desc||0)},{h:'NÃO ENV.',w:0,a:'r',v:()=>q(a=>a.naoEnv||0)}],rows:one},
+    {type:'table',title:'Transferência',cols:[{h:'CENTRAL',w:180,v:()=>RP.central(s)||'—'},{h:'T.E.',w:50,a:'r',v:()=>T.length},{h:'PALPADO',w:56,a:'r',v:()=>qT(t=>t.p30)},{h:'P30',w:44,a:'r',v:()=>qT(t=>t.p30==='P')},{h:'(%) P30',w:56,a:'r',v:()=>RP.pc(qT(t=>t.p30==='P'),qT(t=>t.p30))},{h:'PALPADO',w:56,a:'r',v:()=>qT(t=>t.p60)},{h:'P60',w:44,a:'r',v:()=>qT(t=>t.p60==='P')},{h:'(%) P60',w:56,a:'r',v:()=>RP.pc(qT(t=>t.p60==='P'),qT(t=>t.p60))},{h:'MACHO',w:50,a:'r',v:()=>qT(t=>t.sexo==='M')},{h:'FÊMEA',w:50,a:'r',v:()=>qT(t=>t.sexo==='F')},{h:'ABS.',w:0,a:'r',v:()=>qT(t=>t.p60==='A')}],rows:T.length?[T]:[]}]}}},
+ {g:'OPU e laboratório',k:'geral',n:'Geral',d:'Produção completa e todas as transferências, agrupadas por doadora.',csv:1,f:s=>repGeral(s)},
+ {g:'Envase e congelamento',k:'envase',n:'Envase à distância',d:'Ficha para o envase dos embriões enviados a campo.',port:1,
+  f:s=>{const A=acasOf(s.id),p=s.piv||{};return {t:'Embriões à distância',head:[[['CLIENTE',N.cli(s.clienteId)],['DATA OPU',br(s.data)]],[['LOCAL TE',N.loc(s.localId)],['DATA TE',br(etapa(s,'d7'))]],[['TÉCNICO ENVASE',RP.tecEnv(s)],['FORMA ENVIO',p.envio||'']],[['HORÁRIO ENTREGA',p.horaEntrega||''],['VETERINÁRIO',RP.eqn(s.vetId)]]],blocks:[
+   {type:'table',grid:1,rowH:20,cols:[{h:'Nº TUBO',w:34,v:a=>a.tubo||''},{h:'COR TUBO',w:38,v:a=>a.corTubo||''},{h:'DOADORA',w:80,v:a=>N.doaN(a.doadoraId)},{h:'RGD',w:46,v:a=>RP.doa(a).rgd||''},{h:'RAÇA',w:42,v:a=>RP.doa(a).raca||''},{h:'TOURO',w:86,v:a=>RP.touL(a)},N_('CLIVADOS',a=>a.cliv??'',40),N_('EMB. PREVISÃO',a=>prevOf(a)??'',44),N_('ESTRUT. ENVIADAS',a=>a.estrut??'',44),N_('EMB. TE',a=>teFresh(a.id),36),N_('EMB. DESCARTE',a=>(a.desc||0)+(a.naoEnv||0),0)],rows:A,tot:1},
+   {type:'box',title:'Informações adicionais',h:70}]}}},
+ {g:'Envase e congelamento',k:'raque',n:'Ficha de raqueamento',d:'Ficha dos lotes congelados para identificar raques.',port:1,
+  f:s=>{const L=DB.estoque.filter(e=>acasOf(s.id).some(a=>a.id===e.acasId)),dt=L.map(e=>e.data).filter(Boolean).sort()[0]||'';
+   return {t:'Ficha de raqueamento FIV',head:[[['CLIENTE',N.cli(s.clienteId)],['DATA OPU',br(s.data)]],[['LOCAL DE OPU',N.loc(s.localId)],['DATA CONGELAMENTO',dt?br(dt):'']],[['RESP. CONGELAMENTO',RP.tecEnv(s)],['','']]],blocks:[
+    {type:'table',grid:1,rowH:20,cols:[{h:'RGD - DOADORA',w:170,v:e=>{const g=estGen(e),d=get('doadoras',g.doadoraId)||{};return [d.rgd,d.nome].filter(Boolean).join(' - ')}},{h:'RGD - TOURO',w:150,v:e=>{const t=get('touros',estGen(e).touroId)||{};return [t.rgd,t.nome].filter(Boolean).join(' - ')}},{h:'EMBRIÕES',w:60,a:'r',v:e=>e.qtd,t:1},{h:'NÚMERO E TAM. RAKS',w:0,v:e=>[e.tipo,e.cls,e.raque].filter(Boolean).join(' · ')}],rows:L,tot:1,empty:'Nenhum embrião congelado neste serviço.'},
+    {type:'line',t:'Entrega dia: ____/____/________'}]}}},
+ {g:'Envase e congelamento',k:'dt',n:'Congelamento DT',d:'Protocolo de congelamento direct transfer, com grade para as palhetas.',opts:[['tot','Mostrar total de embriões',[['N','Não'],['S','Sim']]],['cor','Mostrar cor do lacrador',[['S','Sim'],['N','Não']]]],f:(s,o)=>repCong(s,o,'DT')},
+ {g:'Envase e congelamento',k:'vt',n:'Congelamento VT',d:'Protocolo de vitrificação, com grade para as palhetas.',opts:[['tot','Mostrar total de embriões',[['N','Não'],['S','Sim']]],['cor','Mostrar cor do lacrador',[['S','Sim'],['N','Não']]]],f:(s,o)=>repCong(s,o,'VT')},
+ {g:'Transferência',k:'lte',n:'Relação de transferência',d:'Uma linha por receptora, com a classe do embrião e colunas para anotar no campo.',pdfOnly:0,csv:1,te:1,
+  opts:[['num','Numeração dos embriões',[['P','Crescente (padrão)'],['R','Reinicia por acasalamento'],['O','Campo ordem'],['S','Sequencial (ordem de lançamento)']]],['col','Colunas',[['P','Padrão (P30, P60, SX)'],['L','Lacrador']]],['dia','Dia do embrião',[['T','D7 e D8'],['D7','Só D7'],['D8','Só D8']]]],f:(s,o)=>({lte:{ord:'acas',last:'obs',num:o.num,col:o.col,dia:o.dia}})},
+ {g:'Transferência',k:'lteP',n:'Lista por receptora c/ parto',d:'Ordenada pela receptora, com a previsão de parto.',csv:1,te:1,
+  opts:[['p30','P30 confirmada',[['N','Não'],['S','Sim'],['P','Sim + não palpadas']]],['p60','P60 confirmada',[['N','Não'],['S','Sim'],['P','Sim + não palpadas']]]],f:(s,o)=>({lte:{ord:'rec',last:'parto',p30:o.p30,p60:o.p60}})},
+ {g:'Transferência',k:'lteO',n:'Lista por receptora c/ obs.',d:'Ordenada pela receptora, com observações.',csv:1,te:1,f:()=>({lte:{ord:'rec',last:'obs'}})},
+ {g:'Transferência',k:'com',n:'Doadoras para comunicação',d:'Oócitos e destino dos embriões de cada doadora, para a comunicação à associação.',csv:1,
+  opts:[['sit','Situação',[['T','Todas'],['A','Em aberto (sem CDC-FIV)'],['C','Comunicadas']]]],f:(s,o)=>{const A=acasOf(s.id);return {t:'Relação para comunicação',head:[[['CLIENTE',N.cli(s.clienteId)],['DATA OPU',br(s.data)],['DATA TE',br(etapa(s,'d7'))]]],blocks:[{type:'table',cols:[
+   {h:'SEQ.',w:24,a:'c',v:(a,i)=>String(i+1)},{h:'DOADORA',w:96,v:a=>N.doaN(a.doadoraId)},{h:'RGD',w:50,v:a=>RP.doa(a).rgd||''},{h:'TOURO',w:110,v:a=>RP.touL(a)},{h:'RGD',w:62,v:a=>RP.tou(a).rgd||''},
+   N_('OÓC. TOT.',totO,38),N_('VIÁV.',viav,28),N_('CUL.',cultOf,28),N_('PER.',a=>Math.max(0,totO(a)-cultOf(a)),28),N_('N.ENV.',a=>a.naoEnv||0,30),N_('DT',a=>congQ(a.id,'DT'),24),N_('VT',a=>congQ(a.id,'VT'),24),N_('DESC.',a=>a.desc||0,28),N_('TE',a=>teFresh(a.id),24),N_('EMB.',a=>a.emb||0,28),N_('P60',pr60,26),{h:'CDC-FIV',w:56,v:a=>a.cdc||''},{h:'MOTIVO NÃO COMUNICAÇÃO',w:0,v:a=>a.motivoCom||''}],rows:A.filter(a=>o.sit==='A'?!a.cdc:o.sit==='C'?!!a.cdc:true),tot:1,empty:'Nenhuma doadora nesta situação.'}]}}},
+ {g:'Diagnóstico',k:'sexD',n:'Receptoras sexadas por doadora',d:'Receptoras com sexagem, agrupadas pela doadora.',csv:1,port:1,f:s=>repRecs(s,'sex','doa')},
+ {g:'Diagnóstico',k:'sexR',n:'Receptoras sexadas por receptora',d:'Receptoras com sexagem, pela ordem da receptora.',csv:1,port:1,f:s=>repRecs(s,'sex','rec')},
+ {g:'Diagnóstico',k:'preD',n:'Receptoras prenhas por doadora',d:'Receptoras prenhes no P30, agrupadas pela doadora.',csv:1,port:1,f:s=>repRecs(s,'p30','doa')},
+ {g:'Diagnóstico',k:'diag',n:'Diagnóstico',d:'Embriões, transferências e prenhez P30 por doadora.',csv:1,
+  f:s=>{const A=acasOf(s.id),C=[N_('VIÁV.',viav,30),N_('CULT.',cultOf,30),N_('EMB.',a=>a.emb||0,30),P_('%EMB',a=>a.emb||0,cultOf,38),{h:'CENTRAL TE',w:96,v:()=>RP.central(s)},N_('TE',a=>fresh(a).length,26),N_('PALP.',palp30,30),N_('P30',pr30,28),P_('(%)P30',pr30,palp30,0)];
+   return {t:'Produção de embriões · Diagnóstico',head:repHeadOpu(s),blocks:[{type:'table',cols:[RC.ord,RC.doa,RC.rgd,RC.raca,RC.tou,RC.touRgd,RC.touRaca,...C],rows:A,tot:1},
+    resCentral(s,[{h:'TE',w:50,a:'r',v:T=>T.length},{h:'PALP.',w:50,a:'r',v:T=>T.filter(t=>t.p30).length},{h:'PRENHEZ',w:60,a:'r',v:T=>T.filter(t=>t.p30==='P').length},{h:'(%) PRENHEZ',w:70,a:'r',v:T=>RP.pc(T.filter(t=>t.p30==='P').length,T.filter(t=>t.p30).length)}])]}}},
+ {g:'Diagnóstico',k:'sexg',n:'Sexagem',d:'Prenhez P30 e P60, machos, fêmeas e absorções por doadora.',csv:1,
+  f:s=>{const A=acasOf(s.id),C=[N_('CULT.',cultOf,28),N_('EMB.',a=>a.emb||0,28),P_('%EMB',a=>a.emb||0,cultOf,34),{h:'CENTRAL TE',w:84,v:()=>RP.central(s)},N_('TE',a=>fresh(a).length,22),N_('PALP.',palp30,28),N_('P30',pr30,24),P_('(%)P30',pr30,palp30,36),N_('PALP.',palp60,28),N_('P60',pr60,24),P_('(%)P60',pr60,palp60,36),N_('M.',sxM,20),N_('F.',sxF,20),N_('ABS.',abs,0)];
+   const T6=T=>({p:T.filter(t=>t.p30).length,q:T.filter(t=>t.p30==='P').length,p6:T.filter(t=>t.p60).length,q6:T.filter(t=>t.p60==='P').length});
+   return {t:'Produção de embriões · Sexagem',head:repHeadOpu(s),blocks:[{type:'table',cols:[RC.ord,RC.doa,RC.rgd,RC.raca,RC.tou,RC.touRgd,...C],rows:A,tot:1},
+    resCentral(s,[{h:'TE',w:40,a:'r',v:T=>T.length},{h:'PALP.',w:40,a:'r',v:T=>T6(T).p},{h:'P30',w:36,a:'r',v:T=>T6(T).q},{h:'(%)P30',w:44,a:'r',v:T=>RP.pc(T6(T).q,T6(T).p)},{h:'PALP.',w:40,a:'r',v:T=>T6(T).p6},{h:'P60',w:36,a:'r',v:T=>T6(T).q6},{h:'(%)P60',w:44,a:'r',v:T=>RP.pc(T6(T).q6,T6(T).p6)},{h:'M.',w:30,a:'r',v:T=>T.filter(t=>t.sexo==='M').length},{h:'F.',w:30,a:'r',v:T=>T.filter(t=>t.sexo==='F').length},{h:'ABS.',w:34,a:'r',v:T=>T.filter(t=>t.p60==='A').length}])]}}}];
+function prodCols(){return [N_('TOTAL',totO,30),N_('VIÁV.',viav,30),N_('CULT.',cultOf,30),N_('D7',a=>e7Of(a)??'',24),N_('D8',a=>e8Of(a)??'',24),N_('TE',a=>teFresh(a.id),22),N_('N.ENV',a=>a.naoEnv||0,30),N_('CONG.',a=>congQ(a.id,'DT'),30),N_('VITRIF.',a=>congQ(a.id,'VT'),34),N_('DESC.',a=>a.desc||0,30),N_('EMB.',a=>a.emb||0,30),P_('%EMB.',a=>a.emb||0,cultOf,36)]}
+function repGeral(s){const A=acasOf(s.id),C=prodCols(),T=tesOfServ(s.id);
+ const st=L=>{const p=L.filter(t=>t.p30==='P').length,x=L.filter(t=>t.sexo).length;return [['Nº transferidos',L.length],['Nº prenhez',p],['(%) prenhez',RP.pc(p,L.filter(t=>t.p30).length)],['Nº sexagem',x],['(%) sexagem',RP.pc(x,L.filter(t=>t.p60).length)],['Nº fêmea',L.filter(t=>t.sexo==='F').length],['Nº macho',L.filter(t=>t.sexo==='M').length],['Nº absorção',L.filter(t=>t.p60==='A').length]]};
+ const gcols=[{h:'ORD.',w:26,a:'c',v:r=>String(r.i+1)},{h:'DOADORA',w:110,v:r=>N.doaN(teGen(r.t).doadoraId)},{h:'TOURO',w:130,v:r=>N.tou(teGen(r.t).touroId)},{h:'CLASSE',w:44,a:'c',v:r=>teCls(r.t)},{h:'TIPO',w:34,a:'c',v:r=>teDia(r.t)||(r.t.estoqueId?get('estoque',r.t.estoqueId)?.tipo||'':'')},{h:'GRAU',w:34,a:'c',v:r=>r.t.grau||''},{h:'RECEPTORA',w:70,v:r=>N.rec(r.t.receptoraId)},{h:'OVA',w:30,a:'c',v:r=>teOva(r.t)},{h:'CENTRAL',w:110,v:()=>RP.central(s)},{h:'P30',w:30,a:'c',v:r=>r.t.p30||''},{h:'P60',w:30,a:'c',v:r=>r.t.p60||''},{h:'SEXO',w:34,a:'c',v:r=>r.t.sexo||''},{h:'PREV. PARTO',w:0,v:r=>r.t.p30==='P'&&r.t.p60!=='A'?br(addD(r.t.data,276)):''}];
+ const byA=[];A.forEach(a=>{const L=T.filter(t=>t.acasId===a.id);if(L.length)byA.push(L)});const outros=T.filter(t=>!A.some(a=>a.id===t.acasId));if(outros.length)byA.push(outros);
+ let i=0;const blocks=[{type:'table',cols:[RC.ord,RC.doa,RC.rgd,RC.raca,RC.tou,RC.touRgd,...C],rows:A,tot:1},resTouro(A,[C[1],C[2],C[10],C[11]]),resCentral(s,[{h:'TRANSFERIDOS',w:70,a:'r',v:T=>T.length}])];
+ byA.forEach((L,j)=>{blocks.push({type:'table',title:j?'':'Transferência',newPage:j===0,cols:gcols,rows:L.map(t=>({t,i:i++}))});blocks.push({type:'kv',items:st(L),n:8})});
+ if(byA.length)blocks.push({type:'kv',title:'Total geral',items:st(T),n:8});
+ return {t:'Produção de embriões · Geral',head:repHeadOpu(s),qr:1,blocks}}
+function repCong(s,o,tipo){const A=acasOf(s.id),L=a=>RP.lots(a,tipo),dt=DB.estoque.filter(e=>e.tipo===tipo&&A.some(a=>a.id===e.acasId)).map(e=>e.data).filter(Boolean).sort()[0];const k=tipo==='DT'?'DT':'VIT';
+ const cols=[{h:'DOADORA',w:96,v:a=>N.doaN(a.doadoraId)},RC.rgd,RC.raca,{h:'TOURO',w:110,v:a=>RP.touL(a)},RC.touRgd,RC.touRaca,...[0,1,2].map(i=>({h:k+' '+(i+1),w:40,a:'r',v:a=>L(a)[i]?.qtd??''})),
+  ...(o.tot==='S'?[{h:'TOTAL',w:40,a:'r',v:a=>sum(L(a),e=>e.qtd)||'',t:R=>sum(R,a=>sum(L(a),e=>e.qtd))}]:[]),...(o.cor!=='N'?[{h:'COR DO LACRADOR',w:66,v:a=>[...new Set(L(a).map(e=>e.lacrador).filter(Boolean))].join(', ')}]:[]),
+  {h:'ID. RAQUE',w:70,v:a=>[...new Set(L(a).map(e=>e.raque).filter(Boolean))].join(', ')},{h:'BOT. / CAN.',w:0,v:a=>[...new Set(L(a).map(e=>[e.botijao,e.caneco].filter(Boolean).join(' / ')).filter(Boolean))].join(', ')}];
+ return {t:tipo==='DT'?'Protocolo de congelamento direct transfer (DT)':'Protocolo de vitrificação de embriões',head:[[['CLIENTE',N.cli(s.clienteId)],['TÉCNICO',RP.tecEnv(s)]],[['DATA OPU',br(s.data)],['AUXILIAR',RP.auxEnv(s)]],[['DATA CONGELAMENTO',br(dt||etapa(s,'d7'))],['','']]],blocks:[
+  {type:'table',grid:1,rowH:18,cols,rows:A,tot:o.tot==='S'?1:0},{type:'palhetas',k},...(tipo==='DT'?[{type:'line',t:'Embriões provisoriamente armazenados no BOT: ______   CAN: ______   ID. RAQUE: ____________________'}]:[])]}}
+function repRecs(s,modo,ord){const T=tesOfServ(s.id).filter(t=>modo==='sex'?t.sexo:(t.p30==='P'||t.p30==='R'));
+ const key=t=>modo==='sex'||ord==='doa'?N.doaN(teGen(t).doadoraId):'';const R=T.slice().sort((a,b)=>ord==='rec'?String(N.rec(a.receptoraId)).localeCompare(String(N.rec(b.receptoraId)),'pt-BR',{numeric:true}):key(a).localeCompare(key(b),'pt-BR',{numeric:true})||String(N.rec(a.receptoraId)).localeCompare(String(N.rec(b.receptoraId)),'pt-BR',{numeric:true}));
+ return {t:modo==='sex'?'Relação de receptoras sexadas':'Relação de receptoras prenhas',head:[[['CLIENTE',N.cli(s.clienteId)],['DATA OPU',br(s.data)]],[['LOCAL',N.loc(s.localId)],['DATA BASE TE',br(etapa(s,'d7'))]],[['RESP. OPU',RP.eqn(s.vetId)],['PREVISÃO PARTO',br(addD(etapa(s,'d7'),276))]],[['RESP. TE',RP.respTE(s)],['','']]],blocks:[
+  {type:'table',cols:[{h:'SEQ.',w:26,a:'c',v:(t,i)=>String(i+1)},{h:'DOADORA',w:96,v:t=>N.doaN(teGen(t).doadoraId)},{h:'RGD',w:52,v:t=>get('doadoras',teGen(t).doadoraId)?.rgd||''},{h:'TOURO',w:110,v:t=>N.tou(teGen(t).touroId)},{h:'RGD',w:60,v:t=>get('touros',teGen(t).touroId)?.rgd||''},{h:'RECEPTORA',w:64,v:t=>N.rec(t.receptoraId)},{h:'CLASSE',w:40,a:'c',v:t=>teCls(t)},
+   ...(modo==='sex'?[{h:'P60',w:30,a:'c',v:t=>t.p60||''},{h:'SX',w:0,a:'c',v:t=>t.sexo||''}]:[{h:'P30',w:0,a:'c',v:t=>t.p30==='R'?'P (*)':t.p30}])],rows:R,empty:modo==='sex'?'Nenhuma receptora sexada neste serviço.':'Nenhuma receptora prenhe neste serviço.'},
+  {type:'line',t:'(*) -> Retoque',small:1}]}}
+
+// ---- desenho do PDF a partir da descrição
+async function repPdf(s,spec,port){const cfg=DB.config,E=EMP(),cor=corRel(),d=Pdf(!!port),L=20,RR=d.W-20,LIM=d.H-30;const logo=logoOk()?await logoJpeg(cfg.logo):null;let y=0;
+ const top=()=>{d.page();if(logo){const bw=110,bh=42,k=Math.min(bw/logo.w,bh/logo.h);d.image(logo,L,12+(bh-logo.h*k)/2,logo.w*k,logo.h*k)}
+  d.text(d.W/2,26,E.razao||cfg.lab||'Lab FIV',{size:10,align:'c',max:d.W-320});d.text(d.W/2,44,spec.t.toUpperCase(),{size:11.5,bold:1,align:'c',max:d.W-300});
+  d.text(RR,22,'Emissão: '+br(today()),{size:8,align:'r'});if(E.mapa)d.text(RR,46,'REG. MAPA '+E.mapa,{size:7.5,align:'r'});d.line(L,56,RR,56,{w:1.2,color:cor});y=56;
+  if(spec.head){const n=Math.max(...spec.head.map(r=>r.length)),cw=(RR-L)/n;y+=4;spec.head.forEach(r=>{y+=11;r.forEach(([l,v],j)=>{if(!l)return;const x=L+2+j*cw;d.text(x,y,l+':',{size:6.8,color:'#555555'});d.text(x+tw(pdfTxt(l+':'),6.8)+4,y,v||'',{size:7.6,bold:1,max:cw-tw(pdfTxt(l+':'),6.8)-10})})});y+=6;d.line(L,y,RR,y,{w:.5,color:cor})}
+  y+=8};
+ top();
+ for(const b of spec.blocks){
+  if(b.newPage&&y>140)top();
+  if(b.title){if(y+40>LIM)top();d.text(L+2,y+10,b.title,{bold:1,size:9});y+=16}
+  if(b.type==='table'){const C=b.cols.map(c=>Object.assign({},c));let x=L;const free=RR-L-sum(C,c=>c.w||0);C.forEach(c=>{c.x=x;c.W=c.w||Math.max(30,free/Math.max(1,C.filter(k=>!k.w).length));x+=c.W});
+   const cell=(c,yy,t,o={})=>{t=t==null?'':String(t);if(c.a==='r')d.text(c.x+c.W-3,yy,t,Object.assign({align:'r',max:c.W-4},o));else if(c.a==='c')d.text(c.x+c.W/2,yy,t,Object.assign({align:'c',max:c.W-2},o));else d.text(c.x+3,yy,t,Object.assign({max:c.W-5},o))};
+   const hdr=()=>{const two=C.some(c=>tw(pdfTxt(c.h),6.6,1)>c.W-4);const H=two?18:13;d.rect(L,y,RR-L,H,tint(cor,.16));C.forEach(c=>{if(!two||tw(pdfTxt(c.h),6.6,1)<=c.W-4){cell(c,y+(two?11:9),c.h,{bold:1,size:6.6})}else{const w=c.h.split(' ');let a='',bb='';w.forEach(p=>{if(!bb&&tw(pdfTxt((a?a+' ':'')+p),6.6,1)<=c.W-4)a=(a?a+' ':'')+p;else bb=(bb?bb+' ':'')+p});cell(c,y+8,a,{bold:1,size:6.6});cell(c,y+15,bb,{bold:1,size:6.6})}});y+=H};
+   if(y+30>LIM)top();hdr();
+   if(!b.rows.length){d.text(L+4,y+11,b.empty||'Sem dados para este relatório.',{size:7.5,color:'#666666'});y+=18}
+   b.rows.forEach((r,i)=>{const two=C.some(c=>c.v2&&c.v2(r,i));const H=b.rowH||(two?19:13);if(y+H>LIM){top();if(b.title)d.text(L+2,y+10,b.title+' (continuação)',{bold:1,size:9}),y+=16;hdr()}
+    if(i%2&&!b.grid)d.rect(L,y,RR-L,H,'#f3f3f3');C.forEach(c=>{cell(c,y+9,c.v(r,i),{size:7});if(c.v2){const t=c.v2(r,i);if(t)cell(c,y+16,t,{size:6,color:'#555555'})}});
+    if(b.grid){C.forEach(c=>d.line(c.x,y,c.x,y+H,{w:.4,color:'#999999'}));d.line(RR,y,RR,y+H,{w:.4,color:'#999999'});d.line(L,y+H,RR,y+H,{w:.4,color:'#999999'})}else d.line(L,y+H,RR,y+H,{w:.3,color:'#dddddd'});y+=H});
+   if(b.tot&&b.rows.length){if(y+16>LIM)top();d.line(L,y,RR,y,{w:.8,color:cor});const tv=typeof b.tot==='function'?b.tot(b.rows):null;
+    C.forEach((c,j)=>{const v=tv?(j===0?'':tv[j-1]):c.t===1?sum(b.rows,(r)=>Number(c.v(r))||0):typeof c.t==='function'?c.t(b.rows):'';if(v!==''&&v!=null)cell(c,y+10,v,{bold:1,size:7.2})});cell(C[0].a?C[1]:C[0],y+10,'TOTAIS',{bold:1,size:7.2});y+=16}
+   y+=8}
+  else if(b.type==='kv'){const n=b.n||5,cw=(RR-L)/Math.min(n,4),rows=Math.ceil(b.items.length/Math.min(n,4));if(y+rows*12+6>LIM)top();
+   b.items.forEach(([l,v],j)=>{const r=Math.floor(j/Math.min(n,4)),c=j%Math.min(n,4),xx=L+2+c*cw,yy=y+9+r*12;d.text(xx,yy,l+':',{size:7.5,color:'#333333'});d.text(xx+cw-14,yy,String(v),{size:7.5,bold:1,align:'r'})});y+=rows*12+10}
+  else if(b.type==='box'){if(y+b.h+6>LIM)top();d.line(L,y,RR,y,{w:.5,color:'#999999'});d.line(L,y+b.h,RR,y+b.h,{w:.5,color:'#999999'});d.line(L,y,L,y+b.h,{w:.5,color:'#999999'});d.line(RR,y,RR,y+b.h,{w:.5,color:'#999999'});y+=b.h+10}
+  else if(b.type==='line'){if(y+18>LIM)top();d.text(L+2,y+10,b.t,{size:b.small?7:8.5,color:b.small?'#555555':'#000000'});y+=18}
+  else if(b.type==='palhetas'){const bw=22,blk=6*bw+12,H=16;if(y+4*H+20>LIM)top();d.text(L+2,y+10,'Palhetas',{bold:1,size:8.5});y+=16;
+   for(let g=0;g<3;g++){const x0=L+70+g*blk;['1','2','3','4','5','N.EMB'].forEach((t,i)=>d.text(x0+i*bw+bw/2,y+10,t,{size:7,align:'c',bold:1}))}y+=H;
+   for(let r=0;r<3;r++){d.text(L+4,y+11,b.k+' '+(r+1),{size:8,bold:1});for(let g=0;g<3;g++){const x0=L+70+g*blk;for(let i=0;i<6;i++){d.line(x0+i*bw,y,x0+i*bw+bw,y,{w:.4,color:'#999999'});d.line(x0+i*bw,y+H,x0+i*bw+bw,y+H,{w:.4,color:'#999999'});d.line(x0+i*bw,y,x0+i*bw,y+H,{w:.4,color:'#999999'})}d.line(x0+6*bw,y,x0+6*bw,y+H,{w:.4,color:'#999999'})}y+=H}
+   d.text(L+4,y+11,'TOTAL',{size:8,bold:1});y+=22}}
+ // painel público do serviço (só se o link já estiver ativo)
+ const pl=spec.qr?pubLink(pubOn(s.id)):'';if(pl){if(y+70>LIM)top();const {n,dark}=qrM(pl),sz=60,m=sz/(n+8),qx=L+2,qy=y;for(let rr=0;rr<n;rr++){let cc=0;while(cc<n){if(!dark(rr,cc)){cc++;continue}let e=cc;while(e<n&&dark(rr,e))e++;d.rect(qx+(cc+4)*m,qy+(rr+4)*m,(e-cc)*m+.02,m+.02,'#000000');cc=e}}
+  d.text(qx+sz+8,qy+20,'Dashboard do serviço',{bold:1,size:8.5});d.text(qx+sz+8,qy+32,'Aponte a câmera do celular para ver os resultados atualizados.',{size:7,color:'#333333'});d.text(qx+sz+8,qy+43,pl,{size:6.3,color:'#555555'});y+=70}
+ const nP=d.pages.length,em=new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),rod=[E.razao,E.endereco,E.cidade,E.telefone?'Fone: '+E.telefone:''].filter(Boolean).join(' · ');
+ for(let i=0;i<nP;i++){d.go(i);d.text(RR,34,'Página: '+(i+1)+' de '+nP,{size:8,align:'r'});if(rod)d.text(d.W/2,d.H-18,rod,{size:6.5,align:'c',color:'#555555',max:d.W-80});d.text(L,d.H-8,'Gerado pelo Lab FIV em '+em,{size:6,color:'#888888'})}
+ return {blob:d.blob(spec.t+' '+seq(s)),pages:nP}}
+// ---- planilha (CSV para Excel) a partir da mesma descrição
+function repCsv(s,spec){const out=[[spec.t],[seq(s)+' · '+N.cli(s.clienteId)+' · '+br(s.data)],[]];
+ (spec.head||[]).forEach(r=>out.push(r.filter(([l])=>l).flatMap(([l,v])=>[l,v])));out.push([]);
+ spec.blocks.forEach(b=>{if(b.title)out.push([b.title]);if(b.type==='table'){out.push(b.cols.map(c=>c.h));b.rows.forEach((r,i)=>out.push(b.cols.map(c=>{const v=c.v(r,i),v2=c.v2?c.v2(r,i):'';return v2?v+' ('+v2+')':v})));
+   if(b.tot&&b.rows.length){const tv=typeof b.tot==='function'?b.tot(b.rows):null;out.push(b.cols.map((c,j)=>tv?(j===0?'TOTAIS':tv[j-1]):j===0?'TOTAIS':c.t===1?sum(b.rows,r=>Number(c.v(r))||0):typeof c.t==='function'?c.t(b.rows):''))}out.push([])}
+  else if(b.type==='kv'){out.push(b.items.flatMap(([l,v])=>[l,v]));out.push([])}});
+ return '﻿'+out.map(r=>r.map(csvq).join(';')).join('\r\n')}
+const repFile=(s,rp,ext)=>{const c=(N.cli(s.clienteId).normalize('NFD').replace(/[^A-Za-z0-9 ]/g,'').trim().split(/\s+/).slice(0,2).join('_'))||'Cliente';
+ return rp.n.normalize('NFD').replace(/[^A-Za-z0-9 ]/g,'').trim().replace(/\s+/g,'_')+'_'+c+'_'+String(s.num??'').padStart(4,'0')+'.'+ext};
+function repOpts(rp){const o={};(rp.opts||[]).forEach(([k,,op])=>{o[k]=document.getElementById('ro_'+rp.k+'_'+k)?.value||op[0][0]});return o}
+async function repGerar(sid,k,fmt){const s=get('servicos',sid),rp=REPS.find(r=>r.k===k);if(!s||!rp)return;const o=repOpts(rp);
+ if(rp.te&&!tesOfServ(s.id).length){toast('Ainda não há transferências neste serviço');return}
+ let spec;try{spec=rp.f(s,o)}catch(e){console.error(e);toast('Não consegui montar o relatório');return}
+ if(spec.lte){if(fmt==='csv'){const name=repFile(s,rp,'csv');download(name,lteCsv(s,spec.lte),'text/csv;charset=utf-8');toast('Planilha baixada: '+name);return}
+  let x;try{x=await relTEBlob(s,spec.lte)}catch(e){console.error(e);toast('Não consegui gerar o PDF');return}x.name=repFile(s,rp,'pdf');
+  pdfShow(x,rp.n+' pronta',[['Serviço',seq(s)+' · '+N.cli(s.clienteId)],['Receptoras',x.n],['Arquivo',x.name],['Páginas',x.pages]]);return}
+ if(fmt==='csv'){if(inFrame){toast('Para baixar a planilha, use o app publicado (GitHub Pages).');return}const name=repFile(s,rp,'csv');download(name,repCsv(s,spec),'text/csv;charset=utf-8');toast('Planilha baixada: '+name);return}
+ let x;try{x=await repPdf(s,spec,rp.port)}catch(e){console.error(e);toast('Não consegui gerar o PDF');return}x.name=repFile(s,rp,'pdf');
+ pdfShow(x,rp.n+' pronto',[['Serviço',seq(s)+' · '+N.cli(s.clienteId)],['Arquivo',x.name],['Páginas',x.pages]])}
+// ---- aba Relatórios do serviço
+function repTab(s){const G=[...new Set(REPS.map(r=>r.g))],nT=tesOfServ(s.id).length;
+ return G.map(g=>card(g,null,'',`<div class="rlist">${REPS.filter(r=>r.g===g).map(r=>{const off=r.te&&!nT;
+  return `<div class="rrow"><div class="rtx"><b>${esc(r.n)}</b><span>${esc(r.d)}${off?' <i>Sem transferências ainda.</i>':''}</span>${(r.opts||[]).length?`<div class="ropts">${r.opts.map(([k,l,op])=>`<label>${esc(l)}<select class="inp" id="ro_${r.k}_${k}">${op.map(([v,t])=>`<option value="${v}">${esc(t)}</option>`).join('')}</select></label>`).join('')}</div>`:''}</div>
+   <div class="racts">${btn('PDF','repPdf',s.id+':'+r.k,off?'':'em',IC.dl)}${r.csv?btn('Planilha','repCsv',s.id+':'+r.k,''):''}</div></div>`}).join('')}</div>`)).join('')}
 // ---------------- eventos ----------------
 document.addEventListener('click',e=>{
  if(e.target.id==='dlg2'){qdClose();return}
@@ -1499,7 +1921,10 @@ window.addEventListener('hashchange',route);
 
 (async()=>{
 await storeInit();
-if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__lab={DB:()=>DB,out:()=>CL.out,idb:()=>USE_IDB};
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__lab={DB:()=>DB,out:()=>CL.out,idb:()=>USE_IDB,get,
+ // testes: texto de um relatório (planilha) e da relação de transferência (PDF), sem baixar arquivo
+ rep:(sid,k,o)=>{const s=get('servicos',sid),rp=REPS.find(r=>r.k===k),sp=rp.f(s,Object.assign(repOpts(rp),o||{}));return sp.lte?lteCsv(s,sp.lte):repCsv(s,sp)},
+ relTE:async(sid,o)=>(await relTEBlob(get('servicos',sid),o||{})).blob.text()};
 if(LS.get('labfiv.verSync','')!==APP_VER){CL.cur=0;LS.set('labfiv.cursor',0);LS.set('labfiv.verSync',APP_VER)}
 if(DB.meta?.exemplo&&!linked()){DB=empty();saveLocal()}
 if(/Demonstra/.test(DB.config.lab||''))DB.config.lab='Lab FIV';

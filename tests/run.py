@@ -48,7 +48,7 @@ def esperar_porta(p, seg=20):
 def normalizar(txt):
     """Troca o que muda de uma rodada para outra (horas, tempos, códigos
     sorteados) por marcadores fixos, para comparar só o que importa."""
-    txt = re.sub(r'_[a-z0-9]{12,}_', '_<ID>_', txt)
+    txt = re.sub(r'_(?=[a-z0-9]*[0-9])[a-z0-9]{12,}_', '_<ID>_', txt)
     txt = re.sub(r'\b\d{1,2}:\d{2}(:\d{2})?\b', '<HORA>', txt)
     txt = re.sub(r'\bt\+\d+s\b', 't+<N>s', txt)
     txt = re.sub(r'(k=|/pub/|/campo/|fotos/)[A-Za-z0-9_-]{8,}', r'\1<CODIGO>', txt)

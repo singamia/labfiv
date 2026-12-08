@@ -1,0 +1,21 @@
+ac1 antes: 5 | BX 2 · BL 2 · Não env. 1 | 0 | 0 | 0 |  | 1 | 4
+campos de classe: ['BX · blastocisto expandido (2)', 'BL · blastocisto (2)']
+toast: 2 embriões congelados em 2 lotes (um por classe)
+lotes: ['BX:1:B1', 'BL:1:B1']
+BX demais: Só há 1 embrião(ões) BX disponível(is).
+origem: Fresco · Nº 0001 · Estrela × Atlas FIV — 2 disp. (BX 1 · BL 1)
+abriu: Embrião e receptora | Estrela × Atlas FIV Nº 0001 · sobram: BX 1 · BL 1
+BX esgotado para a 2ª: True
+toast: Dados das receptoras salvos
+TEs ac1: ['BX', 'BL']
+auto: 1 transferência registrada · classe BL | diálogo aberto: False
+botão: Dados das receptoras (1 sem classe)
+coluna classe: ['1001=—', '1002=—', '1003=—', '1004=—', '1005=—', '1006=—', '1007=—', '1008=—', '1009=—', '1010=—', '1011=—', '1012=—', '1013=—', '501=BX', '502=BL', '601=BL', '900=definir']
+depois: Dados das receptoras salvos | botão: Dados das receptoras
+detalhe: ['Classe do embrião', 'Tipo · grau', 'Ovário · CL', 'Editar dados']
+reclassificar: Já há 2 embrião(ões) BX deste acasalamento transferido(s) ou congelado(s), e a classificação deixa 1. Ajuste a classe desses destinos antes.
+estoque: ['Doadora × touro', 'Cliente', 'Tipo', 'Classe']
+origem estoque: Vitrificado BX · Estrela × Atlas FIV · B1 — 1 disp.
+TE do estoque: ['BX'] | diálogo aberto: False
+disponível ac1/ac2: [0, 1]
+ERR []

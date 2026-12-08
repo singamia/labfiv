@@ -1,0 +1,24 @@
+previsão antiga (D6): 5
+previsão salva: [4, False]
+previsão demais: Previsão maior que cultivados · Estrela
+envase: Bruna Lopes / Caio Ferreira
+seções: ['Classificação dos oócitos', 'Envase à distância', 'Comunicação à associação']
+acas salvo: ['7', 'Azul', 6, 'CDC-0042']
+diálogo: Embrião e receptora | receptoras: 13
+campos: ['Classe=', 'Tipo=D7', 'Grau=', 'Ovário=', 'CL=', 'Observação=']
+toast: Dados das receptoras salvos
+TE salva: ['BX', 'D8', 'II', 'E', '3', 'CIDR dentro']
+detalhe: ['Classe do embrião', 'Tipo · grau', 'Ovário · CL', 'Observação']
+cabeçalho OPU: ['"CLIENTE";"Agropecuária Santa Clara";"OPU / PROC.";"1 / 128";"DATA OPU";"20/06/2026"', '"DATA FIV";"21/06/2026";"MANIPULAÇÃO";"M-4471";"MODALIDADE";"Embrião"']
+previsão: ['"1";"Estrela";"RGD 1000";"Nelore";"Atlas FIV (RGD 40210 · Nelore)";"18";"19";"16";"84,21";"4";"21,05"']
+envase cab.: ['"TÉCNICO ENVASE";"Bruna Lopes";"FORMA ENVIO";""', '"HORÁRIO ENTREGA";"<HORA>";"VETERINÁRIO";"Dr. Marcos Teixeira"']
+envase linha: ['"7";"Azul";"Estrela";"RGD 1000";"Nelore";"Atlas FIV";"16";"4";"6";"4";"2"']
+congelamento DT cab.: ['"DATA OPU";"20/06/2026";"AUXILIAR";"Caio Ferreira"']
+geral cab.: ['"ORD.";"DOADORA";"TOURO";"CLASSE";"TIPO";"GRAU";"RECEPTORA";"OVA";"CENTRAL";"P30";"P60";"SEXO";"PREV. PARTO"']
+geral TE: ['"1";"Estrela";"Atlas FIV";"BX";"D8";"II";"1001";"E3";"";"P";"P";"M";"31/03/2027"']
+comunicação: ['"1" | "CDC-0042"']
+em aberto sem a 1ª: True | comunicadas: 1
+lista TE: ['"1";"BX";"Estrela";"Nelore";"RGD 1000";"Atlas FIV";"Nelore";"RGD 40210";"1001";"E3";"P";"P";"M";"CIDR dentro"']
+lista só D8: 1
+PDF relação: ['(M-4471):true', '(E3):true', '(CIDR dentro):true']
+ERR []

@@ -1,15 +1,16 @@
-campos acas: ['Doadora *', 'Touro · partida (saldo) *', 'G1', 'G2', 'G3', 'Desnudo (S/C)', 'Degenerados', 'Doses de sêmen', 'Observação']
+campos acas: ['Doadora *', 'Touro · partida (saldo) *', 'G1', 'G2', 'G3', 'Desnudo (S/C)', 'Degenerados', 'Doses de sêmen', 'Observação', 'Nº do tubo', 'Cor do tubo', 'Estruturas enviadas', 'CDC-FIV (nº da comunicação)', 'Motivo de não comunicação']
 tabela acas: Bonança | RGD 1007 | 	Atlas FIV · B565 | 1 dose(s) | 	10	2	40	2	1	55	52	54	
 cultivados auto: 54
 % cliv ao digitar: 74%
 salvo cliv 40 cult None
-foco depois do Tab: ci_<ID>_d6
+foco depois do Tab: ci_<ID>_prev
 % blasto ao digitar: 28%
-rodapé: Total 52 54 40 74% 0 15 28%
+classificação abriu sozinha: Classificar embriões · D7 · Bonança
+rodapé: Total 52 54 40 74% — 15 — 28%
 validação: Clivados maior que cultivados · Bonança
 strip/toast data: Data do D3 atualizada
 PIV D3: ['D3 · clivagem\t08/12/2026 ajustada\t—']
-campos data no PIV: ff_mivData=2026-12-05, ff_fivData=2026-12-06, ff_civData=2026-12-07, ff_d3Data=2026-12-08, ff_d6Data=2026-12-12, ff_d7Data=2026-12-13
+campos data no PIV: ff_mivData=2026-12-05, ff_fivData=2026-12-06, ff_civData=2026-12-07, ff_d3Data=2026-12-08, ff_d7Data=2026-12-13, ff_d8Data=2026-12-14
 TE err:  | toast: 4 transferências registradas
 receptoras criadas: ['F-101', 'F-102', 'F-103', 'F-104'] TEs novas: 4
 receptora ocupada: A receptora F-101 está servida e não pode receber agora.

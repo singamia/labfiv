@@ -1,0 +1,27 @@
+colunas do cultivo: ['Doadora × touro', 'Viáv.', 'Cultivados', 'Clivados D3', '% Cliv.', 'Previsão', 'Embriões D7', 'Embriões D8', '% Blasto']
+datas no topo: ['D3', 'D7', 'D8']
+registro antigo D7/D8: 6 /  | atalho: classificar
+título: Classificar embriões · D7 · Estrela
+linhas D7: ['Embrião 1 BE BN BX BL BI MO Não enviar', 'Embrião 2 BE BN BX BL BI MO Não enviar', 'Embrião 3 BE BN BX BL BI MO Não enviar', 'Embrião 4 BE BN BX BL BI MO Não enviar', 'Embrião 5 BE BN BX BL BI MO Não enviar', 'Embrião 6 BE BN BX BL BI MO Não enviar']
+resumo: BE: 0 BN: 0 BX: 0 BL: 0 BI: 0 MO: 0 Não env.: 2 Sem classificação: 4
+resumo depois: BE: 0 BN: 1 BX: 1 BL: 2 BI: 0 MO: 0 Não env.: 2
+toast: Classificação salva
+salvo: {'e7': 6, 'e8': None, 'emb': 6, 'naoEnv': 2} ['BX', 'BN', 'BL', 'BL', 'NE', 'NE']
+D8 menor: D8 (5) menor que D7 (6): os embriões do D7 continuam no D8; para descartar, use “Não enviar” na classificação · Estrela | dialogo aberto: False
+continua sem D8: None
+D8 abriu sozinho: Classificar embriões · D8 · Estrela
+linhas D8: ['Embrião 1 do D7 BX Não enviar', 'Embrião 2 do D7 BN Não enviar', 'Embrião 3 do D7 BL Não enviar', 'Embrião 4 do D7 BL Não enviar', 'Embrião 5 do D7 Não enviado no D7', 'Embrião 6 do D7 Não enviado no D7', 'Embrião 7 novo no D8 BE BN BX BL BI MO Não enviar']
+travados: 0 | novo pode classificar: 7
+resumo D8: BE: 0 BN: 1 BX: 0 BL: 2 BI: 0 MO: 1 Não env.: 3
+salvo D8: {'e7': 6, 'e8': 7, 'emb': 7, 'naoEnv': 3} {'c': 'BX', 'ne': 8, 'd': 7} {'c': 'MO', 'ne': 0, 'd': 8}
+% blasto: 37% | rodapé: Total 60 63 49 78% 11 17 7 29%
+D7 de novo, embrião 1: Embrião 1 BE BN BX BL BI MO Não enviar não enviado no D8
+direto no D8: ['Embrião 1 novo no D8 BE BN BX BL BI MO Não enviar', 'Embrião 2 novo no D8 BE BN BX BL BI MO Não enviar', 'Embrião 3 novo no D8 BE BN BX BL BI MO Não enviar', 'Embrião 4 novo no D8 BE BN BX BL BI MO Não enviar']
+salvo direto D8: {'e7': None, 'e8': 4, 'emb': 4, 'naoEnv': 1} ['BL', 'BL', 'BX', 'NE']
+embriões (linha 1): Estrela
+Atlas FIV | 7 | BN 1 · BL 2 · MO 1 · Não env. 3 | 4 | 0 | 0 |  | 3 | 0
+embriões (novo): Estrela
+Atlas FIV | 4 | BX 1 · BL 2 · Não env. 1 | 0 | 0 | 0 |  | 1 | 3
+etapas: ['MIV · maturação', 'FIV · fecundação', 'CIV · cultivo', 'D3 · clivagem', 'D7 · blastocisto / TE', 'D8']
+celular, largura do diálogo: True
+ERR []

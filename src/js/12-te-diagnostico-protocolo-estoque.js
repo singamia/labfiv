@@ -34,7 +34,7 @@ VIEWS.emb=()=>{
  const f=S.f.emb;const R=DB.estoque.filter(e=>estSaldo(e)>0&&(!f.cli||estGen(e).clienteId===f.cli)&&(!f.tipo||e.tipo===f.tipo)).sort((a,b)=>b.data.localeCompare(a.data));
  return head({title:'Estoque de embriões',filters:fsel('emb.cli','Cliente',cliOpts(),'Todos')+fsel('emb.tipo','Tipo',[['DT','Congelado (DT)'],['VT','Vitrificado (VT)']],'Todos')})+
  `<div class="pc">${card('Embriões em estoque',sum(R,estSaldo),btn('Entrada manual','newEst','','',IC.plus)+btn('Transferir','newTE','E:','em',IC.te),tbl({rows:R,key:e=>e.id,cols:[{h:'Doadora × touro',f:e=>`<b>${esc(embLbl(estGen(e)))}</b><span class="sm">${e.acasId?esc(seq(get('servicos',acasGen(get('acas',e.acasId)).servicoId)||{num:0})):'Entrada manual'}</span>`},{h:'Cliente',f:e=>esc(N.cli(estGen(e).clienteId))},
-  {h:'Tipo',f:e=>tag(e.tipo==='VT'?['Vitrificado','inf']:['Congelado DT','non'])},{h:'Modalidade',f:e=>esc(e.modalidade||'Convencional')},{h:'Congelamento',f:e=>br(e.data)},{h:'Botijão / caneco / raque',f:e=>esc([e.botijao,e.caneco,e.raque].filter(Boolean).join(' / ')||'—')},{h:'Entrada',n:1,f:e=>e.qtd},{h:'Saldo',n:1,f:e=>`<b>${estSaldo(e)}</b>`},
+  {h:'Tipo',f:e=>tag(e.tipo==='VT'?['Vitrificado','inf']:['Congelado DT','non'])},{h:'Classe',f:e=>esc(e.cls||'—')},{h:'Modalidade',f:e=>esc(e.modalidade||'Convencional')},{h:'Congelamento',f:e=>br(e.data)},{h:'Botijão / caneco / raque',f:e=>esc([e.botijao,e.caneco,e.raque].filter(Boolean).join(' / ')||'—')},{h:'Entrada',n:1,f:e=>e.qtd},{h:'Saldo',n:1,f:e=>`<b>${estSaldo(e)}</b>`},
   {h:'',f:e=>`<span class="nw"><button class="btn tr" data-a="newTE" data-id="E:${e.id}">${IC.te}TE</button><button class="btn tr" data-a="baixaEst" data-id="${e.id}">Baixa</button></span>`}],empty:'Nenhum embrião em estoque.'}))}</div>`;
 };
 

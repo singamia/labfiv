@@ -82,6 +82,9 @@ const ACT={
  cLogout:()=>confirmDlg('Sair do Lab FIV neste aparelho? Os dados continuam salvos aqui'+(pend()?' e as '+pend()+' alterações pendentes serão enviadas quando você entrar de novo':'')+'.',()=>{CL.auth=null;LS.set('labfiv.auth',null);UNLOCKED=false;LOCKNEXT='';CL.ui={mode:'login',email:'',session:'',msg:''};go('home')},'Sair'),
  cLogoutWipe:()=>{if(pend()){toast('Há '+pend()+' alterações não enviadas. Sincronize antes de apagar.');return}confirmDlg('Sair e apagar todos os dados deste aparelho? Os dados continuam na AWS.',()=>{CL.auth=null;LS.set('labfiv.auth',null);UNLOCKED=false;LOCKNEXT='';LS.set('labfiv.offauth',[]);DB=empty();saveLocal();saveOut({});CL.cur=0;LS.set('labfiv.cursor',0);snapNow();go('nuvem')},'Sair e apagar','neg')},
  cDisconnect:()=>confirmDlg('Desconectar este aparelho da AWS?'+(pend()?' <b>Atenção: '+pend()+' alterações ainda não foram enviadas e ficarão só neste aparelho.</b>':'')+' Os dados locais são mantidos.',()=>{['labfiv.cloud','labfiv.auth','labfiv.outbox','labfiv.cursor','labfiv.linked','labfiv.last'].forEach(k=>LS.set(k,null));CL.cfg=null;CL.auth=null;saveOut({});CL.cur=0;CL.st='';go('nuvem')},'Desconectar','neg'),
+ relTE:id=>relTE(id),repPdf:id=>{const [s,k]=String(id).split(':');repGerar(s,k,'pdf')},repCsv:id=>{const [s,k]=String(id).split(':');repGerar(s,k,'csv')},
+ teCls:id=>openTeCls([id]),teClsServ:id=>openTeCls(tesOfServ(id).sort((a,b)=>String(N.rec(a.receptoraId)).localeCompare(String(N.rec(b.receptoraId)),'pt-BR',{numeric:true})).map(t=>t.id)),teClsSet:id=>teClsSet(id),teClsSave:()=>teClsSave(),
+ clsOpen:id=>{const [a,d]=String(id).split(':');openCls(a,d)},clsSet:id=>clsSet(id),clsNe:id=>clsNe(id),clsAll:id=>clsAll(id),clsSave:()=>clsSave(),
  saveEdits:()=>{if(saveEdits())render()},discard:()=>{S.dirty=false;$('#foot').hidden=true;render()}
 };
 function entForm(k,x){const E=ENT[k];
@@ -102,6 +105,6 @@ function saveEdits(){
   else if(n.emb==null&&(teFresh(id)||congQ(id)))fail('emb','Há embriões destinados — informe o total de D7.');
   if(bad)break}
  if(bad){toast(bad);$('#foot span').textContent=bad;return false}
- for(const [id,c] of Object.entries(ch)){const a=get('acas',id);Object.assign(a,c);a.desc=a.desc||0;a.naoEnv=a.naoEnv||0}
+ for(const [id,c] of Object.entries(ch)){const a=get('acas',id);const d7=('e7' in c),d8=('e8' in c),v7=d7?c.e7:e7Of(a),v8=d8?c.e8:e8Of(a);delete c.e7;delete c.e8;Object.assign(a,c);if(d7||d8)setDias(a,v7,v8);a.desc=a.desc||0;a.naoEnv=a.naoEnv||0}
  save();S.dirty=false;$('#foot').hidden=true;toast('Alterações salvas');return true}
 

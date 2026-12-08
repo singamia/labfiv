@@ -8,7 +8,7 @@ const viav=a=>(a.g1||0)+(a.g2||0)+(a.g3||0);
 const totO=a=>viav(a)+(a.sc||0)+(a.deg||0);
 const cultAuto=a=>viav(a)+(a.sc||0);
 const cultOf=a=>a.cult!=null&&a.cult!==''?Number(a.cult):cultAuto(a);
-const OFFS={miv:0,fiv:1,civ:2,d3:4,d6:7,d7:8};
+const OFFS={miv:0,fiv:1,civ:2,d3:4,d6:7,d7:8,d8:9};
 const etapa=(s,k)=>(s&&s.piv&&s.piv[k+'Data'])||addD(s.data,OFFS[k]);
 const teFresh=id=>DB.tes.filter(t=>t.acasId===id&&!t.estoqueId).length;
 const congQ=(id,tipo)=>sum(DB.estoque.filter(e=>e.acasId===id&&(!tipo||e.tipo===tipo)),e=>e.qtd);

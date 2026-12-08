@@ -1,0 +1,64 @@
+abas: ['Acasalamentos(3)', 'Cultivo', 'Embriões', 'Transferências(13)', 'Etapas PIV', 'Dados gerais', 'Cobrança', 'Relatórios']
+grupos: ['OPU e laboratório', 'Envase e congelamento', 'Transferência', 'Diagnóstico']
+relatórios: 21
+   Aspiração folicular | PDF+Planilha
+   Clivagem de embriões | PDF+Planilha
+   Clivagem c/ grau de oócitos | PDF+Planilha
+   Previsão de embriões | PDF+Planilha
+   Previsão c/ produção | PDF+Planilha
+   Produção de embriões | PDF+Planilha
+   Extrato OPU | PDF+Planilha
+   Geral | PDF+Planilha
+   Envase à distância | PDF
+   Ficha de raqueamento | PDF
+   Congelamento DT | PDF | opções 2
+   Congelamento VT | PDF | opções 2
+   Relação de transferência | PDF+Planilha | opções 3
+   Lista por receptora c/ parto | PDF+Planilha | opções 2
+   Lista por receptora c/ obs. | PDF+Planilha
+   Doadoras para comunicação | PDF+Planilha | opções 1
+   Receptoras sexadas por doadora | PDF+Planilha
+   Receptoras sexadas por receptora | PDF+Planilha
+   Receptoras prenhas por doadora | PDF+Planilha
+   Diagnóstico | PDF+Planilha
+   Sexagem | PDF+Planilha
+PDF asp Aspiracao_folicular_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF cliv Clivagem_de_embrioes_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF clivG Clivagem_c_grau_de_oocitos_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF prev Previsao_de_embrioes_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF prevP Previsao_c_producao_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF prod Producao_de_embrioes_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF extr Extrato_OPU_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF geral Geral_Agropecuaria_Santa_0001.pdf | ok | páginas 2
+PDF envase Envase_a_distancia_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF raque Ficha_de_raqueamento_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF dt Congelamento_DT_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF vt Congelamento_VT_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF lte Relacao_de_transferencia_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF lteP Lista_por_receptora_c_parto_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF lteO Lista_por_receptora_c_obs_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF com Doadoras_para_comunicacao_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF sexD Receptoras_sexadas_por_doadora_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF sexR Receptoras_sexadas_por_receptora_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF preD Receptoras_prenhas_por_doadora_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF diag Diagnostico_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+PDF sexg Sexagem_Agropecuaria_Santa_0001.pdf | ok | páginas 1
+CSV asp Aspiracao_folicular_Agropecuaria_Santa_0001.csv | linhas 14 | "Aspiração folicular"
+CSV cliv Clivagem_de_embrioes_Agropecuaria_Santa_0001.csv | linhas 19 | "Clivagem"
+CSV clivG Clivagem_c_grau_de_oocitos_Agropecuaria_Santa_0001.csv | linhas 19 | "Clivagem com grau de oócitos"
+CSV prev Previsao_de_embrioes_Agropecuaria_Santa_0001.csv | linhas 19 | "Previsão de embriões"
+CSV prevP Previsao_c_producao_Agropecuaria_Santa_0001.csv | linhas 19 | "Previsão de embriões com produção"
+CSV prod Producao_de_embrioes_Agropecuaria_Santa_0001.csv | linhas 23 | "Produção de embriões"
+CSV extr Extrato_OPU_Agropecuaria_Santa_0001.csv | linhas 13 | "Extrato OPU"
+CSV geral Geral_Agropecuaria_Santa_0001.csv | linhas 52 | "Produção de embriões · Geral"
+CSV lte Relacao_de_transferencia_Agropecuaria_Santa_0001.csv | linhas 16 | Relação de transferência · Nº 0001 · Agropecuária Santa Clar
+CSV lteP Lista_por_receptora_c_parto_Agropecuaria_Santa_0001.csv | linhas 16 | Relação de transferência · Nº 0001 · Agropecuária Santa Clar
+CSV lteO Lista_por_receptora_c_obs_Agropecuaria_Santa_0001.csv | linhas 16 | Relação de transferência · Nº 0001 · Agropecuária Santa Clar
+CSV com Doadoras_para_comunicacao_Agropecuaria_Santa_0001.csv | linhas 10 | "Relação para comunicação"
+CSV sexD Receptoras_sexadas_por_doadora_Agropecuaria_Santa_0001.csv | linhas 16 | "Relação de receptoras sexadas"
+CSV sexR Receptoras_sexadas_por_receptora_Agropecuaria_Santa_0001.csv | linhas 16 | "Relação de receptoras sexadas"
+CSV preD Receptoras_prenhas_por_doadora_Agropecuaria_Santa_0001.csv | linhas 18 | "Relação de receptoras prenhas"
+CSV diag Diagnostico_Agropecuaria_Santa_0001.csv | linhas 18 | "Produção de embriões · Diagnóstico"
+CSV sexg Sexagem_Agropecuaria_Santa_0001.csv | linhas 18 | "Produção de embriões · Sexagem"
+lacrador/numeração: SEQ.;CLASSE;DOADORA;RAÇA DOADORA;RGD DOADORA;TOURO;RAÇA TOURO;RGD TOURO;RECEPTORA;OVA;LACRADOR;OBS. | ['"1"', '"2"', '"3"', '"4"', '"1"', '"2"']
+ERR []
