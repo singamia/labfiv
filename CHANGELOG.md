@@ -25,6 +25,9 @@ A versão aparece em **Sincronização** e no rodapé do menu do app.
   classe esgotada fica desabilitada nas outras receptoras; sem escolher, o app não
   salva. Com uma classe só, ela já vem marcada. Embriões ainda sem classificação
   aparecem como "Sem classif.".
+- Aba Embriões: em doadora com embriões classificados, "Não env." aparece como
+  caixa igual às outras; ao tocar, abre a classificação para marcar "Não enviar"
+  em cada embrião (antes aparecia só um número sublinhado).
 
 ## 1.5.1 · 07/12/2026
 - D8 passa a ser só os embriões **novos** do D8: o total é D7 + D8. Ex.: 3 no D7
