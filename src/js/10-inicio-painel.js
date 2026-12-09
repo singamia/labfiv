@@ -19,7 +19,6 @@ VIEWS.home=()=>{
  const pd=pendDiag();const cult_=DB.servicos.filter(s=>['Em cultivo','D7 a lançar','Embriões a destinar'].includes(servStatus(s)[0])).length;
  const estE=sum(DB.estoque,e=>Math.max(0,estSaldo(e))),estS=sum(DB.semen,l=>Math.max(0,semSaldo(l)));
  const aF=DB.servicos.filter(s=>!s.faturado&&servStats(s).embOk);const vaF=sum(aF,s=>valor(s).v);
- const recL=DB.receptoras.filter(recLivre).length;
  const funnel=[['Viáveis',vi,vi],['Cultivados',cult,vi],['Embriões',emb,vi]];
  const mx=Math.max(vi,1);
  return `
@@ -34,7 +33,6 @@ VIEWS.home=()=>{
   ${tile({t:'Serviços',s:'OPU, FIV e cultivo',v:cult_,c:cult_?'inf':'',f:'em andamento',ic:'serv',h:'serv'})}
   ${tile({t:'Transferências',s:'TE a fresco e descongelados',v:nf(T.length),f:'em '+YR,ic:'te',h:'te'})}
   ${tile({t:'Diagnósticos',s:'P30, P60 e sexagem',v:pd,c:pd?'cri':'pos',f:pd?'no prazo para palpar':'nada pendente',ic:'diag',h:'diag'})}
-  ${tile({t:'Protocolos',s:'Sincronização de receptoras',v:recL,f:'receptoras livres',ic:'prot',h:'prot'})}
  </div>
  <h2>Estoque</h2><div class="tiles">
   ${tile({t:'Embriões',s:'Congelados e vitrificados',v:nf(estE),f:'em botijão',ic:'emb',h:'emb'})}
@@ -49,7 +47,6 @@ VIEWS.home=()=>{
  <h2>Cadastros</h2><div class="tiles">
   ${tile({t:'Clientes',v:DB.clientes.length,ic:'cli',h:'clientes'})}
   ${tile({t:'Doadoras',v:DB.doadoras.length,ic:'doa',h:'doadoras'})}
-  ${tile({t:'Receptoras',v:DB.receptoras.length,f:recL+' livres',ic:'rec',h:'receptoras'})}
   ${tile({t:'Touros',v:DB.touros.length,ic:'tou',h:'touros'})}
   ${tile({t:'Equipe',s:'Veterinários, técnicos, TE',v:DB.equipe.length,ic:'eq',h:'equipe'})}
   ${tile({t:'Locais',s:'Fazendas de OPU e TE',v:DB.locais.length,ic:'loc',h:'locais'})}

@@ -20,9 +20,9 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.selall){const n=t.dataset.selall;document.querySelectorAll(`[data-sel="${n}"]`).forEach(c=>t.checked?S.sel[n].add(c.value):S.sel[n].delete(c.value));render();return}
  if(t.dataset.edit){saveRow(t);return}
  if(t.dataset.piv){const [sid,k]=t.dataset.piv.split(':');const sv=get('servicos',sid);if(!sv)return;sv.piv=sv.piv||{};const base=k.replace('Data','');sv.piv[k]=t.value&&t.value!==addD(sv.data,OFFS[base])?t.value:'';save();render();toast('Data do '+base.toUpperCase()+' atualizada');return}
- if(t.closest('.mlist')){updM(t.closest('.mlist').id);return}
+ if(t.closest('.mlist')){updM(t.closest('.mlist').id);FORM&&FORM.live&&FORM.live();return}
  if(FORM&&t.id&&t.id.startsWith('ff_'))refreshDeps(t.id.slice(3));});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='ff_doaTxt')doaHint();
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='ff_doaTxt')doaHint();if(t.id==='ff_nums'&&FORM&&FORM.live)FORM.live();
  if(t.dataset.f&&t.type==='search'){const [p,k]=t.dataset.f.split('.');S.f[p][k]=t.value;render();return}
  if(t.dataset.mfilter){const q=t.value.toLowerCase();document.querySelectorAll('#'+t.dataset.mfilter+' label').forEach(l=>l.style.display=l.textContent.toLowerCase().includes(q)?'':'none');return}
  if(t.dataset.edit){liveRow(t)}});
@@ -42,7 +42,7 @@ function askMerge(d){if(Array.isArray(d))d={clientes:d};if(!isCad(d)){badFile(''
  openDlg('Importar cadastros',`<p style="margin-top:0">O arquivo tem <b>${esc(cont)}</b>${d.origem?'<br><span class="muted">'+esc(d.origem)+'</span>':''}.</p><p>Cadastros que já existem (mesmo código ou nome) são atualizados; os demais são incluídos. Nada é apagado.${CL.cfg&&linked()?' Depois de importar, tudo é enviado para a AWS.':''}</p>`,
   btn('Importar','doMerge','keep','em')+'<button class="btn tr" data-a="close">Cancelar</button>')}
 $('#fileMerge').addEventListener('change',e=>readJson(e,askMerge));
-$('#fileIn').addEventListener('change',e=>readJson(e,d=>{if(d.tipo==='labfiv-cadastros'||!Array.isArray(d.servicos)||!Array.isArray(d.tes)){askMerge(d);return}DB=Object.assign(empty(),d);DB.config=Object.assign(cfg0(),d.config);save();go('home');toast('Backup importado')}));
+$('#fileIn').addEventListener('change',e=>readJson(e,d=>{if(d.tipo==='labfiv-cadastros'||!Array.isArray(d.servicos)||!Array.isArray(d.tes)){askMerge(d);return}DB=Object.assign(empty(),d);DB.config=Object.assign(cfg0(),d.config);migD8();migRec();save();go('home');toast('Backup importado')}));
 window.addEventListener('hashchange',route);
 
 (async()=>{
@@ -56,7 +56,7 @@ if(DB.meta?.exemplo&&!linked()){DB=empty();saveLocal()}
 if(/Demonstra/.test(DB.config.lab||''))DB.config.lab='Lab FIV';
 if(!CL.cfg&&!inFrame&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))connect(LAB_AWS);
 snapNow();
-if(migD8())save();
+if(migD8()|migRec())save();
 if(!LS.get('labfiv.mig3',false)){let m=0;DB.acas.forEach(a=>{if(a.cliv==null&&a.emb==null&&a.cult!=null){a.cult=null;m++}});if(m)save();LS.set('labfiv.mig3',true)}
 setInterval(()=>sync(),60000);window.addEventListener('online',()=>sync());window.addEventListener('offline',()=>{if(CL.cfg){CL.st='off';cloudUI()}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 setTimeout(()=>sync(),300);

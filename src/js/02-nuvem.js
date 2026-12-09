@@ -64,14 +64,14 @@ function applyRemote(items){let n=0;
   if(it.c==='config'){if(it.d&&JSON.stringify(it.d)!==JSON.stringify(DB.config)){DB.config=Object.assign(cfg0(),it.d);n++}continue}
   if(!COLS.includes(it.c))continue;const arr=DB[it.c],i=arr.findIndex(x=>x.id===it.id);
   if(it.del){if(i>=0){arr.splice(i,1);n++}}else{const s=JSON.stringify(it.d);if(i>=0){if(JSON.stringify(arr[i])!==s){arr[i]=it.d;n++}}else{arr.push(it.d);n++}}}
- if(n){if(DB.meta)DB.meta.exemplo=false;saveLocal();snapNow();if(migD8())setTimeout(save,0)}return n}
+ if(n){if(DB.meta)DB.meta.exemplo=false;saveLocal();snapNow();if(migD8()|migRec())setTimeout(save,0)}return n}
 async function sync(){if(!CL.cfg||!CL.auth||CL.busy||gated())return;if(!navigator.onLine){CL.st='off';cloudUI();return}
  CL.busy=true;CL.st='sync';cloudUI();let changed=0;
  try{let keys=Object.keys(CL.out).filter(k=>CL.srv>=2||OLDC.has(k.split('#')[0]));
   while(keys.length){const b=keys.splice(0,50),snap=b.map(k=>CL.out[k]);await api('POST','/sync',{changes:snap});b.forEach((k,i)=>{if(CL.out[k]===snap[i])delete CL.out[k]});saveOut()}
   if($('#dlg').hidden&&!S.dirty&&!document.activeElement?.dataset?.edit){let since=Math.max(0,CL.cur-120e6),mx=CL.cur,next=null;const all=[];
    do{const j=await api('GET','/sync?since='+since+(next?'&next='+encodeURIComponent(next):''));if((j.v||1)!==CL.srv){CL.srv=j.v||1;LS.set('labfiv.srv',CL.srv)}all.push(...j.items);j.items.forEach(i=>{if(i.ts>mx)mx=i.ts});next=j.next}while(next);
-   changed=applyRemote(all);CL.cur=mx;LS.set('labfiv.cursor',mx)}
+   changed=applyRemote(all);CL.cur=mx;LS.set('labfiv.cursor',mx);if(CL.srv>=3)purgeRec()}
   CL.last=Date.now();LS.set('labfiv.last',CL.last);CL.err='';CL.st=pend()?'pend':'ok'}
  catch(e){if(e.busy){CL.st='busy';CL.err='';clearTimeout(CL.busyT);CL.busyT=setTimeout(sync,15000)}else{CL.st=e.net?'off':e.login?'login':'err';CL.err=e.message}}
  finally{CL.busy=false;cloudUI();if(changed||S.page==='nuvem')render();afterSync()}}
@@ -86,7 +86,7 @@ async function firstLink(){if(LS.get('labfiv.linked',false))return;
  if(DB.meta?.exemplo){DB=empty();saveLocal();CL.out={}}
  else{CL.out={};const R=recs();if(R.size>1)R.forEach((v,k)=>{const [c,id]=skey(k);CL.out[k]={c,id,d:JSON.parse(v),u:Date.now()}})}
  saveOut();snapNow();CL.cur=0;LS.set('labfiv.cursor',0);LS.set('labfiv.linked',true)}
-const APP_VER='1.5.1 · 07/12/2026';
+const APP_VER='1.6 · 08/12/2026';
 const LAB_AWS='{"api":"https://b9oey9ea62.execute-api.sa-east-1.amazonaws.com","region":"sa-east-1","pool":"sa-east-1_SA1hHQtqB","client":"50lnvr8ce87vkeesuc4av6dse9"}'; // código de conexão da AWS do laboratório (pilha labfiv, sa-east-1)
 const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 const HOME='https://singamia.github.io/labfiv/'; // endereço oficial do app (links do técnico, painéis e QR code)

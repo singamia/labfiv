@@ -44,9 +44,8 @@ async def main():
         await pg.screenshot(path=out('m_te_nums.png'))
         await pg.fill('#ff_nums','F-101, F-102 F-103\nF-104');await pg.click('[data-a=formSave]');await pg.wait_for_timeout(250)
         print('TE err:',await pg.evaluate("document.getElementById('ferr')?.textContent"),'| toast:',await pg.inner_text('#toast'))
-        d=await db();print('receptoras criadas:',[r['brinco'] for r in d['receptoras'] if r['brinco'].startswith('F-')],'TEs novas:',sum(1 for t in d['tes'] if t.get('acasId')==aid))
-        await pg.click(f'[data-a=newTE][data-id="A:{aid}"]');await pg.wait_for_timeout(150);await pg.fill('#ff_nums','F-101');await pg.click('[data-a=formSave]');await pg.wait_for_timeout(150)
-        print('receptora ocupada:',await pg.inner_text('#ferr'));await pg.click('[data-a=close]')
+        d=await db();print('brincos nas TEs:',[t.get('brinco') for t in d['tes'] if t.get('acasId')==aid],'| cadastro de receptoras:',len(d['receptoras']),'| TE com receptoraId:',any('receptoraId' in t for t in d['tes']))
+        print('backup das receptoras removidas:',{k:len(v) for k,v in d['meta']['bkpRec'].items() if isinstance(v,list)},'| TE antiga:',d['tes'][0].get('brinco'))
         # faturamento
         await pg.evaluate("location.hash='fat'");await pg.wait_for_timeout(200)
         await pg.click('[data-a=precos]');await pg.wait_for_timeout(150)
@@ -59,9 +58,9 @@ async def main():
         await pg.click('[data-a=printServ]');await pg.wait_for_timeout(300);print('print chamado:',await pg.evaluate('window.__printed===true'))
         await pg.emulate_media(media='print');await pg.pdf(path=out('relatorio.pdf'),format='A4',print_background=True);await pg.emulate_media(media='screen')
         await pg.click('[data-a=close]')
-        # protocolo com números
-        await pg.evaluate("location.hash='prot'");await pg.wait_for_timeout(150);await pg.click('[data-a=newProt]');await pg.select_option('#ff_clienteId',index=2);await pg.wait_for_timeout(100)
-        await pg.fill('#ff_nums','P-1 P-2 P-3');await pg.click('[data-a=formSave]');await pg.wait_for_timeout(200);print('protocolo:',await pg.inner_text('#toast'))
+        # sem receptoras nem protocolos no menu inicial
+        await pg.evaluate("location.hash='home'");await pg.wait_for_timeout(150)
+        print('atalhos:',await pg.evaluate("[...document.querySelectorAll('.tile h3')].map(e=>e.textContent.trim())"))
         for h in ['home','dash','serv','te','diag','emb','sem','rel','doadoras','touros','bkp','nuvem']:
             await pg.evaluate(f"location.hash='{h}'");await pg.wait_for_timeout(120)
         await pg.evaluate("location.hash='home'");await pg.wait_for_timeout(150);print('tile blasto:',(await pg.inner_text('button.tile:nth-child(2)')).replace('\n',' '))

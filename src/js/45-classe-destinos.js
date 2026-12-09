@@ -26,7 +26,7 @@ const teOva=t=>(t.ova||'')+(t.cl||'');
 let TECLS=null;
 function openTeCls(ids){const T=(ids||[]).map(i=>get('tes',i)).filter(Boolean);
  if(!T.length){toast('Nenhuma transferência para editar');return}
- TECLS={ids:T.map(t=>t.id),v:Object.fromEntries(T.map(t=>[t.id,{cls:t.estoqueId?'':(t.cls||t.cla||''),dia:t.dia||teDiaAuto(t),grau:t.grau||'',ova:t.ova||'',cl:t.cl||'',obs:t.obs||''}]))};drawTeCls()}
+ TECLS={ids:T.map(t=>t.id),v:Object.fromEntries(T.map(t=>[t.id,{brinco:teRec(t),cls:t.estoqueId?'':(t.cls||t.cla||''),dia:t.dia||teDiaAuto(t),grau:t.grau||'',ova:t.ova||'',cl:t.cl||'',obs:t.obs||''}]))};drawTeCls()}
 function teClsFree(a){const r=clsDisp(a,new Set(TECLS.ids));TECLS.ids.forEach(id=>{const t=get('tes',id),k=TECLS.v[id].cls;if(t.acasId===a.id&&!t.estoqueId&&k&&k in r)r[k]--});return r}
 function drawTeCls(){const by=new Map();TECLS.ids.forEach(id=>{const t=get('tes',id),k=t.estoqueId?'E:'+t.estoqueId:'A:'+t.acasId;if(!by.has(k))by.set(k,[]);by.get(k).push(t)});
  const sel=(id,f,opts,cur,lbl)=>`<label>${lbl}<select class="inp" data-tcf="${id}:${f}"><option value="">—</option>${opts.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${v}"${cur===v?' selected':''}>${esc(t)}</option>`}).join('')}</select></label>`;
@@ -36,10 +36,10 @@ function drawTeCls(){const by=new Map();TECLS.ids.forEach(id=>{const t=get('tes'
   return `<div class="tcg"><h3 class="tch">${esc(embLbl(g))}<small>${s?esc(seq(s))+' · ':''}${esc(sub)}</small></h3>${T.map(t=>{const v=TECLS.v[t.id];
    const chips=st?`<span class="chip on dis">${esc(e?.cls||'—')}</span>`:ok?ks.map(([c,tt])=>{const on=v.cls===c,dis=!on&&free[c]<=0;return `<button type="button" class="chip${on?' on':''}${dis?' dis':''}" data-a="teClsSet" data-id="${t.id}:${c}" title="${tt}${dis?' · sem embriões desta classe':''}"${dis?' disabled':''} aria-pressed="${on}">${c}</button>`}).join(''):
     sel(t.id,'cls',CLS.map(([c,tt])=>[c,c+' · '+tt.toLowerCase()]),v.cls,'Classe');
-   return `<div class="emr tcr"><span class="eml">${esc(N.rec(t.receptoraId))}<small>TE ${br(t.data)}</small></span><div class="tcb"><div class="chips">${chips}</div><div class="tcf">
-    ${sel(t.id,'dia',['D7','D8'],v.dia,'Tipo')}${sel(t.id,'grau',GRAUS,v.grau,'Grau')}${sel(t.id,'ova',OVAS,v.ova,'Ovário')}${sel(t.id,'cl',CLS_N,v.cl,'CL')}
+   return `<div class="emr tcr"><span class="eml">${esc(teRecL(t))}<small>TE ${br(t.data)}</small></span><div class="tcb"><div class="chips">${chips}</div><div class="tcf">
+    <label class="tcbr">Brinco<input class="inp" data-tcf="${t.id}:brinco" value="${esc(v.brinco)}" maxlength="20"></label>${sel(t.id,'dia',['D7','D8'],v.dia,'Tipo')}${sel(t.id,'grau',GRAUS,v.grau,'Grau')}${sel(t.id,'ova',OVAS,v.ova,'Ovário')}${sel(t.id,'cl',CLS_N,v.cl,'CL')}
     <label class="tco">Observação<input class="inp" data-tcf="${t.id}:obs" value="${esc(v.obs)}" maxlength="60" placeholder="Ex.: CIDR dentro"></label></div></div></div>`}).join('')}</div>`}).join('');
- openDlg('Embrião e receptora',`<p class="muted" style="margin:0 0 10px">Para cada receptora: a classe do embrião (só ficam liberadas as classes que sobram na classificação do D7/D8), o tipo (D7 ou D8), o grau, o ovário com o corpo lúteo (CL) e uma observação. Esses dados saem nos relatórios de transferência.</p>${body}<div class="err" id="tcerr"></div>`,
+ openDlg('Embrião e receptora',`<p class="muted" style="margin:0 0 10px">Para cada receptora: o brinco, a classe do embrião (só ficam liberadas as classes que sobram na classificação do D7/D8), o tipo (D7 ou D8), o grau, o ovário com o corpo lúteo (CL) e uma observação. Esses dados saem nos relatórios de transferência.</p>${body}<div class="err" id="tcerr"></div>`,
   `<button class="btn em" data-a="teClsSave">Salvar</button><button class="btn tr" data-a="close">Fechar</button>`,1)}
 function teClsSet(arg){if(!TECLS)return;const [id,k]=String(arg).split(':');const v=TECLS.v[id];if(!v)return;v.cls=v.cls===k?'':k;drawTeCls()}
 document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('[data-tcf]');if(!el||!TECLS)return;const [id,f]=el.dataset.tcf.split(':');if(TECLS.v[id])TECLS.v[id][f]=el.value});
@@ -47,10 +47,34 @@ document.addEventListener('change',e=>{const el=e.target.closest&&e.target.close
 function teClsSave(){if(!TECLS)return;
  for(const aid of new Set(TECLS.ids.map(id=>get('tes',id)).filter(t=>!t.estoqueId).map(t=>t.acasId))){const a=get('acas',aid);if(!clsOk(a))continue;const bad=Object.entries(teClsFree(a)).find(([,q])=>q<0);
   if(bad){$('#tcerr').textContent='Há mais receptoras com '+bad[0]+' do que embriões '+bad[0]+' de '+N.doaN(a.doadoraId)+'.';return}}
- let n=0;TECLS.ids.forEach(id=>{const t=get('tes',id),v=TECLS.v[id];const F=t.estoqueId?['dia','grau','ova','cl','obs']:['cls','dia','grau','ova','cl','obs'];
-  F.forEach(f=>{const nv=String(v[f]||'').trim(),ov=f==='cls'?(t.cls||t.cla||''):f==='dia'?teDia(t):(t[f]||'');if(nv===ov)return;n++;if(nv)t[f]=nv;else delete t[f];if(f==='cls'&&t.cla&&t.cla!==nv)delete t.cla})});
+ let n=0;TECLS.ids.forEach(id=>{const t=get('tes',id),v=TECLS.v[id];const F=t.estoqueId?['brinco','dia','grau','ova','cl','obs']:['brinco','cls','dia','grau','ova','cl','obs'];
+  F.forEach(f=>{const nv=String(v[f]||'').trim(),ov=f==='cls'?(t.cls||t.cla||''):f==='dia'?teDia(t):f==='brinco'?teRec(t):(t[f]||'');if(nv===ov)return;n++;if(f==='brinco'){t.brinco=nv;delete t.receptoraId}else if(nv)t[f]=nv;else delete t[f];if(f==='cls'&&t.cla&&t.cla!==nv)delete t.cla})});
  const pend=TECLS.ids.filter(id=>{const t=get('tes',id);return teClsPend(t)}).length;closeDlg();if(n)save();render();toast(pend?'Dados salvos · '+pend+' receptora(s) ainda sem classe':'Dados das receptoras salvos')}
 // depois de uma TE a fresco: com uma classe só sobrando, já aplica; senão pergunta
+// ---- Nova TE a fresco: escolher no próprio formulário qual embrião (classe) vai para cada receptora
+let TEFC={o:'',sel:{}};
+// uma chave por brinco digitado, na ordem em que as TEs são gravadas
+const teKeys=v=>parseNums(v.nums||'').map(n=>'n:'+n);
+const teKeyLbl=k=>k.slice(2);
+// embriões ainda sem classificação que sobram (podem ir sem classe)
+const teFreeU=(a,f)=>Math.max(0,dispAcas(a)-CLS.reduce((s,[k])=>s+Math.max(0,f[k]),0));
+function teFClsHtml(v){const o=v.origem||'',[t,id]=o.split(':');
+ if(t==='E'){const e=get('estoque',id);return e&&e.cls?`<p class="muted tefn">Classe do lote: <b>${esc(e.cls)}</b> (vale para todas as receptoras).</p>`:''}
+ const a=t==='A'?get('acas',id):null;if(!a||!clsOk(a))return '';
+ if(TEFC.o!==o)TEFC={o,sel:{}};
+ const f=clsDisp(a),U=teFreeU(a,f),keys=teKeys(v);
+ const kinds=[...CLS.map(([k])=>k).filter(k=>f[k]>0),...(U>0?['U']:[])];
+ if(kinds.length===1)keys.forEach(k=>{if(!TEFC.sel[k])TEFC.sel[k]=kinds[0]});
+ const used={};keys.forEach(k=>{const c=TEFC.sel[k];if(c)used[c]=(used[c]||0)+1});
+ const tot=c=>c==='U'?U:f[c],left=c=>tot(c)-(used[c]||0),nome=c=>c==='U'?'Sem classif.':c;
+ const disp=kinds.map(c=>`<span>${nome(c)}: <b>${left(c)}</b> de ${tot(c)}</span>`).join('');
+ const head=`<div class="tefh"><b>Qual embrião vai para cada receptora</b><div class="clsum">${disp}</div></div>`;
+ if(!keys.length)return head+'<p class="muted tefn">Digite os brincos acima para escolher o embrião de cada receptora.</p>';
+ const rows=keys.map((k,i)=>{const cur=TEFC.sel[k]||'';
+  const ch=kinds.map(c=>{const on=cur===c,dis=!on&&left(c)<=0;return `<button type="button" class="chip${on?' on':''}" data-a="teFCls" data-id="${i}|${c}"${dis?' disabled':''} aria-pressed="${on}">${nome(c)}</button>`}).join('');
+  return `<div class="emr"><span class="eml">Receptora ${esc(teKeyLbl(k))}</span><div class="chips">${ch}</div></div>`}).join('');
+ return head+`<div class="emlist">${rows}</div>`}
+function teFCls(arg){if(!FORM||!FORM.live)return;const [i,c]=String(arg).split('|');const k=teKeys(rawVals())[+i];if(!k)return;TEFC.sel[k]=TEFC.sel[k]===c?'':c;FORM.live()}
 function afterTeFresh(a,ids){if(!clsOk(a)||!ids.length)return '';const f=clsDisp(a),ks=CLS.map(([k])=>k).filter(k=>f[k]>0);
  if(ks.length===1&&f[ks[0]]>=ids.length){ids.forEach(i=>{get('tes',i).cls=ks[0]});return ks[0]}
  setTimeout(()=>openTeCls(ids),0);return ''}

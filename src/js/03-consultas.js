@@ -1,7 +1,10 @@
 // ---------------- consultas ----------------
 const get=(c,id)=>id?DB[c].find(x=>x.id===id):undefined;
 const N={cli:id=>get('clientes',id)?.nome||'—',eq:id=>get('equipe',id)?.nome||'—',loc:id=>get('locais',id)?.nome||'—',
- tou:id=>get('touros',id)?.nome||'—',doa:id=>{const d=get('doadoras',id);return d?d.nome+(d.rgd?' · '+d.rgd:''):'—'},doaN:id=>get('doadoras',id)?.nome||'—',rec:id=>id?(get('receptoras',id)?.brinco||'—'):'s/ nº'};
+ tou:id=>get('touros',id)?.nome||'—',doa:id=>{const d=get('doadoras',id);return d?d.nome+(d.rgd?' · '+d.rgd:''):'—'},doaN:id=>get('doadoras',id)?.nome||'—'};
+// a TE guarda o brinco da receptora como texto (sem cadastro de receptoras desde a 1.6)
+const teRec=t=>!t?'':t.brinco!=null?String(t.brinco):t.receptoraId?String(get('receptoras',t.receptoraId)?.brinco||''):'';
+const teRecL=t=>teRec(t)||'s/ nº';
 const semLbl=l=>l?N.tou(l.touroId)+' · '+l.partida:'—';
 const acasOf=sid=>DB.acas.filter(a=>a.servicoId===sid).sort((a,b)=>(a.ordem||0)-(b.ordem||0));
 const viav=a=>(a.g1||0)+(a.g2||0)+(a.g3||0);
@@ -33,7 +36,7 @@ function servStatus(s){const st=servStats(s);
  if(st.pend>0)return ['Aguardando diagnóstico','inf'];
  return ['Concluído','pos'];}
 function teSt(t){
- if(t.lib)return ['Liberada','non'];
+ if(t.lib)return ['Parto registrado','non'];
  if(!t.p30)return diff(t.data,today())>=DB.config.d30?['P30 a realizar','cri']:['Aguardando P30','inf'];
  if(t.p30==='R')return ['Retoque','cri'];
  if(t.p30==='V')return ['Vazia','neg'];
@@ -41,13 +44,6 @@ function teSt(t){
  if(t.p60==='A')return ['Absorção','neg'];
  return ['Prenhe P60'+(t.sexo?' · '+(t.sexo==='F'?'fêmea':'macho'):''),'pos'];}
 const gest=t=>diff(t.data,today())+7;
-function lastTE(rid){return DB.tes.filter(t=>t.receptoraId===rid).sort((a,b)=>b.data.localeCompare(a.data))[0]}
-function recSt(r){const t=lastTE(r.id);
- if(t&&!t.lib){if(!t.p30||t.p30==='R')return ['Servida','inf'];if(t.p30==='P'&&!t.p60)return ['Prenhe','pos'];if(t.p60==='P')return [t.sexo?'Sexada':'Prenhe','pos']}
- const p=DB.protocolos.filter(p=>p.receptoras.includes(r.id)&&diff(p.data,today())<=25&&(!t||p.data>t.data)).sort((a,b)=>b.data.localeCompare(a.data))[0];
- if(p)return ['Em protocolo','cri',p];
- return ['Vazia','non'];}
-const recLivre=r=>['Vazia','Em protocolo'].includes(recSt(r)[0]);
 const inAno=(d,ano)=>!ano||String(d).startsWith(ano);
 function fatRows(s){const p=DB.config.precos||{},P=k=>Number(p[k])||0,own=p.congModo==='proprio',pr=s.modalidade==='Prenhez';
  return acasOf(s.id).map(a=>{const emb=Number(a.emb)||0,desc=Number(a.desc)||0,dt=congQ(a.id,'DT'),vt=congQ(a.id,'VT');

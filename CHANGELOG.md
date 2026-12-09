@@ -2,6 +2,30 @@
 
 A versão aparece em **Sincronização** e no rodapé do menu do app.
 
+## 1.6 · 08/12/2026
+- Sem cadastro e sem controle de receptoras. Na TE, só se digita o brinco da
+  receptora (cada brinco vira uma transferência); ele fica guardado na própria TE
+  e pode ser corrigido em "Dados das receptoras". Saíram o cadastro de receptoras,
+  a lista "marque receptoras já cadastradas", a situação da receptora (livre,
+  servida, em protocolo) e a tela de Protocolos de sincronização.
+- O diagnóstico de gestação (P30, P60, sexagem), o parto e os dados da TE (classe,
+  tipo, grau, ovário/CL, observação) continuam, ligados à TE.
+- Ao abrir a 1.6, cada TE antiga recebe o brinco da receptora; os cadastros de
+  receptoras e os protocolos são apagados no aparelho e na AWS. Antes, uma cópia
+  fica guardada no aparelho: Backup e configurações → "Receptoras removidas
+  (backup)" baixa o arquivo. Dados antigos que chegarem de outro aparelho são
+  convertidos da mesma forma.
+- AWS (servidor v3, aws/labfiv-aws.yaml): receptoras e protocolos não ficam mais
+  guardados de jeito nenhum; o que chegar deles é apagado de vez, sem deixar marca
+  de exclusão. Se a pilha for atualizada depois que os aparelhos já abriram a 1.6,
+  cada aparelho reenvia uma vez a exclusão para limpar as marcas que tinham ficado.
+  Aplicar pelo console do CloudFormation (Atualizar pilha → Substituir modelo).
+- TE a fresco: o próprio formulário mostra cada brinco digitado com as classes
+  disponíveis (ex.: BE, BN, BX) para escolher qual embrião vai para qual. Uma
+  classe esgotada fica desabilitada nas outras receptoras; sem escolher, o app não
+  salva. Com uma classe só, ela já vem marcada. Embriões ainda sem classificação
+  aparecem como "Sem classif.".
+
 ## 1.5.1 · 07/12/2026
 - D8 passa a ser só os embriões **novos** do D8: o total é D7 + D8. Ex.: 3 no D7
   e mais 2 no D8 = 5 embriões. A classificação do D8 mostra só os embriões novos;

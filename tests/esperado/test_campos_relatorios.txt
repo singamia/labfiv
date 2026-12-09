@@ -7,7 +7,7 @@ envase: Ana Moraes / Bruna Lopes
 seções: ['Classificação dos oócitos', 'Envase à distância', 'Comunicação à associação']
 acas salvo: ['7', 'Azul', 6, 'CDC-0042']
 diálogo: Embrião e receptora | receptoras: 13
-campos: ['Classe=', 'Tipo=D7', 'Grau=', 'Ovário=', 'CL=', 'Observação=']
+campos: ['Classe=', 'Brinco=1001', 'Tipo=D7', 'Grau=', 'Ovário=', 'CL=', 'Observação=']
 toast: Dados das receptoras salvos
 TE salva: ['BX', 'D8', 'II', 'E', '3', 'CIDR dentro']
 detalhe: ['Classe do embrião', 'Tipo · grau', 'Ovário · CL', 'Observação']

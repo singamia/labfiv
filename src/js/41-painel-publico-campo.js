@@ -46,7 +46,7 @@ const campoLink=c=>c&&pubBase()?pubBase()+'campo.html?k='+c.id:'';
 function campoSnap(s){const T=tesOfServ(s.id);
  return {tipo:'campo',emp:DB.config.pubEmp||'',serv:{num:seq(s),data:s.data,cliente:N.cli(s.clienteId),local:s.localId?N.loc(s.localId):'',modalidade:s.modalidade||'Embrião',vet:s.vetId?N.eq(s.vetId):'',resp:s.respId?N.eq(s.respId):'',d7:etapa(s,'d7')},
   embrioes:acasOf(s.id).map(a=>{const t=get('touros',get('semen',a.semenId)?.touroId);return {doa:N.doaN(a.doadoraId),tou:t?t.nome:'—',emb:a.emb??null,disp:Math.max(0,dispAcas(a))}}),
-  tes:T.map(t=>({rec:get('receptoras',t.receptoraId)?.brinco||'—',emb:embLbl(teGen(t)),data:t.data})).sort((a,b)=>String(a.rec).localeCompare(String(b.rec),'pt-BR',{numeric:true}))}}
+  tes:T.map(t=>({rec:teRecL(t),emb:embLbl(teGen(t)),data:t.data})).sort((a,b)=>String(a.rec).localeCompare(String(b.rec),'pt-BR',{numeric:true}))}}
 let CAMPOBUSY=false;
 function campoRefresh(){if(CAMPOBUSY||!DB.campo||!DB.campo.length)return;CAMPOBUSY=true;try{const now=Date.now();
  for(const c of DB.campo){if(c.ativo===false||(c.expira&&c.expira<now))continue;const sv=get('servicos',c.servicoId);if(!sv){c.ativo=false;c.atualizado=now;continue}

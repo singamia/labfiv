@@ -27,11 +27,11 @@ const ACT={
  fotoDel:id=>confirmDlg('Excluir esta foto da ficha de campo?',()=>{DB.fotos=(DB.fotos||[]).filter(f=>f.id!==id);save();closeDlg();render();toast('Foto excluída')},'Excluir','neg'),openTE:id=>teDetail(id),
  delTE:id=>confirmDlg('Excluir esta transferência? O embrião volta a ficar disponível.',()=>{DB.tes=DB.tes.filter(t=>t.id!==id);save();toast('Transferência excluída')},'Excluir','neg'),
  undoDg:id=>{Object.assign(get('tes',id),{p30:'',p30d:'',p60:'',p60d:'',sexo:''});save();closeDlg();render();toast('Diagnóstico desfeito')},
- liberar:id=>{get('tes',id).lib=true;save();closeDlg();render();toast('Receptora liberada')},
+ liberar:id=>{get('tes',id).lib=true;save();closeDlg();render();toast('Parto registrado')},
  dg:id=>{const [et,v]=id.split(':');const ids=[...S.sel.diag];if(!ids.length){toast('Selecione ao menos uma receptora');return}const dt=$('#dgData')?.value||today();
   ids.forEach(i=>{const t=get('tes',i);if(!t)return;if(et==='P30'){t.p30=v;t.p30d=dt}else{t.p60=v==='A'?'A':'P';t.sexo=v==='F'||v==='M'?v:'';t.p60d=dt}});S.sel.diag.clear();save();render();
   toast(pl(ids.length,'diagnóstico lançado','diagnósticos lançados'))},
- newProt:()=>protForm(null),editProt:id=>protForm(get('protocolos',id)),
+
  semPdf:()=>semPdfForm(),
  newSem:()=>{if(!DB.touros.length){toast('Cadastre o touro primeiro');go('touros');return}semForm()},extrato:id=>extrato(id),movE:id=>movForm(id,'E'),movS:id=>movForm(id,'S'),
  delMov:id=>{const m=get('semMov',id);DB.semMov=DB.semMov.filter(x=>x!==m);save();extrato(m.loteId);render()},
@@ -55,7 +55,9 @@ const ACT={
  editCfg:()=>openForm({title:'Configurações',data:DB.config,fields:[{k:'lab',l:'Nome do laboratório',req:1},{k:'d30',l:'P30: dias após a TE',t:'number',req:1,w:2},{k:'d60',l:'P60: dias após a TE',t:'number',req:1,w:2}],note:'Gestação = dias após a TE + 7. Padrão: P30 aos 23 dias e P60 aos 53 dias após a TE.',save:v=>{Object.assign(DB.config,v);save();toast('Configurações salvas')}}),
  newEnt:k=>entForm(k,null),editEnt:key=>{const [k,id]=key.split(':');entForm(k,get(ENT[k].col,id))},
  formSave:()=>submitForm(),formDel:()=>{const f=FORM;confirmDlg('Excluir este registro? Esta ação não pode ser desfeita.',()=>{const e=f.remove();if(e)toast(e)},'Excluir','neg')},
- mAll:id=>{const el=document.getElementById(id);const vis=[...el.querySelectorAll('label')].filter(l=>l.style.display!=='none').map(l=>l.querySelector('input'));const all=vis.every(i=>i.checked);vis.forEach(i=>i.checked=!all);updM(id)},
+ mAll:id=>{const el=document.getElementById(id);const vis=[...el.querySelectorAll('label')].filter(l=>l.style.display!=='none').map(l=>l.querySelector('input'));const all=vis.every(i=>i.checked);vis.forEach(i=>i.checked=!all);updM(id);FORM&&FORM.live&&FORM.live()},
+
+ bkpRec:()=>{const B=DB.meta&&DB.meta.bkpRec;if(!B){toast('Não há backup de receptoras');return}showText('Receptoras e protocolos removidos',JSON.stringify(B),'labfiv-receptoras-removidas-'+today()+'.json','application/json')},
  export:()=>showText('Backup',JSON.stringify(DB),'labfiv-backup-'+today()+'.json','application/json'),
  csvTE:()=>showText('Transferências (CSV)',csvTE(),'labfiv-tes-'+today()+'.csv','text/csv'),
  csvRel:()=>{const {h,r}=relData();showText('Relatório (CSV)',[[h,'aspiracoes','oocitos','viaveis','embrioes','blasto','tes','prenhez_p30'].join(';'),...r.map(x=>[x.l,x.n,x.oo,x.vi,x.emb,pct(x.emb,x.cult),x.te,pct(x.p30,x.d30)].map(csvq).join(';'))].join('\n'),'labfiv-relatorio.csv','text/csv')},
@@ -63,7 +65,7 @@ const ACT={
  importMerge:()=>openDlg('Importar cadastros',`<p style="margin-top:0">Escolha o arquivo <b>.json</b> de cadastros (ex.: <i>Cadastros Singamia (LabFIV).json</i>).</p><div class="tbar" style="padding:0 0 12px">${btn('Escolher arquivo','pickMerge','','em',IC.up)}</div><p class="muted" style="margin:0 0 6px">Ou abra o arquivo no Bloco de Notas, copie tudo (Ctrl+A, Ctrl+C) e cole aqui:</p><textarea id="pasteJson" rows="5" style="width:100%;font-family:monospace;font-size:12px" placeholder='{"tipo":"labfiv-cadastros", ...}'></textarea><p class="muted" style="margin:6px 0 0;font-size:12px">Versão do app: ${APP_VER}</p>`,btn('Importar texto colado','pasteMerge')+'<button class="btn tr" data-a="close">Cancelar</button>'),
  pickMerge:()=>$('#fileMerge').click(),
  pasteMerge:()=>{const v=$('#pasteJson').value;const d=parseJsonText(v,'',v.length);if(d)askMerge(d)},
- doMerge:mode=>{const d=PEND_IMPORT;PEND_IMPORT=null;closeDlg();if(!d)return;if(mode==='wipe'){DB=empty();snapNow()}const r=mergeImport(d);if(DB.meta)DB.meta.exemplo=false;save();render();toast(r.txt)},
+ doMerge:mode=>{const d=PEND_IMPORT;PEND_IMPORT=null;closeDlg();if(!d)return;if(mode==='wipe'){DB=empty();snapNow()}const r=mergeImport(d);migRec();if(DB.meta)DB.meta.exemplo=false;save();render();toast(r.txt)},
  import:()=>{if(CL.cfg&&linked()){confirmDlg('Importar um backup substitui os dados na AWS para todos os usuários do laboratório. Continuar?',()=>$('#fileIn').click(),'Escolher arquivo','neg');return}$('#fileIn').click()},
  wipe:()=>{if(CL.cfg&&linked()){if(pend()){toast('Ainda há '+pend()+' alterações a enviar. Sincronize antes.');return}confirmDlg('Apagar os dados deste aparelho e baixar tudo de novo da AWS? Nada é apagado na AWS.',()=>{DB=empty();saveLocal();saveOut({});CL.cur=0;LS.set('labfiv.cursor',0);snapNow();sync();go('home')},'Apagar e baixar de novo','neg');return}
   confirmDlg('Apagar todos os dados deste aparelho? Exporte um backup antes, se precisar.',()=>{DB=empty();save();go('home');toast('Dados apagados')},'Apagar tudo','neg')},
@@ -83,13 +85,13 @@ const ACT={
  cLogoutWipe:()=>{if(pend()){toast('Há '+pend()+' alterações não enviadas. Sincronize antes de apagar.');return}confirmDlg('Sair e apagar todos os dados deste aparelho? Os dados continuam na AWS.',()=>{CL.auth=null;LS.set('labfiv.auth',null);UNLOCKED=false;LOCKNEXT='';LS.set('labfiv.offauth',[]);DB=empty();saveLocal();saveOut({});CL.cur=0;LS.set('labfiv.cursor',0);snapNow();go('nuvem')},'Sair e apagar','neg')},
  cDisconnect:()=>confirmDlg('Desconectar este aparelho da AWS?'+(pend()?' <b>Atenção: '+pend()+' alterações ainda não foram enviadas e ficarão só neste aparelho.</b>':'')+' Os dados locais são mantidos.',()=>{['labfiv.cloud','labfiv.auth','labfiv.outbox','labfiv.cursor','labfiv.linked','labfiv.last'].forEach(k=>LS.set(k,null));CL.cfg=null;CL.auth=null;saveOut({});CL.cur=0;CL.st='';go('nuvem')},'Desconectar','neg'),
  relTE:id=>relTE(id),repPdf:id=>{const [s,k]=String(id).split(':');repGerar(s,k,'pdf')},repCsv:id=>{const [s,k]=String(id).split(':');repGerar(s,k,'csv')},
- teCls:id=>openTeCls([id]),teClsServ:id=>openTeCls(tesOfServ(id).sort((a,b)=>String(N.rec(a.receptoraId)).localeCompare(String(N.rec(b.receptoraId)),'pt-BR',{numeric:true})).map(t=>t.id)),teClsSet:id=>teClsSet(id),teClsSave:()=>teClsSave(),
- clsOpen:id=>{const [a,d]=String(id).split(':');openCls(a,d)},clsSet:id=>clsSet(id),clsDay:id=>clsDay(id),clsAll:id=>clsAll(id),clsSave:()=>clsSave(),
+ teCls:id=>openTeCls([id]),teClsServ:id=>openTeCls(tesOfServ(id).sort((a,b)=>String(teRecL(a)).localeCompare(String(teRecL(b)),'pt-BR',{numeric:true})).map(t=>t.id)),teClsSet:id=>teClsSet(id),teClsSave:()=>teClsSave(),
+ clsOpen:id=>{const [a,d]=String(id).split(':');openCls(a,d)},clsSet:id=>clsSet(id),clsDay:id=>clsDay(id),teFCls:id=>teFCls(id),clsAll:id=>clsAll(id),clsSave:()=>clsSave(),
  saveEdits:()=>{if(saveEdits())render()},discard:()=>{S.dirty=false;$('#foot').hidden=true;render()}
 };
 function entForm(k,x){const E=ENT[k];
  openForm({title:(x?'Editar ':'Novo(a) ')+E.n,data:x||(E.byCli&&S.f.cad.cli?{clienteId:S.f.cad.cli}:{}),fields:E.fields(),
-  save:v=>{if(k==='receptoras'&&DB.receptoras.some(r=>r!==x&&r.clienteId===v.clienteId&&r.brinco===v.brinco))return 'Já existe receptora com esse brinco neste cliente.';if(x)Object.assign(x,v);else DB[E.col].push({id:uid(),...v});save();toast('Salvo')},
+  save:v=>{if(x)Object.assign(x,v);else DB[E.col].push({id:uid(),...v});save();toast('Salvo')},
   remove:x?()=>{if(E.use(x))return 'Registro em uso — não pode ser excluído.';DB[E.col]=DB[E.col].filter(y=>y!==x);save();toast('Excluído')}:null})}
 function submitForm(){if(!FORM)return;const [v,err]=readForm();if(err){$('#ferr').textContent=err;return}const r=FORM.save(v);if(r&&r!=='nav'){$('#ferr').textContent=r;return}closeDlg();if(r!=='nav')render()}
 function updM(id){const c=document.getElementById(id+'_c');if(c)c.textContent=document.querySelectorAll('#'+id+' input:checked').length+' selecionada(s)'}

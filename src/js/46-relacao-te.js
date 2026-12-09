@@ -4,13 +4,13 @@
 // linhas da relação: filtros de P30/P60, ordem (acasalamento ou receptora) e numeração (padrão, reinicia por acasalamento, campo ordem, sequencial)
 function lteRows(s,o={}){const A=acasOf(s.id),ord=new Map(A.map((a,i)=>[a.id,i]));const fil=(v,m)=>!m||m==='N'||(m==='S'?v==='P':(v==='P'||!v));
  let T=tesOfServ(s.id).map((t,i)=>({t,i:DB.tes.indexOf(t)})).filter(x=>fil(x.t.p30,o.p30)&&fil(x.t.p60,o.p60)&&(!o.dia||o.dia==='T'||teDia(x.t)===o.dia));
- const rec=t=>String(N.rec(t.receptoraId));
+ const rec=t=>String(teRecL(t));
  T.sort(o.ord==='rec'?(p,q)=>rec(p.t).localeCompare(rec(q.t),'pt-BR',{numeric:true}):o.num==='S'?(p,q)=>p.i-q.i:(p,q)=>(ord.get(p.t.acasId)??999)-(ord.get(q.t.acasId)??999)||String(p.t.data).localeCompare(String(q.t.data))||p.i-q.i);
  const cnt={};return T.map((x,k)=>{const t=x.t,a=get('acas',t.acasId);let n=k+1;if(o.num==='R'){cnt[t.acasId]=(cnt[t.acasId]||0)+1;n=cnt[t.acasId]}else if(o.num==='O')n=a?.ordem??((ord.get(t.acasId)??-1)+1);
   return {t,n,e:t.estoqueId?get('estoque',t.estoqueId):null}})}
 function lteCsv(s,o={}){const L=o.col==='L';const h=['SEQ.','CLASSE','DOADORA','RAÇA DOADORA','RGD DOADORA','TOURO','RAÇA TOURO','RGD TOURO','RECEPTORA','OVA',...(L?['LACRADOR']:['P30','P60','SX']),o.last==='parto'?'PREV. PARTO':'OBS.'];
  const rows=lteRows(s,o).map(({t,n,e})=>{const g=teGen(t),dd=get('doadoras',g.doadoraId)||{},to=get('touros',g.touroId)||{};
-  return [n,teCls(t),N.doaN(g.doadoraId),dd.raca||'',dd.rgd||'',to.nome||'',to.raca||'',to.rgd||'',N.rec(t.receptoraId),teOva(t),...(L?[e?.lacrador||'']:[t.p30||'',t.p60||'',t.sexo||'']),o.last==='parto'?(t.p30==='P'&&t.p60!=='A'?br(addD(t.data,276)):''):[e?'EMBRIÃO '+e.tipo:'',t.obs||''].filter(Boolean).join(' · ')]});
+  return [n,teCls(t),N.doaN(g.doadoraId),dd.raca||'',dd.rgd||'',to.nome||'',to.raca||'',to.rgd||'',teRecL(t),teOva(t),...(L?[e?.lacrador||'']:[t.p30||'',t.p60||'',t.sexo||'']),o.last==='parto'?(t.p30==='P'&&t.p60!=='A'?br(addD(t.data,276)):''):[e?'EMBRIÃO '+e.tipo:'',t.obs||''].filter(Boolean).join(' · ')]});
  return '\ufeff'+['Relação de transferência · '+seq(s)+' · '+N.cli(s.clienteId),'',h.join(';'),...rows.map(r=>r.map(csvq).join(';'))].join('\r\n')}
 async function relTEBlob(s,o={}){const cfg=DB.config,E=EMP(),cor=corRel(),d=Pdf(true),L=24,RR=d.W-24,LIM=716,n2=x=>Number(x||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
  const logo=logoOk()?await logoJpeg(cfg.logo):null,base=etapa(s,'d7'),LR=lteRows(s,o),T=LR.map(r=>r.t);
@@ -42,7 +42,7 @@ async function relTEBlob(s,o={}){const cfg=DB.config,E=EMP(),cor=corRel(),d=Pdf(
   put(C[0],y+9,String(sq),{size:7});put(C[1],y+9,teCls(t),{size:7,bold:1});
   put(C[2],y+9,N.doaN(g.doadoraId)+(dd.raca?' ('+dd.raca+')':''),{size:6.5});put(C[3],y+9,dd.rgd||'',{size:6.5});
   put(C[4],y+9,to.nome||N.tou(g.touroId),{size:6.5});if(to.raca)put(C[4],y+17,'('+to.raca+')',{size:6.3,color:'#555555'});put(C[5],y+9,to.rgd||'',{size:6.5});
-  put(C[6],y+9,N.rec(t.receptoraId),{size:7.5});put(C[7],y+9,teOva(t),{size:7.5});
+  put(C[6],y+9,teRecL(t),{size:7.5});put(C[7],y+9,teOva(t),{size:7.5});
   const last=C[C.length-1];if(LAC)put(C[8],y+9,e?.lacrador||'',{size:6.8});else{put(C[8],y+9,t.p30||'',{size:7.5,bold:1});put(C[9],y+9,t.p60||'',{size:7.5,bold:1});put(C[10],y+9,t.sexo||'',{size:7.5,bold:1})}
   put(last,y+9,PARTO?(t.p30==='P'&&t.p60!=='A'?br(addD(t.data,276)):''):obs,{size:PARTO?7:6.3});
   C.slice(1).forEach(k=>d.line(k.x,y,k.x,y+H,{w:.4,color:'#9a9a9a'}));d.line(L,y,L,y+H,{w:.4,color:'#9a9a9a'});d.line(RR,y,RR,y+H,{w:.4,color:'#9a9a9a'});d.line(L,y+H,RR,y+H,{w:.4,color:'#9a9a9a'});y+=H});
@@ -50,7 +50,7 @@ async function relTEBlob(s,o={}){const cfg=DB.config,E=EMP(),cor=corRel(),d=Pdf(
  const n=T.length,p30=T.filter(t=>t.p30),pr=T.filter(t=>t.p30==='P').length,ret=T.filter(t=>t.p30==='R').length,p60=T.filter(t=>t.p60),sx=T.filter(t=>t.sexo),fe=T.filter(t=>t.sexo==='F').length,ma=T.filter(t=>t.sexo==='M').length,ab=T.filter(t=>t.p60==='A').length;
  const pc=(a,b)=>n2(b?a*100/b:0);
  if(y+124>812)y=top();y+=14;const cw=(RR-L)/5;
- [[['Nº embriões:',n],['Nº receptoras:',new Set(T.map(t=>t.receptoraId)).size],['Nº fêmea:',fe],['Nº macho:',ma],['Nº absorção:',ab]],
+ [[['Nº embriões:',n],['Nº receptoras:',new Set(T.map(t=>teRec(t)||t.id)).size],['Nº fêmea:',fe],['Nº macho:',ma],['Nº absorção:',ab]],
   [['Palpadas P30:',p30.length],['Nº prenhez:',pr],['Nº retoque:',ret],['Não avaliadas:',n-p30.length],['(%) Prenhez:',pc(pr,p30.length)]],
   [['Palpadas P60:',p60.length],['Nº sexagem:',sx.length],['Nº retoque:',T.filter(t=>t.p60==='R').length],['Não avaliadas:',n-p60.length],['(%) Sexagem:',pc(sx.length,p60.length)]]].forEach(r=>{
   r.forEach(([l,v],j)=>{const xx=L+2+j*cw;d.text(xx,y,l,{size:8,color:'#333333'});d.text(xx+cw-12,y,String(v),{size:8,align:'r',bold:1})});y+=13});

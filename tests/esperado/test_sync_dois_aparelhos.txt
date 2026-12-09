@@ -1,6 +1,6 @@
 dialogo: O arquivo tem 30 clientes, 5 centrais, 20 locais, 40 touros
 toast: Importado: 30 clientes, 5 centrais, 20 locais, 40 touros
-A após sync: {'out': 0, 'srv': '2', 't': 'Sincronizado'}
+A após sync: {'out': 0, 'srv': '3', 't': 'Sincronizado'}
 B recebeu: {'clientes': 30, 'centrais': 5, 'touros': 40, 'locais': 20}
 touro central select: Central Beta Sêmen | opções: 6
 campo central TE: 6

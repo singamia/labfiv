@@ -63,7 +63,7 @@ VIEWS.servico=()=>{
 const ci=(a,k,val)=>`<input class="ci" id="ci_${a.id}_${k}" type="number" inputmode="numeric" min="0" step="1" data-edit="${a.id}:${k}" value="${val!==undefined?(val??''):k==='cult'?cultOf(a):(a[k]??'')}" aria-label="${k}">`;
 const cobTbl=vv=>tbl({rows:vv.it,key:i=>i.d,cols:[{h:'Item',f:i=>`<b>${esc(i.d)}</b>`},{h:'Qtde',n:1,f:i=>nf1(i.q)+' '+esc(i.un)},{h:'Valor unitário',n:1,f:i=>i.u?brl(i.u):'<span class="st cri">sem preço</span>'},{h:'Subtotal',n:1,f:i=>`<b>${brl(i.t)}</b>`}],foot:['Total','','',`<b>${brl(vv.v)}</b>`]});
 function teTable(T,act='openTE'){
- return tbl({rows:T.slice().sort((a,b)=>b.data.localeCompare(a.data)),key:t=>t.id,act,cols:[{h:'Receptora',f:t=>`<b>${esc(N.rec(t.receptoraId))}</b><span class="sm">${esc(N.cli(teGen(t).clienteId))}</span>`},{h:'Embrião',f:t=>esc(embLbl(teGen(t)))},{h:'Classe',f:t=>teCls(t)?`<b>${esc(teCls(t))}</b>`:teClsPend(t)?'<span class="st cri">definir</span>':'—'},
+ return tbl({rows:T.slice().sort((a,b)=>b.data.localeCompare(a.data)),key:t=>t.id,act,cols:[{h:'Receptora',f:t=>`<b>${esc(teRecL(t))}</b><span class="sm">${esc(N.cli(teGen(t).clienteId))}</span>`},{h:'Embrião',f:t=>esc(embLbl(teGen(t)))},{h:'Classe',f:t=>teCls(t)?`<b>${esc(teCls(t))}</b>`:teClsPend(t)?'<span class="st cri">definir</span>':'—'},
   {h:'Data TE',f:t=>br(t.data)},{h:'Origem',f:t=>t.estoqueId?(get('estoque',t.estoqueId)?.tipo==='VT'?'Vitrificado':'Congelado'):'Fresco'},{h:'Gestação',n:1,f:t=>t.lib||t.p30==='V'||t.p60==='A'?'—':gest(t)+' d'},{h:'Situação',f:t=>stt(teSt(t))}],empty:'Nenhuma transferência.'});
 }
 

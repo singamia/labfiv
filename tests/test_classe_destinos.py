@@ -1,7 +1,7 @@
 """Classe do embrião (BE…MO) nos destinos: congelamento por classe, TE a fresco, TE do estoque.
 
 - congelar: uma quantidade por classe disponível; cada classe vira um lote com a classe
-- TE a fresco: com mais de uma classe sobrando, pergunta a classe de cada receptora; com uma só, aplica sozinho
+- TE a fresco: no próprio formulário escolhe qual embrião (classe) vai para cada receptora; com uma classe só, já vem marcada
 - TE vinda de fora (ficha de campo) aparece "definir" e o botão "Definir classe (n)"
 - reclassificar não pode deixar menos embriões de uma classe do que já foi usado
 - TE do estoque herda a classe do lote
@@ -81,24 +81,30 @@ async def main():
         await pg.click('[data-a=newTE][data-id="A:ac1"]')
         await pg.wait_for_timeout(150)
         print('origem:', await pg.evaluate("document.querySelector('#ff_origem').selectedOptions[0].textContent"))
+        print('sem receptora:', (await pg.inner_text('#ff_tecls')).replace('\n', ' '))
         await pg.fill('#ff_nums', '501 502')
+        await pg.wait_for_timeout(100)
+        print('linhas:', await pg.evaluate("[...document.querySelectorAll('#ff_tecls .emr')].map(r=>r.innerText.replace(/\\s+/g,' '))"))
         await pg.click('[data-a=formSave]')
-        await pg.wait_for_timeout(300)
-        print('abriu:', await pg.inner_text('#dbox .dh'), '|', (await pg.inner_text('#dbox .tch')).replace('\n', ' '))
-        ids = await db("__lab.DB().tes.filter(t=>t.acasId==='ac1').map(t=>t.id)")
-        await pg.click(f'#dbox [data-a=teClsSet][data-id="{ids[0]}:BX"]')
-        print('BX esgotado para a 2ª:', await pg.evaluate(f"document.querySelector('#dbox [data-a=teClsSet][data-id=\"{ids[1]}:BX\"]').disabled"))
-        await pg.click(f'#dbox [data-a=teClsSet][data-id="{ids[1]}:BL"]')
+        await pg.wait_for_timeout(150)
+        print('sem escolher:', await pg.inner_text('#ferr'))
+        await pg.click('#dbox [data-a=teFCls][data-id="0|BX"]')
+        print('BX esgotado para a 2ª:', await pg.evaluate("document.querySelector('#dbox [data-a=teFCls][data-id=\"1|BX\"]').disabled"))
+        await pg.click('#dbox [data-a=teFCls][data-id="1|BL"]')
+        print('disponíveis:', (await pg.inner_text('#ff_tecls .clsum')).replace('\n', ' '))
         await pg.screenshot(path=out('te_classe_receptoras.png'))
-        await pg.click('#dbox [data-a=teClsSave]')
+        await pg.click('[data-a=formSave]')
         await pg.wait_for_timeout(200)
-        print('toast:', await pg.inner_text('#toast'))
+        print('toast:', await pg.inner_text('#toast'), '| diálogo aberto:', not await pg.is_hidden('#dlg'))
+        ids = await db("__lab.DB().tes.filter(t=>t.acasId==='ac1').map(t=>t.id)")
         print('TEs ac1:', await db("__lab.DB().tes.filter(t=>t.acasId==='ac1').map(t=>t.cls)"))
 
         # --- TE a fresco com uma classe só: aplica sozinho
         await pg.click('[data-a=newTE][data-id="A:ac2"]')
         await pg.wait_for_timeout(150)
         await pg.fill('#ff_nums', '601')
+        await pg.wait_for_timeout(100)
+        print('uma classe só:', await pg.evaluate("[...document.querySelectorAll('#ff_tecls .chip.on')].map(b=>b.textContent)"))
         await pg.click('[data-a=formSave]')
         await pg.wait_for_timeout(300)
         print('auto:', await pg.inner_text('#toast'), '| diálogo aberto:', not await pg.is_hidden('#dlg'))

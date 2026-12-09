@@ -1,7 +1,7 @@
 // ---------------- dados ----------------
 const RACAS=['Aberdeen Angus','Angus','Braford','Brangus','Gir','Gir Leiteiro','Girolando','Hereford','Holandês','Holandês Vermelho','Jersey','Nelore','Nelore Pintado','Polled Hereford','Senepol','Tabapuã','Outra'];
 const centralOpts=()=>[...new Set([...DB.centrais.map(c=>c.nome),...DB.touros.map(t=>t.central),...DB.semen.map(l=>l.central)].filter(Boolean))].sort((a,b)=>a.localeCompare(b)).map(c=>[c,c]);
-const racaOpts=()=>[...new Set([...RACAS,...['touros','doadoras','receptoras'].flatMap(c=>DB[c].map(x=>x.raca).filter(Boolean))])].sort((a,b)=>a.localeCompare(b)).map(r=>[r,r]);
+const racaOpts=()=>[...new Set([...RACAS,...['touros','doadoras'].flatMap(c=>DB[c].map(x=>x.raca).filter(Boolean))])].sort((a,b)=>a.localeCompare(b)).map(r=>[r,r]);
 const CATS=['Novilha','Primípara','Multípara','Vaca'];
 const FUNC=['Veterinário OPU','Técnico de laboratório','Embriologista','Responsável TE'];
 function cfg0(){return {lab:'Lab FIV',d30:23,d60:53,precos:{opu:0,km:0,embriao:0,descarte:0,dt:0,vt:0,prenhez:0,congModo:'taxa'}}}

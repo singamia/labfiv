@@ -12,10 +12,10 @@ strip/toast data: Data do D3 atualizada
 PIV D3: ['D3 · clivagem\t08/12/2026 ajustada\t—']
 campos data no PIV: ff_mivData=2026-12-05, ff_fivData=2026-12-06, ff_civData=2026-12-07, ff_d3Data=2026-12-08, ff_d7Data=2026-12-13, ff_d8Data=2026-12-14
 TE err:  | toast: 4 transferências registradas
-receptoras criadas: ['F-101', 'F-102', 'F-103', 'F-104'] TEs novas: 4
-receptora ocupada: A receptora F-101 está servida e não pode receber agora.
+brincos nas TEs: ['F-101', 'F-102', 'F-103', 'F-104'] | cadastro de receptoras: 0 | TE com receptoraId: False
+backup das receptoras removidas: {'receptoras': 136, 'protocolos': 16} | TE antiga: 1001
 detalhe: Serviço Nº 0017 · Agropecuária Santa Clara |  | 05/12/2026 · — · Embrião |  | Item Qtde Valor unitário Subtotal | Taxa de serviço (OPU) 1 serviço R$ 900,00 R$ 900,00 | Quilometragem 120 km R$ 2,50 R$ 300,00 | Embriões produzidos (exceto descartados) 13 embrião(ões) R$ 110,00 R$ 1.430,00 | Embriões descartados 2 embrião(ões) R$ 20,00 R$ 40,00 | Congelamento DT 3 embrião(ões) R$ 50,00 R$ 150,00 | Vitrificação 4 embrião(ões) R$ 80,00 R$ 320,00 | Total   R$ 3.140,00 | Painel público do trabalho | Gere um link com QR code para o cliente acompanhar os resultados desta OPU pelo celular. | Gerar link 
 print chamado: True
-protocolo: Protocolo criado com 3 receptoras
+atalhos: ['Produção de embriões', 'Taxa de blastocisto', 'Prenhez P30', 'Viáveis por doadora', 'Serviços', 'Transferências', 'Diagnósticos', 'Embriões', 'Sêmen', 'Dashboard', 'Relatórios', 'Conexão AWS', 'Faturamento', 'Clientes', 'Doadoras', 'Touros', 'Equipe', 'Locais', 'Centrais', 'Backup e configurações']
 tile blasto: Taxa de blastocisto  Embriões / cultivados  27% 214 embriões
 ERR []

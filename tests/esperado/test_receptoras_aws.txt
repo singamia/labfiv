@@ -1,0 +1,8 @@
+gravado na AWS: ok
+servidor novo recusa receptora nova: 200 | na AWS: False
+antes: ['receptoras:{"brinco":"R-77"}', 'protocolos:{}', 'tes:{"receptoraId":"rold1"}']
+no aparelho: {'brinco': 'R-77', 'sem receptoraId': True, 'receptoras': 0, 'a enviar': 0}
+backup: [['R-77'], ['IATF 3 manejos']]
+depois, na AWS: ['tes:{"brinco":"R-77"}'] | limpeza única feita: true
+botão de backup: True
+ERR []

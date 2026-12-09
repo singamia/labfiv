@@ -2,7 +2,7 @@
 VIEWS.te=()=>{
  const f=S.f.te,q=f.q.trim().toLowerCase();
  const F={'':()=>true,ag:t=>!t.lib&&(!t.p30||t.p30==='R'),pr:t=>t.p30==='P'&&t.p60!=='A',vz:t=>t.p30==='V'||t.p60==='A',sx:t=>!!t.sexo};
- const R=DB.tes.filter(t=>(!f.cli||teGen(t).clienteId===f.cli)&&F[f.st](t)&&(!q||[N.rec(t.receptoraId),embLbl(teGen(t))].join(' ').toLowerCase().includes(q)));
+ const R=DB.tes.filter(t=>(!f.cli||teGen(t).clienteId===f.cli)&&F[f.st](t)&&(!q||[teRecL(t),embLbl(teGen(t))].join(' ').toLowerCase().includes(q)));
  return head({title:'Transferências de embriões',filters:fq('te.q','Pesquisar','Receptora, doadora ou touro')+fsel('te.cli','Cliente',cliOpts(),'Todos')+fsel('te.st','Situação',[['ag','Aguardando diagnóstico'],['pr','Prenhes'],['vz','Vazias / absorção'],['sx','Sexadas']],'Todas')})+
  `<div class="pc">${card('Transferências',R.length,btn('Nova TE','newTE','','em',IC.plus),teTable(R))}</div>`;
 };
@@ -17,16 +17,8 @@ VIEWS.diag=()=>{
  const dates=[...new Set((f.mode==='30'?L30:L60).map(t=>t.data))].sort().map(d=>[d,br(d)]);
  const acts=f.mode==='30'?btn('Prenhe','dg','P30:P','pos')+btn('Retoque','dg','P30:R','cri')+btn('Vazia','dg','P30:V','neg'):btn('Fêmea','dg','P60:F','pos')+btn('Macho','dg','P60:M','pos')+btn('Prenhe s/ sexagem','dg','P60:P','')+btn('Absorção','dg','P60:A','neg');
  return head({title:'Diagnósticos de gestação',sub:'Idade gestacional = dias desde a TE + 7. Selecione as receptoras e aplique o resultado em lote.',filters:`<label>Etapa${segH([['30','P30 · prenhez ('+L30.length+')'],['60','P60 · sexagem ('+L60.length+')']],f.mode,'dgMode')}</label>`+fsel('diag.cli','Cliente',cliOpts(),'Todos')+fsel('diag.dt','Data da TE',dates,'Todas')+`<label>Data do diagnóstico<input class="inp" type="date" id="dgData" value="${today()}"></label>`})+
- `<div class="pc">${card(f.mode==='30'?'Receptoras para P30':'Receptoras para P60 e sexagem',L.length,`<span class="muted">${n?n+' selecionada(s)':''}</span>`+acts,tbl({rows:L,key:t=>t.id,selName:'diag',cols:[{h:'Receptora',f:t=>`<b>${esc(N.rec(t.receptoraId))}</b>`},{h:'Cliente',f:t=>esc(N.cli(teGen(t).clienteId))},{h:'Embrião',f:t=>esc(embLbl(teGen(t)))},{h:'Data TE',f:t=>br(t.data)},
+ `<div class="pc">${card(f.mode==='30'?'Receptoras para P30':'Receptoras para P60 e sexagem',L.length,`<span class="muted">${n?n+' selecionada(s)':''}</span>`+acts,tbl({rows:L,key:t=>t.id,selName:'diag',cols:[{h:'Receptora',f:t=>`<b>${esc(teRecL(t))}</b>`},{h:'Cliente',f:t=>esc(N.cli(teGen(t).clienteId))},{h:'Embrião',f:t=>esc(embLbl(teGen(t)))},{h:'Data TE',f:t=>br(t.data)},
   {h:'Gestação',n:1,f:t=>{const g=gest(t);return `<span class="tag ${diff(t.data,today())>=due?'cri':'non'}">${g} dias</span>`}},{h:'Resultado atual',f:t=>stt(teSt(t))}],empty:'Nenhuma receptora aguardando este diagnóstico.'}))}</div>`;
-};
-
-// ---------------- protocolos ----------------
-VIEWS.prot=()=>{
- const f=S.f.prot;const R=DB.protocolos.filter(p=>!f.cli||p.clienteId===f.cli).sort((a,b)=>b.data.localeCompare(a.data));
- return head({title:'Protocolos de receptoras',sub:'Sincronização das receptoras para receber embriões',filters:fsel('prot.cli','Cliente',cliOpts(),'Todos')})+
- `<div class="pc">${card('Protocolos',R.length,btn('Criar','newProt','','em',IC.plus),tbl({rows:R,key:p=>p.id,act:'editProt',cols:[{h:'Data D0',f:p=>`<b>${br(p.data)}</b>`},{h:'Protocolo',f:p=>esc(p.modelo||'—')},{h:'Cliente',f:p=>`${esc(N.cli(p.clienteId))}<span class="sm">${esc(N.loc(p.localId))}</span>`},{h:'Veterinário',f:p=>esc(N.eq(p.vetId))},
-  {h:'Serviço',f:p=>p.servicoId?esc(seq(get('servicos',p.servicoId)||{num:0})):'—'},{h:'Receptoras',n:1,f:p=>p.receptoras.length},{h:'Transferidas',n:1,f:p=>p.receptoras.filter(r=>DB.tes.some(t=>t.receptoraId===r&&t.data>=p.data)).length},{h:'Aproveitamento',n:1,f:p=>pct(p.receptoras.filter(r=>DB.tes.some(t=>t.receptoraId===r&&t.data>=p.data)).length,p.receptoras.length)}],empty:'Nenhum protocolo.'}))}</div>`;
 };
 
 // ---------------- estoque de embriões ----------------
